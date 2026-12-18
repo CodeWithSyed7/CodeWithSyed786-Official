@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowUpRight, Github, Menu, Moon, Sun, X, Code2, Smartphone, Bot, Layers3, ExternalLink } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Menu, Moon, Sun, X, Code2, Smartphone, Bot, Layers3, ExternalLink } from 'lucide-react'
 
 const projects = [
- { number:'01', type:'Architecture · Web experience', name:'ARVIONEX', description:'A digital studio concept bringing architecture, visual storytelling, and AI-assisted creative services together.', tags:['Responsive UI','Brand experience','AI concepts'], status:'In development', href:'https://arvionex.vercel.app/' },
+ { number:'01', type:'Architecture · Web experience', name:'ARVIONEX', description:'A digital studio concept bringing architecture, visual storytelling, and AI-assisted creative services together.', tags:['Responsive UI','Brand experience','AI concepts'], status:'In development' },
  { number:'02', type:'Healthcare · Student project', name:'Hospital Connect', description:'A simple patient-to-hospital issue reporting and appointment concept designed around clear, low-friction steps.', tags:['Problem solving','Accessible flows','Web app'], status:'Academic concept' },
  { number:'03', type:'Mobile · Personal concept', name:'JARVIS Assistant', description:'An Android-first personal assistant concept focused on practical voice shortcuts and a lightweight interface.', tags:['Android concept','Voice UX','Mobile-first'], status:'Concept' },
 ]
