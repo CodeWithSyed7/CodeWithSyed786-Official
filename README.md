@@ -1,57 +1,124 @@
-# CodeWithSyed — Portfolio
+# CodeWithSyed786 — Portfolio (editable rebuild)
 
-Personal portfolio of **Syed Eman Ali Shah**, a Computer Information Technology student and frontend developer focused on React, JavaScript, TypeScript, responsive interfaces and practical AI-assisted projects.
+Personal portfolio of **Syed Eman Ali Shah**, a Computer Information
+Technology student and frontend developer focused on responsive web
+development, React, JavaScript, TypeScript and practical AI-assisted projects.
 
-## Live website
+- **Live site:** https://codewithsyed786-official.vercel.app
+- **GitHub:** https://github.com/CodeWithSyed7
+- **LinkedIn:** https://www.linkedin.com/in/CodeWithSyed786
 
-https://code-with-syed.vercel.app/
+## Status: rebuild on a separate branch
 
-## Repository structure
+The previous version of this repository contained only a compiled production
+bundle — the original editable source was not available. This is a fresh,
+newly authored **React + Vite + JavaScript** rebuild (plain JavaScript on
+purpose — see below) that reuses verified
+content (projects, skills, resume facts, public links) and presents every
+project at its actual stage.
+
+**Deployment gate:** this rebuild must not be merged into `main` or deployed
+to production without the repository owner's explicit approval. The compiled
+production site remains the safety net until a preview build has been
+reviewed and approved.
+
+## Develop
+
+Requirements: Node.js 20+ and npm.
+
+```bash
+npm install
+npm run dev        # local development server
+npm run build      # production build into dist/
+npm run preview    # preview the production build locally
+npm run smoke      # sanity-check dist/ output (title, meta, assets)
+```
+
+No environment variables are required. There is no backend and no contact
+form service configured — contact is via email, WhatsApp and social links.
+
+## Structure
 
 ```text
 .
-├── Assets/
-│   ├── Core Web/
-│   ├── Frontend Development/
-│   ├── Development Tools/
-│   ├── AI & Backend Tools/
-│   └── Programming/
-├── code-with-syed.vercel.app/
-│   ├── index.html
-│   └── assets/
-│       ├── index-DSi1VSnj.js
-│       └── index-5caprO4X.css
-├── index.html
-├── resume.html
-├── README.md
-└── LICENSE
+├── index.html              # SEO metadata, theme init, JSON-LD
+├── public/
+│   ├── favicon.svg
+│   ├── site.webmanifest
+│   ├── robots.txt
+│   └── sitemap.xml
+├── src/
+│   ├── main.jsx
+│   ├── App.jsx
+│   ├── styles.css          # design tokens + components (light/dark)
+│   ├── data/content.js     # ALL copy: profile, skills, services, projects…
+│   └── components/         # Header, Hero (+ HeroSlideshow), About, Skills,
+│                           # Services, Projects, Journey, Resume, Contact,
+│                           # Footer, ThemeToggle, Reveal, SectionHead
+├── scripts/smoke-check.mjs # dependency-free build sanity check
+├── docs/REBUILD-NOTES.md   # decisions, unknowns, verification TODOs
+├── vercel.json             # Vite framework, dist output, SPA rewrite
+└── package.json
 ```
 
-## Features
+## Editing this site yourself
 
-- Responsive personal portfolio
-- Light and dark appearance
-- Technology logo marquee using local SVG assets
-- Featured project showcase
-- Developer notes and learning journey
-- Contact section and social links
-- Print-ready resume page
+This project uses plain **HTML, CSS, JavaScript and React** — no
+TypeScript, nothing hard to read. The owner is learning JavaScript/React,
+so the code is deliberately kept simple and commented.
 
-## Technology assets
+- **Words, projects, skills, links:** edit `src/data/content.js`. Almost
+  everything visitors read lives in that one file. Change the text between
+  the quotes and save; to add a project, copy an existing `{ ... }` block.
+- **Colours, spacing, layout:** edit `src/styles.css`. The colours for the
+  light and dark themes are the `--bg`, `--ink`, `--accent`, … variables
+  at the top of the file — change them there and the whole site follows.
+- **Sections (About, Projects, Contact…):** each one is a small file in
+  `src/components/`, named after the section (for example
+  `src/components/Projects.jsx`).
+- **Page title and search/social descriptions:** edit `index.html`.
 
-The `Assets/` directory contains SVG logos used by the technology marquee. Keep the relative paths and folder names unchanged unless the references in the compiled bundle are updated too.
+Components read from `content.js`, so normal copy changes never need
+component changes.
 
-## Deployment
+## Design and content rules
 
-This repository currently contains the production browser bundle rather than the original editable React source project. The root `index.html` is configured as the static deployment entry point and loads the compiled files from `code-with-syed.vercel.app/assets/`.
+- Natural white / deep slate themes, charcoal-slate type, one restrained
+  blue accent, hairline borders, soft shadows. No decorative gradients,
+  glow, glassmorphism, marquees or duplicated cards. The one deliberate
+  exception is the hero: five programming photos slide behind a strong
+  readability overlay (pauses on hover/focus/hidden tab, static under
+  reduced motion), while the rest of the page stays natural white/slate.
+- Honest positioning only: no invented experience, statistics,
+  testimonials, project features or links. Concepts are labelled concepts.
+- No floating assistant/voice UI. No fake contact form.
+- Accessible anchor navigation, visible focus, reduced-motion support,
+  persistent light/dark theme (saved choice, else OS preference).
 
-For a full source-level development workflow, restore the original source files and package manifest when they become available.
+## Content-verification TODOs
 
-## Contact
+See `docs/REBUILD-NOTES.md` for the full list. In short, before production:
 
-- Portfolio: https://code-with-syed.vercel.app/
-- GitHub: https://github.com/CodeWithSyed7
-- LinkedIn: https://www.linkedin.com/in/codewithsyed786/
+1. Confirm the canonical domain (`codewithsyed786-official.vercel.app` vs
+   the older `code-with-syed.vercel.app` referenced by the old bundle).
+2. Verify status and add real links for ARVIONEX, Hospital Connect, JARVIS,
+   Eman AI and AstraFlow AI when they exist.
+3. Decide whether a contact-form service should be configured; until then
+   the site intentionally links to email/WhatsApp instead.
+4. Decide the fate of the old root `resume.html` (see rebuild notes — the
+   new Resume section stands alone and prints to PDF).
+
+## Photo credits
+
+Hero background photos are from [Unsplash](https://unsplash.com) under the
+Unsplash License:
+
+- https://images.unsplash.com/photo-1498050108023-c5249f4df085
+- https://images.unsplash.com/photo-1461749280684-dccba630e2f6
+- https://images.unsplash.com/photo-1555066931-4365d14bab8c
+- https://images.unsplash.com/photo-1517180102446-f3ece451e9d8
+- https://images.unsplash.com/photo-1587620962725-abab7fe55159
 
 ---
+
 © Syed Eman Ali Shah. All rights reserved.
