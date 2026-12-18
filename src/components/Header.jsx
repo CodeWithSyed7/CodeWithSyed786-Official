@@ -9,7 +9,48 @@ import ThemeToggle from "./ThemeToggle";
  */
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState(null);
   const menuButtonRef = useRef(null);
+  const progressRef = useRef(null);
+
+  // Scroll progress hairline + highlight the nav link for the section
+  // currently on screen. Both are decorative aids; anchors work regardless.
+  useEffect(() => {
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+        if (progressRef.current) {
+          progressRef.current.style.transform = `scaleX(${ratio})`;
+        }
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    let observer;
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) setActiveHref(`#${entry.target.id}`);
+          }
+        },
+        { rootMargin: "-38% 0px -55% 0px" },
+      );
+      for (const link of navLinks) {
+        const section = document.querySelector(link.href);
+        if (section) observer.observe(section);
+      }
+    }
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      observer?.disconnect();
+    };
+  }, []);
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
@@ -43,6 +84,7 @@ export default function Header() {
 
   return (
     <header className="site-header">
+      <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
       <div className="container header-inner">
         <a className="brand" href="#explore" aria-label={`${profile.brand} — back to top`}>
           <span className="brand-mark" aria-hidden="true">
@@ -58,7 +100,12 @@ export default function Header() {
           <ul>
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href}>{link.label}</a>
+                <a
+                  href={link.href}
+                  aria-current={activeHref === link.href ? "true" : undefined}
+                >
+                  {link.label}
+                </a>
               </li>
             ))}
           </ul>

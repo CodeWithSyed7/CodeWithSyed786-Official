@@ -9,8 +9,8 @@
     />
     <meta name="author" content="Syed Eman Ali Shah" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#edf3ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#040b1a" media="(prefers-color-scheme: dark)" />
 
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
     <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin />
@@ -44,21 +44,17 @@
     <title>Syed Eman Ali Shah | Frontend Developer — CodeWithSyed786</title>
 
     <!-- Set the theme before first paint to avoid a flash of the wrong theme.
-         Preference order: saved choice, then the operating-system setting. -->
+         Dark is the signature look (like the original site), so first visits
+         start dark; after that the visitor's saved choice always wins. -->
     <script>
       (function () {
         try {
           var saved = window.localStorage.getItem("codewithsyed786-theme");
-          var theme =
-            saved === "light" || saved === "dark"
-              ? saved
-              : window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
+          var theme = saved === "light" || saved === "dark" ? saved : "dark";
           document.documentElement.dataset.theme = theme;
           document.documentElement.style.colorScheme = theme;
         } catch (error) {
-          document.documentElement.dataset.theme = "light";
+          document.documentElement.dataset.theme = "dark";
         }
       })();
     </script>

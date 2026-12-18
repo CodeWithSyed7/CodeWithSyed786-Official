@@ -27,15 +27,15 @@ export default function Hero() {
               <span className="hero-word" style={{ "--word-index": 0 }}>
                 Syed
               </span>{" "}
-              <span className="hero-word" style={{ "--word-index": 1 }}>
+              <span className="hero-word shine" style={{ "--word-index": 1 }}>
                 Eman
               </span>
               <br />
               <span className="hero-word" style={{ "--word-index": 2 }}>
                 Ali
               </span>{" "}
-              <span className="hero-word" style={{ "--word-index": 3 }}>
-                Shah<span className="accent">.</span>
+              <span className="hero-word shine" style={{ "--word-index": 3 }}>
+                Shah.
               </span>
             </span>
           </h1>
@@ -79,6 +79,13 @@ export default function Hero() {
               <strong>Style</strong> — Build → debug → improve
             </span>
           </div>
+
+          <a className="scroll-cue" href="#about">
+            <span className="cue-arrow" aria-hidden="true">
+              ↓
+            </span>
+            Scroll to explore
+          </a>
         </Reveal>
 
         <Reveal delay={120}>
@@ -97,6 +104,17 @@ export default function Hero() {
                 <span className="handle">@{profile.brand}</span>
               </figcaption>
             </figure>
+            <div className="hero-badges" aria-hidden="true">
+              <span className="hero-badge hero-badge-1">
+                <b>React</b> interfaces
+              </span>
+              <span className="hero-badge hero-badge-2">
+                <b>JavaScript</b> daily
+              </span>
+              <span className="hero-badge hero-badge-3">
+                Mobile-first <b>UI</b>
+              </span>
+            </div>
             <p className="portrait-note">
               <strong>Developing, honestly.</strong> This portfolio shows real
               projects at their actual stage — built work, work in progress,

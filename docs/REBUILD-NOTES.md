@@ -31,22 +31,31 @@ original source, and it does not copy files from the old bundle.
   variables at the top), sections in `src/components/*.jsx`, title/SEO
   in `index.html`. (TypeScript still appears in the *content* as a skill
   he is learning — that is honest copy, not the site's stack.)
-- **Design:** natural white background, charcoal/slate typography, one
-  restrained blue accent (`#2563eb` family), hairline borders, soft
-  realistic shadows. Dark theme is deep slate with a lighter blue for
-  contrast. No decorative gradients, glow, glassmorphism, orange/gold,
-  marquee, or duplicated project cards.
-- **Layout:** editorial, asymmetric two-column sections; numbered mono
-  section eyebrows; project case-study rows with large index numbers;
-  concept projects in a clearly separated, dashed-border group.
+- **Design (revised 2026-12-19, owner feedback):** the first rebuild felt
+  too big/long with "no feeling". The owner asked for the feel of his
+  current live site — premium, unique, shining colours, compact
+  small-but-amazing layout. Now: dark-first blue/cyan/teal gradients,
+  glow blobs, glass cards and floating pill navigation, serif display
+  type, tech marquee (fed by the same skills data), gradient-ring portrait
+  with floating badges and pointer tilt, card cursor-spotlight, scroll
+  progress hairline, active-section nav highlighting, glowing journey
+  timeline. Light theme keeps the shine with contrast-checked colours
+  (fixing the old site's washed-out light mode). All honest content,
+  structure, SEO and accessibility from the first rebuild are unchanged;
+  still no JARVIS assistant, fake form, stats or testimonials.
+- **Layout:** compact sections (much tighter vertical rhythm), pill
+  eyebrows, three-column service/project/concept cards on desktop,
+  two-column skills/journey, concept projects in a clearly separated,
+  dashed-border group.
 - **Hero slideshow (owner request):** five programming photos from Unsplash
   slide horizontally + crossfade every ~5s behind a strong solid veil
   (88–92% opacity, stronger on mobile) so text contrast never depends on
   the photo. Dot buttons with aria-labels, pause on hover/focus/hidden
   tab/out-of-view, static first frame under `prefers-reduced-motion`,
   first image eager/`fetchPriority="high"`, rest lazy, `srcSet` 800w/1600w,
-  preconnect to `images.unsplash.com`. Credits in README + footer. The rest
-  of the page stays natural white/slate.
+  preconnect to `images.unsplash.com`. Credits in README + footer. The veil
+  is now a blue/cyan gradient so the photos shine through more, while text
+  contrast stays independent of the photo.
 - **Motion:** hero heading slides in word by word on load; section headings
   and content slide in from alternating sides (24–36px, ~620ms, once) via
   IntersectionObserver. Transform/opacity only, `overflow-x: clip`, fully
@@ -73,9 +82,9 @@ original source, and it does not copy files from the old bundle.
   focus returns to the button). "Explore" is the hero/top anchor and
   appears in the mobile menu and footer.
 - **Theme:** circular sun/moon switch, `aria-pressed`, persisted in
-  `localStorage` (`codewithsyed786-theme`), defaults to
-  `prefers-color-scheme`, inline init script in `index.html` prevents a
-  flash of the wrong theme.
+  `localStorage` (`codewithsyed786-theme`); first visits start dark (the
+  signature look), saved choice wins after that; inline init script in
+  `index.html` prevents a flash of the wrong theme.
 - **JARVIS:** removed entirely — no floating launcher, dialog, voice UI or
   related code exists in this source. JARVIS appears only as a labelled
   concept in Projects.

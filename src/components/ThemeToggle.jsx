@@ -4,15 +4,15 @@ const STORAGE_KEY = "codewithsyed786-theme";
 
 function currentTheme() {
   if (typeof document !== "undefined") {
-    return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    return document.documentElement.dataset.theme === "light" ? "light" : "dark";
   }
-  return "light";
+  return "dark";
 }
 
 /**
  * Circular light/dark switch. The initial theme is set by the inline script
- * in index.html (saved preference, else OS setting) so there is no flash;
- * this component only flips and persists it.
+ * in index.html (saved preference, else dark — the signature look) so there
+ * is no flash; this component only flips and persists it.
  */
 export default function ThemeToggle() {
   const [theme, setTheme] = useState(currentTheme);

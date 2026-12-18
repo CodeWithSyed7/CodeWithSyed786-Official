@@ -83,17 +83,18 @@ component changes.
 
 ## Design and content rules
 
-- Natural white / deep slate themes, charcoal-slate type, one restrained
-  blue accent, hairline borders, soft shadows. No decorative gradients,
-  glow, glassmorphism, marquees or duplicated cards. The one deliberate
-  exception is the hero: five programming photos slide behind a strong
-  readability overlay (pauses on hover/focus/hidden tab, static under
-  reduced motion), while the rest of the page stays natural white/slate.
+- Look and feel follows the original live site (owner request,
+  2026-12-19): dark-first, shining blue/cyan/teal gradients, soft glow,
+  glass surfaces, floating pill navigation, serif display type, a tech
+  marquee, compact sections and rich CSS animation (hero slideshow of five
+  programming photos, word-by-word heading, scroll reveals, card spotlight
+  and portrait tilt). Light theme keeps the shine with contrast-checked
+  colours. No animation libraries — CSS plus two tiny pointer hooks.
 - Honest positioning only: no invented experience, statistics,
   testimonials, project features or links. Concepts are labelled concepts.
 - No floating assistant/voice UI. No fake contact form.
 - Accessible anchor navigation, visible focus, reduced-motion support,
-  persistent light/dark theme (saved choice, else OS preference).
+  persistent light/dark theme (saved choice, else dark — the signature look).
 
 ## Content-verification TODOs
 
