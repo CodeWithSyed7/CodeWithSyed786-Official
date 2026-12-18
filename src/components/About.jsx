@@ -1,101 +1,95 @@
+import { profile } from "../data/content";
 import Reveal from "./Reveal";
-import SectionHead from "./SectionHead";
+import { UiIcon } from "./icons";
 
-const facts = [
-  {
-    label: "Studying",
-    value: (
-      <>
-        <strong>Diploma in Computer Information Technology (DAE CIT)</strong> —
-        programming, web development, networks and digital logic.
-      </>
-    ),
-  },
-  {
-    label: "Building with",
-    value: (
-      <>
-        <strong>HTML, CSS, JavaScript and React</strong>, with Git and GitHub
-        for version control on every project.
-      </>
-    ),
-  },
-  {
-    label: "Learning now",
-    value: (
-      <>
-        <strong>TypeScript</strong>, stronger component logic, and how to use
-        AI tools responsibly inside real interfaces.
-      </>
-    ),
-  },
-  {
-    label: "Right now",
-    value: (
-      <>
-        Learning <strong>TypeScript properly, one project at a time</strong> —
-        and rebuilding this portfolio as editable source instead of a compiled
-        bundle. You&rsquo;re looking at the result.
-      </>
-    ),
-  },
-  {
-    label: "Interests",
-    value: (
-      <>
-        Web development, artificial intelligence, design &amp; UI/UX, and
-        cybersecurity — the last one as a learner, not an expert.
-      </>
-    ),
-  },
+/**
+ * About: balanced two columns — portrait (with a small workspace
+ * photo accent) on the left, heading/bio/checklist on the right, so
+ * text and photo never compete for the same space.
+ */
+const checklist = [
+  "Web Development",
+  "AI Applications",
+  "Creative Problem Solving",
+  "Continuous Learning",
 ];
 
 export default function About() {
   return (
     <section className="section" id="about" aria-labelledby="about-heading">
-      <div className="container">
-        <SectionHead
-          index="01"
-          eyebrow="About"
-          title="A developing developer, building in the open."
-          headingId="about-heading"
-        />
+      <div className="container about-grid">
+        <Reveal variant="left">
+          <div className="about-media">
+            <figure className="about-portrait">
+              <img
+                src={profile.avatarUrl}
+                alt={`Portrait of ${profile.name}`}
+                width={460}
+                height={460}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <img
+              className="about-workspace"
+              src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=720&q=80"
+              alt="A laptop on a desk showing code in an editor"
+              loading="lazy"
+              decoding="async"
+            />
+            <p className="about-media-caption" aria-hidden="true">
+              Code · Create · Innovate
+            </p>
+          </div>
+        </Reveal>
 
-        <div className="about-grid">
-          <Reveal variant="left">
-            <div className="about-copy">
-              <p>
-                I&rsquo;m <strong>Syed Eman Ali Shah</strong>, a Computer
-                Information Technology student focused on frontend development
-                and modern web interfaces.
-              </p>
-              <p>
-                I build responsive websites with{" "}
-                <strong>HTML, CSS, JavaScript and React</strong>, and I&rsquo;m
-                improving through real projects, practical debugging and
-                consistent practice — not by claiming experience I don&rsquo;t
-                have yet.
-              </p>
-              <p>
-                My focus is simple: write clean code, create useful user
-                experiences, and keep learning through real-world web
-                development. When something on this page is a concept rather
-                than a finished product, it says so.
-              </p>
-            </div>
-          </Reveal>
+        <Reveal variant="right" delay={100}>
+          <div className="about-copy">
+            <p className="eyebrow">
+              <span className="eyebrow-dash" aria-hidden="true" />
+              About Me
+            </p>
+            <h2 id="about-heading">
+              A Passionate Software <span className="accent">Developer</span>
+            </h2>
+            <p>
+              I&rsquo;m <strong>{profile.name}</strong>, a 3rd year CIT student
+              and web developer. I love building useful web apps, exploring AI
+              technologies and learning new skills every day.
+            </p>
+            <p>
+              Most of my work is <strong>HTML, CSS, JavaScript and React</strong>,
+              with Git and GitHub for version control; TypeScript is what
+              I&rsquo;m learning now, one project at a time. I&rsquo;d rather
+              ship a small thing that actually works than promise a big thing
+              that doesn&rsquo;t — and when something here is a concept rather
+              than a finished product, it says so.
+            </p>
 
-          <Reveal variant="right" delay={100}>
-            <ul className="about-facts">
-              {facts.map((fact) => (
-                <li key={fact.label}>
-                  <span className="fact-label">{fact.label}</span>
-                  <span className="fact-value">{fact.value}</span>
+            <ul className="about-checklist">
+              {checklist.map((item) => (
+                <li key={item}>
+                  <span className="check-badge" aria-hidden="true">
+                    <UiIcon name="check" size={13} />
+                  </span>
+                  {item}
                 </li>
               ))}
             </ul>
-          </Reveal>
-        </div>
+
+            <div className="about-actions">
+              <a className="btn btn-primary" href="#resume">
+                Know More About Me
+                <span className="arrow" aria-hidden="true">
+                  →
+                </span>
+              </a>
+              <a className="btn btn-secondary" href="#journey">
+                My Journey
+              </a>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

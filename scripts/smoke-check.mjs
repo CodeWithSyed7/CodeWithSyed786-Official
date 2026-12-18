@@ -4,7 +4,7 @@
  * Fails loudly if the built page is missing its title, meta description,
  * canonical URL, root element, or bundled assets.
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -33,6 +33,23 @@ if (existsSync(distIndex)) {
   check("no floating assistant markup", !/jarvis/i.test(html));
   check("web manifest linked", html.includes('rel="manifest" href="/site.webmanifest"'));
   check("og:image:alt present", html.includes('property="og:image:alt"'));
+}
+
+// Redesign checks against the bundled JS/CSS: featured projects present,
+// cover manager + closing CTA shipped, premium-dark palette, and none of
+// the reference-image details that are NOT his (different email etc.).
+const assetsDir = join(root, "dist", "assets");
+if (existsSync(assetsDir)) {
+  const bundle = readdirSync(assetsDir)
+    .filter((file) => /\.(js|css)$/.test(file))
+    .map((file) => readFileSync(join(assetsDir, file), "utf8"))
+    .join("\n");
+  for (const label of ["Eman AI", "Quespry", "PromptForge", "Manage covers", "Thanks for visiting"]) {
+    check(`bundle contains "${label}"`, bundle.includes(label));
+  }
+  check("premium dark palette shipped", bundle.includes("#070b14") && bundle.includes("#1677ff"));
+  check("no reference-image email", !bundle.includes("syedemanali550"));
+  check("no light-theme toggle", !bundle.includes("Switch to light theme"));
 }
 
 for (const file of ["robots.txt", "sitemap.xml", "favicon.svg", "site.webmanifest"]) {

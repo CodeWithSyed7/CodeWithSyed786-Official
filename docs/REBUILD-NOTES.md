@@ -174,3 +174,52 @@ npm run build     # Vite production build
 npm run smoke     # check dist/ title, meta, manifest, assets
 npm run preview   # serve dist/ and click through every section/theme
 ```
+
+## PRD redesign (2026-12-19, later the same day)
+
+Implemented the owner's master PRD + two design references in this
+rebuild only (nothing pushed/merged/deployed; pre-redesign source backed
+up outside the repo folder):
+
+- **Design:** premium dark only — exact PRD palette (`#070B14`,
+  `#0B1220`, `#101A2C`, `#111C30`, `#F5F7FC`, `#AAB5C8`, `#1677FF`,
+  `#258BFF`, `#24334C`, `#142B4B`), white type, electric blue used
+  strategically, compact sections, real workspace photography, subtle
+  reveals, reduced-motion respected. Light theme + toggle and the tech
+  marquee were removed as they broke the identity.
+- **Hero (reference 1):** "Hi, I'm Syed Eman", Software Developer pill,
+  websites/apps/WhatsApp AI agents framing, View My Projects + Contact
+  Me, honest tech row (React/JavaScript/HTML/CSS/Tailwind/GitHub — NOT
+  the references' Next.js/Node/Python), his GitHub-avatar portrait
+  (verified loading) in an asymmetric blue-edged frame, handwritten
+  "Code With Syed786" caption below the frame (never over the face),
+  five-photo workspace slideshow behind a dark veil.
+- **Projects:** featured row Eman AI / Quespry / PromptForge (owner
+  confirmed Quespry + PromptForge are his real projects; no verified
+  links, so none shown), then More work (AstraFlow AI concept, Dr. Kinza
+  Saleem client portfolio with its verified link), then concepts
+  (ARVIONEX, Hospital Connect, JARVIS). Cover management is real:
+  per-project upload/replace/remove with preview, JPG/PNG/WebP + 8 MB
+  validation, canvas centre-crop to 16:10 + resize/compress, persisted
+  in IndexedDB (localStorage fallback) and labelled browser-only in the
+  UI; permanent covers via `image:` in content.js + `public/projects/`;
+  designed browser-frame placeholder when no cover exists.
+- **Skills:** authentic Devicon/Simple Icons logos on dark tiles grouped
+  by purpose, honest level labels kept. (OpenAI's logo was removed from
+  Simple Icons, so the AI-tools tile uses the Gemini logo.)
+- **Contact:** split layout (existing email, WhatsApp, Location:
+  Pakistan, socials) + a working form that validates and opens WhatsApp
+  or the email app with the message prefilled, with a success note
+  explaining the visitor presses send there. No fake silent submit.
+- **Also:** About two-column with portrait + workspace accent and
+  checklist, Services with icons + honest status, Journey vertical
+  timeline + workspace photo, closing "Thanks for visiting!" CTA over a
+  workspace photo, premium footer with photo/logo credits. Reference
+  details that are not his (different email, invented links) were not
+  adopted.
+- **QA:** `npm run build` + `npm run smoke` pass (smoke extended with
+  redesign checks). Headless-Chrome QA (desktop 1440 + mobile 390,
+  screenshots in `../qa-prd/`): 21/21 checks — no console errors, no
+  horizontal overflow, caption clear of the portrait, cover
+  upload/preview/save/persist-after-reload/remove, invalid-file
+  rejection, form validation + WhatsApp compose, mobile menu.

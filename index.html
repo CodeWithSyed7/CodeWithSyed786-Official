@@ -1,16 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Syed Eman Ali Shah (CodeWithSyed786) — Computer Information Technology student and frontend developer building responsive websites, web interfaces and practical AI-assisted projects with React, JavaScript and TypeScript."
+      content="Syed Eman (CodeWithSyed786) — software developer and Computer Information Technology student building modern websites, mobile apps and WhatsApp AI agents with React, JavaScript and TypeScript."
     />
     <meta name="author" content="Syed Eman Ali Shah" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#edf3ff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#040b1a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#070b14" />
 
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
     <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin />
@@ -43,20 +42,9 @@
 
     <title>Syed Eman Ali Shah | Frontend Developer — CodeWithSyed786</title>
 
-    <!-- Set the theme before first paint to avoid a flash of the wrong theme.
-         Dark is the signature look (like the original site), so first visits
-         start dark; after that the visitor's saved choice always wins. -->
+    <!-- Premium dark only: the design identity is deep navy + electric blue. -->
     <script>
-      (function () {
-        try {
-          var saved = window.localStorage.getItem("codewithsyed786-theme");
-          var theme = saved === "light" || saved === "dark" ? saved : "dark";
-          document.documentElement.dataset.theme = theme;
-          document.documentElement.style.colorScheme = theme;
-        } catch (error) {
-          document.documentElement.dataset.theme = "dark";
-        }
-      })();
+      document.documentElement.style.colorScheme = "dark";
     </script>
 
     <script type="application/ld+json">

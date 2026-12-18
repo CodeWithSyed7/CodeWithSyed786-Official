@@ -1,12 +1,9 @@
 import { navLinks, profile, socials } from "../data/content";
+import { SocialIcon } from "./icons";
 
 export default function Footer() {
   const year = new Date().getFullYear();
-  const exploreLinks = [
-    { label: "Explore", href: "#explore" },
-    ...navLinks,
-    { label: "Resume", href: "#resume" },
-  ];
+  const exploreLinks = [...navLinks, { label: "Resume", href: "#resume" }];
 
   return (
     <footer className="site-footer">
@@ -17,16 +14,31 @@ export default function Footer() {
               <span className="brand-mark" aria-hidden="true">
                 {"</>"}
               </span>
-              <span>
-                {profile.brand}
-                <small>Frontend Developer</small>
+              <span className="brand-text">
+                {profile.shortName}
+                <small>Build · Learn · Grow</small>
               </span>
             </a>
             <p>
-              {profile.name} — {profile.study.toLowerCase()} building
-              responsive websites and practical AI-assisted projects, one real
-              project at a time.
+              {profile.name} — {profile.study.toLowerCase()} building modern
+              websites, mobile apps and WhatsApp AI agents, one real project
+              at a time.
             </p>
+            <ul className="social-row" aria-label="Social profiles">
+              {socials.map((social) => (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${social.label} — ${social.handle} (opens in a new tab)`}
+                    title={`${social.label} · ${social.handle}`}
+                  >
+                    <SocialIcon label={social.label} size={18} />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <nav className="footer-col" aria-label="Footer">
@@ -44,7 +56,7 @@ export default function Footer() {
             <h3>Connect</h3>
             <ul>
               <li>
-                <a href={`mailto:${profile.email}`}>Email</a>
+                <a href={`mailto:${profile.email}`}>{profile.email}</a>
               </li>
               <li>
                 <a href={profile.whatsappUrl} target="_blank" rel="noopener noreferrer">
@@ -66,15 +78,19 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p>
-            © {year} {profile.name} · {profile.brand}. All rights reserved.
+            © {year} {profile.shortName}. All rights reserved.
             <br />
             <small>
-              Hero background photos via{" "}
+              Workspace photos via{" "}
               <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">
                 Unsplash
               </a>
-              .
+              . Technology logos via Devicon and Simple Icons.
             </small>
+          </p>
+          <p className="footer-credit">
+            {profile.brand} <span aria-hidden="true">❤</span>
+            <span className="visually-hidden">(made with care)</span>
           </p>
           <a href="#explore">Back to top ↑</a>
         </div>

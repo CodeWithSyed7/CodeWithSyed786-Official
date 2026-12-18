@@ -1,36 +1,43 @@
 import { skillGroups } from "../data/content";
 import Reveal from "./Reveal";
 import SectionHead from "./SectionHead";
+import { TechIcon } from "./icons";
 
 /**
- * Skills grouped by purpose, each with an honest level label.
- * Deliberately no percentage bars — they imply a precision nobody can verify.
+ * Skills as a premium logo showcase: authentic technology logos on
+ * dark tiles, grouped by purpose, each with an honest level label.
+ * Deliberately no percentage bars — they imply a precision nobody
+ * can verify. Only technologies he actually uses are listed.
  */
 export default function Skills() {
   return (
-    <section className="section section-alt" id="skills" aria-labelledby="skills-heading">
+    <section className="section" id="skills" aria-labelledby="skills-heading">
       <div className="container">
         <SectionHead
-          index="02"
-          eyebrow="Skills"
-          title="Growing through practical work."
-          lede="A realistic snapshot of what I use today and what I'm actively improving. Levels are stated plainly instead of dressed up as percentages."
+          eyebrow="My Skills"
+          title={
+            <>
+              Technologies I <span className="accent">Work With</span>
+            </>
+          }
+          lede="A mix of modern tools and technologies to build fast, responsive and user-friendly applications — with levels stated plainly instead of dressed up as percentages."
           headingId="skills-heading"
         />
 
-        <div className="skills-list">
+        <div className="skills-groups">
           {skillGroups.map((group, index) => (
-            <Reveal key={group.title} variant={index % 2 === 0 ? "left" : "right"} delay={index * 60}>
+            <Reveal key={group.title} variant={index % 2 === 0 ? "left" : "right"} delay={index * 50}>
               <div className="skill-group">
-                <div>
+                <div className="skill-group-head">
                   <h3>{group.title}</h3>
-                  <p className="group-summary">{group.summary}</p>
+                  <p>{group.summary}</p>
                 </div>
-                <ul className="skill-items" aria-label={`${group.title} skills`}>
+                <ul className="skill-tiles" aria-label={`${group.title} skills`}>
                   {group.skills.map((skill) => (
-                    <li className="skill-chip" key={skill.name}>
-                      {skill.name}
-                      <span className="level">{skill.level}</span>
+                    <li className="skill-tile" key={skill.name}>
+                      <TechIcon name={skill.name} size={36} />
+                      <span className="skill-name">{skill.name}</span>
+                      <span className="skill-level">{skill.level}</span>
                     </li>
                   ))}
                 </ul>

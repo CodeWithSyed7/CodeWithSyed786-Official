@@ -1,32 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { navLinks, profile } from "../data/content";
-import ThemeToggle from "./ThemeToggle";
 
 /**
- * Sticky header with real anchor navigation. On smaller screens the links
- * move behind an accessible disclosure ("Menu") button that closes on link
- * selection, on Escape, and when the viewport grows back to desktop size.
+ * Floating glass-pill header like the current live site
+ * (separate brand / nav / action pills, shrinks after 50px scroll): </> Syed Eman brand,
+ * anchor navigation with a blue active indicator, and a "Let's Talk"
+ * call to action. On smaller screens the links move behind an
+ * accessible menu button (closes on selection, Escape, or resize up).
+ * The site is premium-dark only, so there is no light-theme toggle.
  */
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeHref, setActiveHref] = useState(null);
+  const [activeHref, setActiveHref] = useState("#explore");
+  const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef(null);
-  const progressRef = useRef(null);
 
-  // Scroll progress hairline + highlight the nav link for the section
-  // currently on screen. Both are decorative aids; anchors work regardless.
   useEffect(() => {
-    let frame = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-        if (progressRef.current) {
-          progressRef.current.style.transform = `scaleX(${ratio})`;
-        }
-      });
-    };
+    const onScroll = () => setScrolled(window.scrollY > 50);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -46,7 +36,6 @@ export default function Header() {
       }
     }
     return () => {
-      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       observer?.disconnect();
     };
@@ -56,7 +45,6 @@ export default function Header() {
 
   useEffect(() => {
     if (!menuOpen) return;
-
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
@@ -67,7 +55,6 @@ export default function Header() {
     const onBreakpointChange = (event) => {
       if (event.matches) setMenuOpen(false);
     };
-
     document.addEventListener("keydown", onKeyDown);
     desktopQuery.addEventListener("change", onBreakpointChange);
     return () => {
@@ -76,23 +63,18 @@ export default function Header() {
     };
   }, [menuOpen]);
 
-  const mobileLinks = [
-    { label: "Explore", href: "#explore" },
-    ...navLinks,
-    { label: "Resume", href: "#resume" },
-  ];
+  const mobileLinks = [...navLinks, { label: "Resume", href: "#resume" }];
 
   return (
-    <header className="site-header">
-      <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
+    <header className="site-header" data-scrolled={scrolled}>
       <div className="container header-inner">
         <a className="brand" href="#explore" aria-label={`${profile.brand} — back to top`}>
           <span className="brand-mark" aria-hidden="true">
             {"</>"}
           </span>
-          <span>
-            {profile.brand}
-            <small>Frontend Developer</small>
+          <span className="brand-text">
+            {profile.shortName}
+            <small>{profile.brand}</small>
           </span>
         </a>
 
@@ -103,6 +85,7 @@ export default function Header() {
                 <a
                   href={link.href}
                   aria-current={activeHref === link.href ? "true" : undefined}
+                  data-active={activeHref === link.href}
                 >
                   {link.label}
                 </a>
@@ -112,10 +95,12 @@ export default function Header() {
         </nav>
 
         <div className="header-actions">
-          <a className="btn btn-secondary header-resume" href="#resume">
-            Resume
+          <a className="btn btn-primary btn-small header-cta" href="#contact">
+            Let&rsquo;s Talk
+            <span className="arrow" aria-hidden="true">
+              →
+            </span>
           </a>
-          <ThemeToggle />
           <button
             ref={menuButtonRef}
             type="button"
@@ -126,31 +111,14 @@ export default function Header() {
             onClick={() => setMenuOpen((open) => !open)}
           >
             {menuOpen ? (
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                aria-hidden="true"
-                focusable="false"
-              >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">
                 <path d="M18 6 6 18M6 6l12 12" />
               </svg>
             ) : (
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                aria-hidden="true"
-                focusable="false"
-              >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">
                 <path d="M4 7h16M4 12h16M4 17h16" />
               </svg>
             )}
-            <span className="menu-label">Menu</span>
           </button>
         </div>
       </div>
@@ -164,16 +132,18 @@ export default function Header() {
       >
         <div className="container">
           <ul>
-            {mobileLinks.map((link, index) => (
+            {mobileLinks.map((link) => (
               <li key={`${link.href}-${link.label}`}>
-                <a href={link.href} onClick={closeMenu}>
+                <a href={link.href} onClick={closeMenu} data-active={activeHref === link.href}>
                   {link.label}
-                  <span className="nav-index" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                 </a>
               </li>
             ))}
+            <li>
+              <a className="btn btn-primary mobile-cta" href="#contact" onClick={closeMenu}>
+                Let&rsquo;s Talk →
+              </a>
+            </li>
           </ul>
         </div>
       </nav>

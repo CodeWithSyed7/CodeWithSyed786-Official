@@ -1,11 +1,16 @@
 import { profile } from "../data/content";
 import HeroSlideshow from "./HeroSlideshow";
 import Reveal from "./Reveal";
+import { TechIcon } from "./icons";
 
 /**
- * Editorial hero: who he is, what he builds, and two clear next steps.
- * No statistics or claims — just an honest status line.
+ * Homepage hero, following design reference 1: introduction on the
+ * left, his own portrait on the right in an asymmetric frame, a real
+ * coding-workspace photo slideshow behind a dark veil, and a row of
+ * the technologies he actually builds with. No statistics or claims.
  */
+const heroTech = ["React", "JavaScript", "HTML", "CSS", "Tailwind CSS", "GitHub"];
+
 export default function Hero() {
   return (
     <section className="hero" id="explore" aria-labelledby="hero-heading">
@@ -16,81 +21,57 @@ export default function Hero() {
         seconds.
       </p>
       <div className="container hero-grid">
-        <Reveal>
-          <p className="hero-status">
+        <Reveal variant="left">
+          <p className="hero-pill">
             <span className="dot" aria-hidden="true" />
-            Open to small projects &amp; learning roles
+            Software Developer
           </p>
 
-          <h1 id="hero-heading" aria-label="Syed Eman Ali Shah">
-            <span aria-hidden="true">
-              <span className="hero-word" style={{ "--word-index": 0 }}>
-                Syed
-              </span>{" "}
-              <span className="hero-word shine" style={{ "--word-index": 1 }}>
-                Eman
-              </span>
-              <br />
-              <span className="hero-word" style={{ "--word-index": 2 }}>
-                Ali
-              </span>{" "}
-              <span className="hero-word shine" style={{ "--word-index": 3 }}>
-                Shah.
-              </span>
-            </span>
+          <h1 id="hero-heading">
+            Hi, I&rsquo;m
+            <br />
+            <span className="accent">{profile.shortName}</span>
+            <span className="visually-hidden"> ({profile.name})</span>
           </h1>
 
           <p className="hero-role">
-            I build websites that work properly on a phone — not just in a
+            I build modern websites, mobile apps and WhatsApp AI agents —
+            digital solutions that work properly on a phone, not just in a
             screenshot.
           </p>
 
           <p className="hero-copy">
-            I&rsquo;m a Computer Information Technology student and frontend
-            developer. Most of my work is HTML, CSS, JavaScript and React;
-            TypeScript is what I&rsquo;m learning now. I&rsquo;d rather ship a
-            small thing that actually works than promise a big thing that
-            doesn&rsquo;t — this page follows the same rule.
+            I&rsquo;m a 3rd year Computer Information Technology student and
+            frontend developer, building with HTML, CSS, JavaScript and React
+            and learning in the open. What&rsquo;s on this page is labelled at
+            its real stage — built work, work in progress, and concepts.
           </p>
 
           <div className="hero-actions">
             <a className="btn btn-primary" href="#projects">
-              View projects
+              View My Projects
               <span className="arrow" aria-hidden="true">
                 →
               </span>
             </a>
             <a className="btn btn-secondary" href="#contact">
-              Contact me
-            </a>
-            <a className="btn btn-secondary" href="#resume">
-              Resume
+              Contact Me
             </a>
           </div>
 
-          <div className="hero-meta" aria-label="Current focus">
-            <span>
-              <strong>Focus</strong> — React + JavaScript
-            </span>
-            <span>
-              <strong>Learning</strong> — TypeScript
-            </span>
-            <span>
-              <strong>Style</strong> — Build → debug → improve
-            </span>
-          </div>
-
-          <a className="scroll-cue" href="#about">
-            <span className="cue-arrow" aria-hidden="true">
-              ↓
-            </span>
-            Scroll to explore
-          </a>
+          <ul className="hero-tech" aria-label="Technologies I build with">
+            {heroTech.map((tech) => (
+              <li key={tech}>
+                <TechIcon name={tech} size={30} />
+                <span>{tech === "Tailwind CSS" ? "Tailwind" : tech}</span>
+              </li>
+            ))}
+          </ul>
         </Reveal>
 
-        <Reveal delay={120}>
-          <div className="hero-portrait">
-            <figure className="portrait-card" style={{ margin: 0 }}>
+        <Reveal variant="right" delay={120}>
+          <figure className="hero-portrait">
+            <div className="portrait-frame">
               <img
                 src={profile.avatarUrl}
                 alt={`Portrait of ${profile.name}`}
@@ -98,29 +79,10 @@ export default function Hero() {
                 height={460}
                 loading="eager"
                 decoding="async"
+                fetchPriority="high"
               />
-              <figcaption className="portrait-caption">
-                <span className="name">{profile.name}</span>
-                <span className="handle">@{profile.brand}</span>
-              </figcaption>
-            </figure>
-            <div className="hero-badges" aria-hidden="true">
-              <span className="hero-badge hero-badge-1">
-                <b>React</b> interfaces
-              </span>
-              <span className="hero-badge hero-badge-2">
-                <b>JavaScript</b> daily
-              </span>
-              <span className="hero-badge hero-badge-3">
-                Mobile-first <b>UI</b>
-              </span>
             </div>
-            <p className="portrait-note">
-              <strong>Developing, honestly.</strong> This portfolio shows real
-              projects at their actual stage — built work, work in progress,
-              and concepts are labelled as what they are.
-            </p>
-          </div>
+          </figure>
         </Reveal>
       </div>
     </section>

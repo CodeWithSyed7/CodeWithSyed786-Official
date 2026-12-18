@@ -18,9 +18,8 @@ export default function Resume() {
     <section className="section section-alt" id="resume" aria-labelledby="resume-heading">
       <div className="container">
         <SectionHead
-          index="06"
           eyebrow="Resume"
-          title="The short version, on one page."
+          title={<>The Short Version, <span className="accent">On One Page</span></>}
           lede="Education, experience and skills as they actually stand. Print it or save it as a PDF straight from your browser."
           headingId="resume-heading"
         />

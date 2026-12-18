@@ -17,12 +17,21 @@
  * - No statistics, testimonials or achievements without a real source.
  */
 
+import { portraitPhoto } from "./photos";
+
 export const profile = {
   name: "Syed Eman Ali Shah",
+  shortName: "Syed Eman",
+  location: "Pakistan",
   brand: "CodeWithSyed786",
   role: "Frontend developer",
   study: "Computer Information Technology student",
-  avatarUrl: "https://avatars.githubusercontent.com/u/284961348?v=4",
+  // PORTRAIT PHOTO: to swap in a new photo, change ONLY this one line.
+  // Either paste a new image URL, or put the file in public/ (for
+  // example public/portrait.jpg) and set this to "/portrait.jpg"
+  // (currently the embedded photo from src/data/photos.js).
+  // The hero and About sections both use it automatically.
+  avatarUrl: portraitPhoto,
   email: "sg541914@gmail.com",
   whatsappUrl: "https://wa.me/923416130231",
   siteUrl: "https://codewithsyed786-official.vercel.app/",
@@ -52,12 +61,13 @@ export const socials = [
   },
 ];
 
-/** Primary navigation. "Explore" and "Resume" are handled separately in the header/footer. */
+/** Primary navigation, in page order. "Resume" is handled separately in the header/footer. */
 export const navLinks = [
+  { label: "Home", href: "#explore" },
   { label: "About", href: "#about" },
+  { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
   { label: "Journey", href: "#journey" },
   { label: "Contact", href: "#contact" },
 ];
@@ -144,11 +154,31 @@ export const services = [
   },
 ];
 
-/** Work already shown publicly on the previous portfolio. */
+/**
+ * PROJECT COVER IMAGES — two ways to set one:
+ *
+ * 1) PERMANENT (recommended, ships with the site for every visitor):
+ *    Save your screenshot into the `public/projects/` folder, then set
+ *    the project's `image` field below to that path, for example:
+ *        image: "/projects/eman-ai.png",
+ *    JPG, PNG or WebP all work. A wide screenshot (about 16:10, e.g.
+ *    1280x800) fits the card best; it is cropped to fill, never stretched.
+ *
+ * 2) QUICK PREVIEW (no code): use the "Manage covers" button in the
+ *    Projects section to upload/replace/remove a cover right in the
+ *    browser. That copy is saved only in that browser (IndexedDB), so
+ *    other visitors won't see it — use option 1 to publish a cover.
+ *
+ * Leave `image: ""` and the card shows a clean designed placeholder
+ * with the project name instead of a fake screenshot.
+ */
+
+/** Featured work — the three projects shown first, as in the design references. */
 export const featuredProjects = [
   {
-    name: "Eman AI Islamic Assistant",
+    name: "Eman AI",
     status: "Built project",
+    category: "Islamic Assistant",
     description:
       "A conversational Islamic knowledge assistant designed to make learning resources easier to explore through a focused, accessible web interface, bringing AI-assisted interaction and a clean user experience together.",
     highlights: [
@@ -156,11 +186,39 @@ export const featuredProjects = [
       "AI-assisted responses presented in a calm, readable layout",
     ],
     tech: ["React", "AI", "Web"],
+    image: "", // permanent cover, e.g. "/projects/eman-ai.png" (see note above)
     // No verified public link yet — add one here only after checking it.
   },
   {
+    name: "Quespry",
+    status: "Built project",
+    category: "Math Scanner App",
+    description:
+      "A math question scanner for students — point it at a maths question and get help working through it, instead of staring at a blank page.",
+    highlights: [],
+    tech: [],
+    image: "", // permanent cover, e.g. "/projects/quespry.png" (see note above)
+    // No verified public link yet — add one here only after checking it.
+  },
+  {
+    name: "PromptForge",
+    status: "Built project",
+    category: "Prompt Manager",
+    description:
+      "A smart prompt manager app for saving, organising and reusing the AI prompts that actually work, instead of losing them in old chat threads.",
+    highlights: [],
+    tech: [],
+    image: "", // permanent cover, e.g. "/projects/promptforge.png" (see note above)
+    // No verified public link yet — add one here only after checking it.
+  },
+];
+
+/** More real work, shown after the featured three so nothing is lost. */
+export const moreProjects = [
+  {
     name: "AstraFlow AI",
     status: "Concept in development",
+    category: "AI Workspace",
     description:
       "A multi-agent AI workspace concept for organising development tasks and working with specialist assistants, built around practical workflows and a streamlined developer experience.",
     highlights: [
@@ -168,10 +226,12 @@ export const featuredProjects = [
       "Focused on developer task organisation, not a finished product",
     ],
     tech: ["React", "AI", "Workflow"],
+    image: "", // permanent cover, e.g. "/projects/astraflow-ai.png" (see note above)
   },
   {
     name: "Dr. Kinza Saleem",
     status: "Client portfolio",
+    category: "Professional Portfolio",
     description:
       "A responsive professional portfolio created for a real client, with clear content structure and a polished interface presenting services, information and contact details across desktop and mobile screens.",
     highlights: [
@@ -179,6 +239,7 @@ export const featuredProjects = [
       "Responsive layout checked across desktop and mobile",
     ],
     tech: ["React", "CSS", "Responsive UI"],
+    image: "", // permanent cover, e.g. "/projects/dr-kinza-saleem.png" (see note above)
     link: { label: "View live site", href: "https://dr-kinza-portfolio.web.app" },
   },
 ];
@@ -194,6 +255,7 @@ export const conceptProjects = [
     description: "An architecture and AI-related website project, currently in development.",
     highlights: [],
     tech: [],
+    image: "", // permanent cover, e.g. "/projects/my-project.png" (see note above)
   },
   {
     name: "Hospital Connect",
@@ -202,6 +264,7 @@ export const conceptProjects = [
       "An academic project concept for hospital appointments and issue reporting. A study concept, not a deployed hospital system.",
     highlights: [],
     tech: [],
+    image: "", // permanent cover, e.g. "/projects/my-project.png" (see note above)
   },
   {
     name: "JARVIS",
@@ -210,6 +273,7 @@ export const conceptProjects = [
       "An AI personal assistant application concept. It is presented here as a concept only — there is no assistant embedded in this portfolio.",
     highlights: [],
     tech: [],
+    image: "", // permanent cover, e.g. "/projects/my-project.png" (see note above)
   },
 ];
 

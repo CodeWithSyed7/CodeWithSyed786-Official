@@ -34,8 +34,10 @@ npm run preview    # preview the production build locally
 npm run smoke      # sanity-check dist/ output (title, meta, assets)
 ```
 
-No environment variables are required. There is no backend and no contact
-form service configured — contact is via email, WhatsApp and social links.
+No environment variables are required. There is no backend: the contact
+form composes a message and opens WhatsApp or the visitor's email app
+with it prefilled (the visitor presses send there), and project cover
+uploads are saved in the visitor's own browser — see below.
 
 ## Structure
 
@@ -50,11 +52,12 @@ form service configured — contact is via email, WhatsApp and social links.
 ├── src/
 │   ├── main.jsx
 │   ├── App.jsx
-│   ├── styles.css          # design tokens + components (light/dark)
+│   ├── styles.css          # design tokens + components (premium dark)
 │   ├── data/content.js     # ALL copy: profile, skills, services, projects…
-│   └── components/         # Header, Hero (+ HeroSlideshow), About, Skills,
-│                           # Services, Projects, Journey, Resume, Contact,
-│                           # Footer, ThemeToggle, Reveal, SectionHead
+│   ├── lib/coverStore.js   # project cover upload/save (browser storage)
+│   └── components/         # Header, Hero (+ HeroSlideshow), About, Projects,
+│                           # Skills, Services, Journey, Resume, Contact,
+│                           # ClosingCta, Footer, Reveal, SectionHead, icons
 ├── scripts/smoke-check.mjs # dependency-free build sanity check
 ├── docs/REBUILD-NOTES.md   # decisions, unknowns, verification TODOs
 ├── vercel.json             # Vite framework, dist output, SPA rewrite
@@ -70,9 +73,9 @@ so the code is deliberately kept simple and commented.
 - **Words, projects, skills, links:** edit `src/data/content.js`. Almost
   everything visitors read lives in that one file. Change the text between
   the quotes and save; to add a project, copy an existing `{ ... }` block.
-- **Colours, spacing, layout:** edit `src/styles.css`. The colours for the
-  light and dark themes are the `--bg`, `--ink`, `--accent`, … variables
-  at the top of the file — change them there and the whole site follows.
+- **Colours, spacing, layout:** edit `src/styles.css`. The premium-dark
+  palette (`--bg: #070b14`, `--accent: #1677ff`, …) is defined at the top
+  of the file — change it there and the whole site follows.
 - **Sections (About, Projects, Contact…):** each one is a small file in
   `src/components/`, named after the section (for example
   `src/components/Projects.jsx`).
@@ -83,18 +86,18 @@ component changes.
 
 ## Design and content rules
 
-- Look and feel follows the original live site (owner request,
-  2026-12-19): dark-first, shining blue/cyan/teal gradients, soft glow,
-  glass surfaces, floating pill navigation, serif display type, a tech
-  marquee, compact sections and rich CSS animation (hero slideshow of five
-  programming photos, word-by-word heading, scroll reveals, card spotlight
-  and portrait tilt). Light theme keeps the shine with contrast-checked
-  colours. No animation libraries — CSS plus two tiny pointer hooks.
+- Look and feel follows the owner's master PRD + two design references
+  (2026-12-19): premium dark navy (`#070B14` family), white typography,
+  electric blue (`#1677FF`/`#258BFF`) used strategically, real workspace
+  photography, compact sections, hero with his portrait on the home page
+  (reference 1) and the best components from both references. Dark only —
+  no light theme. Subtle scroll reveals and a five-photo hero slideshow;
+  no animation libraries.
 - Honest positioning only: no invented experience, statistics,
   testimonials, project features or links. Concepts are labelled concepts.
-- No floating assistant/voice UI. No fake contact form.
-- Accessible anchor navigation, visible focus, reduced-motion support,
-  persistent light/dark theme (saved choice, else dark — the signature look).
+- No floating assistant/voice UI. No fake contact form (it opens
+  WhatsApp/email with the message prefilled and says so).
+- Accessible anchor navigation, visible focus, reduced-motion support.
 
 ## Content-verification TODOs
 
@@ -104,21 +107,45 @@ See `docs/REBUILD-NOTES.md` for the full list. In short, before production:
    the older `code-with-syed.vercel.app` referenced by the old bundle).
 2. Verify status and add real links for ARVIONEX, Hospital Connect, JARVIS,
    Eman AI and AstraFlow AI when they exist.
-3. Decide whether a contact-form service should be configured; until then
-   the site intentionally links to email/WhatsApp instead.
+3. The contact form opens WhatsApp/email with a prefilled message (no
+   backend). Decide later whether a real form service is wanted.
 4. Decide the fate of the old root `resume.html` (see rebuild notes — the
    new Resume section stands alone and prints to PDF).
 
+## Project cover images
+
+Every project card has a prominent cover area. Two ways to set a cover:
+
+1. **Permanent (for every visitor):** save the screenshot into
+   `public/projects/` (e.g. `public/projects/quespry.png`) and set that
+   project's `image` field in `src/data/content.js` to
+   `"/projects/quespry.png"`. Wide screenshots (~16:10, e.g. 1280×800)
+   fit best; they are cropped to fill, never stretched.
+2. **Quick preview (no code):** click **Manage covers** in the Projects
+   section to upload / replace / remove a cover (JPG, PNG or WebP, max
+   8 MB) with a preview before saving. The image is cropped, resized and
+   compressed in the browser and saved in **that browser only**
+   (IndexedDB) — other visitors won't see it until you use option 1.
+
+With no cover set, the card shows a clean designed placeholder with the
+project name — never a fake screenshot.
+
 ## Photo credits
 
-Hero background photos are from [Unsplash](https://unsplash.com) under the
-Unsplash License:
+Workspace photos are from [Unsplash](https://unsplash.com) under the
+Unsplash License (hero slideshow, About, Journey and closing CTA):
 
 - https://images.unsplash.com/photo-1498050108023-c5249f4df085
 - https://images.unsplash.com/photo-1461749280684-dccba630e2f6
 - https://images.unsplash.com/photo-1555066931-4365d14bab8c
 - https://images.unsplash.com/photo-1517180102446-f3ece451e9d8
 - https://images.unsplash.com/photo-1587620962725-abab7fe55159
+- https://images.unsplash.com/photo-1517694712202-14dd9538aa97
+- https://images.unsplash.com/photo-1496181133206-80ce9b88a853
+- https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2
+
+Technology logos are served from the Devicon and Simple Icons CDNs, with
+a letter fallback if a logo fails to load.
 
 ---
 
