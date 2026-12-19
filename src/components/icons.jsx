@@ -299,6 +299,28 @@ export function UiIcon({ name, size = 20 }) {
           <path d="M9 20v-6h6v6" />
         </svg>
       );
+    case "target":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="5" />
+          <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "chart":
+      return (
+        <svg {...common}>
+          <path d="M4 20V10M10 20V4M16 20v-8M22 20H2" />
+          <path d="m4 12 6-5 5 3 5-6" />
+        </svg>
+      );
+    case "laptop":
+      return (
+        <svg {...common}>
+          <rect x="5" y="4.5" width="14" height="10.5" rx="1.5" />
+          <path d="M2.5 19.5h19l-1.8-3H4.3l-1.8 3Z" />
+        </svg>
+      );
     default:
       return null;
   }

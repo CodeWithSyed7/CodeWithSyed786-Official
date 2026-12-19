@@ -331,33 +331,43 @@ export const conceptProjects = [];
 export const journey = [
   {
     phase: "Foundation",
-    title: "Computer Information Technology studies",
+    title: "Computer Information Technology (CIT)",
+    icon: "book",
+    tag: "Learning Basics",
     description:
-      "Studying CIT, with coursework across programming, web development, computer networks, digital logic and applied mathematics — the base everything else builds on.",
+      "Studying CIT, with coursework across programming, web development, networks, digital logic and applied mathematics.",
   },
   {
-    phase: "First steps",
-    title: "Web fundamentals",
+    phase: "First Steps",
+    title: "Web Fundamentals",
+    icon: "laptop",
+    tag: "Building UI",
     description:
-      "Learning HTML and CSS properly: semantic markup, layout, and making pages that hold together on a small phone screen, not just a desktop monitor.",
+      "Learning HTML and CSS properly: semantic markup, layout and making pages that work well on mobile.",
   },
   {
     phase: "Building",
-    title: "JavaScript and React projects",
+    title: "JavaScript & React Projects",
+    icon: "code",
+    tag: "Real Projects",
     description:
-      "Moving from static pages to interactive interfaces with JavaScript and React, using Git and GitHub for version control, and learning through debugging real errors rather than only tutorials.",
+      "Moving from static pages to interactive interfaces with JavaScript and React, using Git and GitHub for version control.",
   },
   {
     phase: "Exploring",
-    title: "AI-assisted projects",
+    title: "AI-Assisted Projects",
+    icon: "sparkles",
+    tag: "New Possibilities",
     description:
-      "Experimenting with AI tools in practical projects — assistants, workflows and content — while learning where AI genuinely helps and where it needs careful limits.",
+      "Experimenting with AI tools in practical projects — assistants, workflows and content — while learning where AI helps and its limits.",
   },
   {
     phase: "Now",
-    title: "Current focus",
+    title: "Current Focus",
+    icon: "target",
+    tag: "Build · Debug · Improve",
     description:
-      "Strengthening React and JavaScript, learning TypeScript, and building websites, WhatsApp AI agents and social media marketing skills. The working style stays the same: build, debug, improve.",
+      "Strengthening React and JavaScript, learning TypeScript, and building websites, WhatsApp AI agents and social media marketing skills.",
   },
 ];
 
