@@ -4,70 +4,131 @@ import SectionHead from "./SectionHead";
 import { UiIcon } from "./icons";
 
 /**
- * Services with honest status labels: website development is the core
- * offering, with WhatsApp AI agents and social media marketing.
+ * Services, recreated from the owner's reference design: three light,
+ * honest service cards (website development is the core offering, plus
+ * WhatsApp AI agents and social media creative services), each with
+ * features, how it works, honest limits and real pricing/contact links,
+ * followed by a compact trust strip. No guaranteed-growth claims.
  */
 const serviceIcons = ["globe", "chat", "megaphone"];
+const workflowIcons = ["wrench", "code", "sparkles"];
+
+const trustItems = [
+  {
+    icon: "shield",
+    title: "Clear & Honest",
+    text: "No fake promises. You'll always know the real scope.",
+  },
+  {
+    icon: "check",
+    title: "On Time Delivery",
+    text: "Work delivered on the agreed timeline with regular updates.",
+  },
+  {
+    icon: "user",
+    title: "Client Focused",
+    text: "Your goals matter. I'm here to help your business grow.",
+  },
+  {
+    icon: "code",
+    title: "Quality Work",
+    text: "Clean code, good design and proper testing every time.",
+  },
+];
 
 export default function Services() {
   return (
-    <section className="section section-alt" id="services" aria-labelledby="services-heading">
+    <section className="section svc2" id="services" aria-labelledby="services-heading">
       <div className="container">
-        <SectionHead
-          eyebrow="My Services"
-          title={
-            <>
-              What I Can Help You <span className="accent">Build</span>
-            </>
-          }
-          lede="Clear scope, realistic promises. If a project is beyond my current level, I'll say so before we start — not after."
-          headingId="services-heading"
-        />
+        <div className="svc2-hero">
+          <SectionHead
+            eyebrow="My Services"
+            title={
+              <>
+                What I Can Help
+                <br />
+                You <span className="svc2-accent">Build.</span>
+              </>
+            }
+            lede="Clear scope, realistic promises and honest communication. If a project is beyond my current level, I'll say it — before we start."
+            headingId="services-heading"
+          />
+        </div>
 
-        <div className="services-grid">
+        <div className="svc2-grid">
           {services.map((service, index) => (
             <Reveal key={service.title} delay={index * 80}>
-              <article className="service-card">
-                <div className="service-top">
-                  <span className="service-icon" aria-hidden="true">
-                    <UiIcon name={serviceIcons[index] || "code"} size={22} />
+              <article className="svc2-card">
+                <div className="svc2-top">
+                  <span className="svc2-icon" aria-hidden="true">
+                    <UiIcon name={serviceIcons[index] || "code"} size={26} />
                   </span>
-                  <span className="status-pill">{service.status}</span>
+                  <span className="svc2-badge">{service.status}</span>
                 </div>
                 <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <ul className="service-includes">
+                <p className="svc2-desc">{service.description}</p>
+                <ul className="svc2-includes">
                   {service.includes.map((item) => (
                     <li key={item}>
-                      <span className="check-badge" aria-hidden="true">
+                      <span className="svc2-check" aria-hidden="true">
                         <UiIcon name="check" size={11} />
                       </span>
                       {item}
                     </li>
                   ))}
                 </ul>
-                <p className="service-note">
-                  <strong>How it works:</strong> {service.workflow}
-                </p>
-                <p className="service-note">
-                  <strong>Honest limits:</strong> {service.limits}
-                </p>
-                <a className="service-link" href="#pricing">
-                  See prices
-                  <span className="arrow" aria-hidden="true">
-                    →
-                  </span>
-                </a>
-                <a className="service-link" href="#contact">
-                  Discuss a project
-                  <span className="arrow" aria-hidden="true">
-                    →
-                  </span>
-                </a>
+                <div className="svc2-notes">
+                  <p className="svc2-note">
+                    <span className="svc2-note-icon" aria-hidden="true">
+                      <UiIcon name={workflowIcons[index] || "wrench"} size={17} />
+                    </span>
+                    <span>
+                      <strong>How it works:</strong> {service.workflow}
+                    </span>
+                  </p>
+                  <p className="svc2-note">
+                    <span className="svc2-note-icon" aria-hidden="true">
+                      <UiIcon name="shield" size={17} />
+                    </span>
+                    <span>
+                      <strong>Honest limits:</strong> {service.limits}
+                    </span>
+                  </p>
+                </div>
+                <div className="svc2-actions">
+                  <a className="svc2-prices" href="#pricing">
+                    See prices
+                    <span className="svc2-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </a>
+                  <a className="svc2-discuss" href="#contact">
+                    Discuss a project
+                    <span className="svc2-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </a>
+                </div>
               </article>
             </Reveal>
           ))}
         </div>
+
+        <Reveal>
+          <ul className="svc2-trust">
+            {trustItems.map((item) => (
+              <li key={item.title}>
+                <span className="svc2-trust-icon" aria-hidden="true">
+                  <UiIcon name={item.icon} size={24} />
+                </span>
+                <span>
+                  <strong>{item.title}</strong>
+                  <small>{item.text}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );
