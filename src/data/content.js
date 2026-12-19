@@ -136,7 +136,7 @@ export const faqs = [
   {
     question: "Where is Emanflow Digital based?",
     answer:
-      "Emanflow Digital is based in Pakistan and works with businesses online, so clients anywhere in Pakistan can order a website, a WhatsApp AI agent or social media marketing.",
+      "Emanflow Digital is based in Jhelum, Pakistan and works with businesses online, so clients anywhere in Pakistan can order a website, a WhatsApp AI agent or social media marketing.",
   },
 ];
 
