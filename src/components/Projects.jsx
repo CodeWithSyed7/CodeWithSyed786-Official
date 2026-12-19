@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { conceptProjects, featuredProjects, moreProjects } from "../data/content";
+import { featuredProjects } from "../data/content";
 import { deleteCover, loadCovers, processCoverFile, saveCover } from "../lib/coverStore";
 import Reveal from "./Reveal";
 import SectionHead from "./SectionHead";
@@ -25,7 +25,7 @@ import { UiIcon } from "./icons";
 export const projectSlug = (name) =>
   name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const allProjects = [...featuredProjects, ...moreProjects, ...conceptProjects];
+const allProjects = [...featuredProjects];
 
 function CoverPlaceholder({ project }) {
   return (
@@ -409,33 +409,6 @@ export default function Projects() {
           onRemoveCover={onRemoveCover}
         />
 
-        <Reveal>
-          <div className="projects-subhead">
-            <h3>More work</h3>
-            <p>Client work and a concept, at their real stage.</p>
-          </div>
-        </Reveal>
-        <ProjectGrid
-          projects={moreProjects}
-          managing={managing}
-          covers={covers}
-          onSaveCover={onSaveCover}
-          onRemoveCover={onRemoveCover}
-        />
-
-        <Reveal>
-          <div className="projects-subhead">
-            <h3>In development &amp; concepts</h3>
-            <p>Exploring these next — not finished products yet.</p>
-          </div>
-        </Reveal>
-        <ProjectGrid
-          projects={conceptProjects}
-          managing={managing}
-          covers={covers}
-          onSaveCover={onSaveCover}
-          onRemoveCover={onRemoveCover}
-        />
       </div>
       {selected ? (
         <ProjectDetail project={selected} savedCover={covers[selected.name]} onClose={closeDetail} />

@@ -2437,3 +2437,6 @@ ol {
     transform: none;
   }
 }
+
+.whatsapp-cta{display:inline-flex;align-items:center;gap:10px;margin:18px 0 6px;background:#128C4B;border-color:#128C4B}
+.whatsapp-cta:hover{background:#17a857}

@@ -34,6 +34,8 @@ export default function Contact() {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
+  const [honey, setHoney] = useState("");
 
   const setField = (field) => (event) => {
     setValues((previous) => ({ ...previous, [field]: event.target.value }));
@@ -55,7 +57,7 @@ export default function Contact() {
     };
   };
 
-  const submit = (channel) => (event) => {
+  const submit = (channel) => async (event) => {
     event.preventDefault();
     const found = validate(values);
     setErrors(found);
@@ -68,14 +70,37 @@ export default function Contact() {
     if (channel === "whatsapp") {
       const text = encodeURIComponent(`${subject}\n\n${body}`);
       window.open(`${profile.whatsappUrl}?text=${text}`, "_blank", "noopener,noreferrer");
-      setStatus(
-        "WhatsApp should now be open with your message ready — just press send there. Nothing was sent from this page itself.",
-      );
-    } else {
-      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      setStatus(
-        "Your email app should now be open with your message ready — just press send there. Nothing was sent from this page itself.",
-      );
+      setStatus("WhatsApp should now be open with your message ready — just press send there.");
+      return;
+    }
+    // Direct email via FormSubmit (free, no secret key in code).
+    setSending(true);
+    setStatus("Sending your message…");
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          _subject: subject,
+          message: body,
+          _honey: honey,
+          _captcha: "false",
+          _template: "table",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && (data.success === "true" || data.success === true)) {
+        setStatus("Message sent — thank you! Syed Eman will reply to your email.");
+        setValues(initialValues);
+      } else {
+        setStatus("Sending failed — please use the WhatsApp button instead, it works instantly.");
+      }
+    } catch {
+      setStatus("Sending failed — please use the WhatsApp button instead, it works instantly.");
+    } finally {
+      setSending(false);
     }
   };
 
@@ -113,6 +138,9 @@ export default function Contact() {
                 help and how I&rsquo;d approach it.
               </p>
 
+              <a className="btn btn-primary whatsapp-cta" href={`${profile.whatsappUrl}?text=${encodeURIComponent("Assalam o Alaikum Syed Eman! I saw your portfolio and I want to discuss a project.")}`} target="_blank" rel="noopener noreferrer">
+                <SocialIcon label="WhatsApp" size={20} /> Chat on WhatsApp — fast reply
+              </a>
               <ul className="contact-cards">
                 <li>
                   <a href={`mailto:${profile.email}`}>
@@ -169,7 +197,7 @@ export default function Contact() {
           </Reveal>
 
           <Reveal variant="right" delay={100}>
-            <form className="contact-form" onSubmit={submit("whatsapp")} noValidate>
+            <form className="contact-form" onSubmit={submit("email")} noValidate>
               <div className="form-field">
                 <label htmlFor="contact-name">Your Name</label>
                 <input type="text" autoComplete="name" placeholder="Your name" {...fieldProps("name")} />
@@ -207,21 +235,22 @@ export default function Contact() {
                 ) : null}
               </div>
 
+              <input type="text" name="_honey" value={honey} onChange={(e) => setHoney(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
               <div className="form-actions">
-                <button type="submit" className="btn btn-primary">
-                  Send via WhatsApp
+                <button type="submit" className="btn btn-primary" disabled={sending}>
+                  {sending ? "Sending…" : "Send Message"}
                   <span className="arrow" aria-hidden="true">
                     →
                   </span>
                 </button>
-                <button type="button" className="btn btn-secondary" onClick={submit("email")}>
-                  Send via Email
+                <button type="button" className="btn btn-secondary" onClick={submit("whatsapp")}>
+                  Send via WhatsApp
                 </button>
               </div>
               <p className="form-note">
-                This form opens WhatsApp or your email app with the message
-                prefilled — you press send there. No message is stored on this
-                site.
+                Your message goes straight to Syed Eman&rsquo;s email. Prefer
+                chat? Use the WhatsApp button — it opens WhatsApp with your
+                message ready.
               </p>
               {status ? (
                 <p className="form-success" role="status">

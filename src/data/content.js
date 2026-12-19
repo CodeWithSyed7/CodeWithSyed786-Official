@@ -1,3 +1,4 @@
+import { drKinzaCover, emanAiCover, weatherCover } from "./covers";
 /**
  * EDIT YOUR WEBSITE TEXT HERE.
  *
@@ -160,11 +161,11 @@ export const services = [
  * with the project name instead of a fake screenshot.
  */
 
-/** Featured work — the three projects shown first, as in the design references. */
+/** Only projects that genuinely work are listed here (owner's rule). */
 export const featuredProjects = [
   {
     name: "Eman AI",
-    status: "Built project",
+    status: "Working project",
     category: "Islamic Assistant",
     summary: "Islamic knowledge assistant with a calm, focused chat interface.",
     description:
@@ -174,54 +175,11 @@ export const featuredProjects = [
       "AI-assisted responses presented in a calm, readable layout",
     ],
     tech: ["React", "AI", "Web"],
-    image: "", // permanent cover, e.g. "/projects/eman-ai.png" (see note above)
-    // No verified public link yet — add one here only after checking it.
-  },
-  {
-    name: "Quespry",
-    status: "Built project",
-    category: "Math Scanner App",
-    summary: "Math question scanner that helps students work through problems.",
-    description:
-      "A math question scanner for students — point it at a maths question and get help working through it, instead of staring at a blank page.",
-    highlights: [],
-    tech: [],
-    image: "", // permanent cover, e.g. "/projects/quespry.png" (see note above)
-    // No verified public link yet — add one here only after checking it.
-  },
-  {
-    name: "PromptForge",
-    status: "Built project",
-    category: "Prompt Manager",
-    summary: "Save, organise and reuse the AI prompts that actually work.",
-    description:
-      "A smart prompt manager app for saving, organising and reusing the AI prompts that actually work, instead of losing them in old chat threads.",
-    highlights: [],
-    tech: [],
-    image: "", // permanent cover, e.g. "/projects/promptforge.png" (see note above)
-    // No verified public link yet — add one here only after checking it.
-  },
-];
-
-/** More real work, shown after the featured three so nothing is lost. */
-export const moreProjects = [
-  {
-    name: "AstraFlow AI",
-    status: "Concept in development",
-    category: "AI Workspace",
-    summary: "Concept workspace where specialist AI assistants share tasks.",
-    description:
-      "A multi-agent AI workspace concept for organising development tasks and working with specialist assistants, built around practical workflows and a streamlined developer experience.",
-    highlights: [
-      "Explores how specialist AI assistants could share one workspace",
-      "Focused on developer task organisation, not a finished product",
-    ],
-    tech: ["React", "AI", "Workflow"],
-    image: "", // permanent cover, e.g. "/projects/astraflow-ai.png" (see note above)
+    image: emanAiCover,
   },
   {
     name: "Dr. Kinza Saleem",
-    status: "Client portfolio",
+    status: "Client portfolio — live",
     category: "Professional Portfolio",
     summary: "Professional portfolio website built for a real client.",
     description:
@@ -231,46 +189,29 @@ export const moreProjects = [
       "Responsive layout checked across desktop and mobile",
     ],
     tech: ["React", "CSS", "Responsive UI"],
-    image: "", // permanent cover, e.g. "/projects/dr-kinza-saleem.png" (see note above)
+    image: drKinzaCover,
     link: { label: "View live site", href: "https://dr-kinza-portfolio.web.app" },
+  },
+  {
+    name: "Weather App",
+    status: "Small tool project — live",
+    category: "Web App",
+    summary: "Live weather for any city, with a 5-day forecast.",
+    description:
+      "A small practice/tool project built with plain HTML, CSS and JavaScript. Search any city to see current temperature, condition, humidity, wind and a 5-day forecast, using live data from the free Open-Meteo API.",
+    highlights: [
+      "Real live data — no API key, no fake numbers",
+      "One simple file of plain JavaScript, easy to read and edit",
+    ],
+    tech: ["HTML", "CSS", "JavaScript", "Open-Meteo API"],
+    image: weatherCover,
+    link: { label: "Open live app", href: "/weather/" },
   },
 ];
 
-/**
- * Named in the project brief with short verified descriptions only.
- * Do not add features, technologies or links until they are confirmed.
- */
-export const conceptProjects = [
-  {
-    name: "ARVIONEX",
-    status: "In development",
-    summary: "Architecture and AI website, currently in development.",
-    description: "An architecture and AI-related website project, currently in development.",
-    highlights: [],
-    tech: [],
-    image: "", // permanent cover, e.g. "/projects/my-project.png" (see note above)
-  },
-  {
-    name: "Hospital Connect",
-    status: "Academic concept",
-    summary: "Academic concept for appointments and issue reporting.",
-    description:
-      "An academic project concept for hospital appointments and issue reporting. A study concept, not a deployed hospital system.",
-    highlights: [],
-    tech: [],
-    image: "", // permanent cover, e.g. "/projects/my-project.png" (see note above)
-  },
-  {
-    name: "JARVIS",
-    status: "Concept",
-    summary: "AI personal assistant concept — not a finished product.",
-    description:
-      "An AI personal assistant application concept. It is presented here as a concept only — there is no assistant embedded in this portfolio.",
-    highlights: [],
-    tech: [],
-    image: "", // permanent cover, e.g. "/projects/my-project.png" (see note above)
-  },
-];
+/** Kept for layout compatibility; only working projects are listed. */
+export const moreProjects = [];
+export const conceptProjects = [];
 
 /** Broad, truthful stages. Specific dates are intentionally not claimed. */
 export const journey = [

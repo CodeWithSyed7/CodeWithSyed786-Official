@@ -44,7 +44,7 @@ if (existsSync(assetsDir)) {
     .filter((file) => /\.(js|css)$/.test(file))
     .map((file) => readFileSync(join(assetsDir, file), "utf8"))
     .join("\n");
-  for (const label of ["Eman AI", "Quespry", "PromptForge", "Manage covers", "Thanks for visiting"]) {
+  for (const label of ["Eman AI", "Weather App", "Dr. Kinza Saleem", "Manage covers", "Thanks for visiting"]) {
     check(`bundle contains "${label}"`, bundle.includes(label));
   }
   check("premium dark palette shipped", bundle.includes("#070b14") && bundle.includes("#1677ff"));
