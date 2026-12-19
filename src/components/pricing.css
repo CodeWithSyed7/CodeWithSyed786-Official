@@ -1,0 +1,55 @@
+/* Pricing additions (Version 4): weekly offer strip, long price-first
+   cards, simple payment steps. Base pricing styles live in styles.css. */
+.pricing-offer {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1.4rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgb(var(--accent-bright-rgb) / 0.55);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--muted-blue), var(--card));
+}
+.pricing-offer strong { font-size: 1.02rem; }
+.pricing-offer span { color: var(--muted); line-height: 1.6; font-size: 0.94rem; }
+.pricing-offer a { color: var(--accent-bright); font-weight: 700; width: fit-content; }
+.price-card .price-amount { margin-top: 0; padding-top: 0; margin-bottom: 1rem; }
+.price-features { margin-bottom: 1.2rem; }
+.price-features li { line-height: 1.55; }
+.price-order { margin-top: auto; }
+.price-contact-link {
+  display: block;
+  margin-top: 0.65rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+.price-contact-link:hover { color: var(--accent-bright); }
+.pricing-payment {
+  margin-top: 1.6rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.pricing-payment h3 { margin-bottom: 0.7rem; font-size: 1.12rem; }
+.pricing-payment ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+@media (max-width: 47.99rem) {
+  .pricing-payment ol { grid-template-columns: 1fr; gap: 0.5rem; }
+  .pricing-offer { padding: 0.95rem 1rem; }
+}
+.pricing-group-sub { color: var(--muted); line-height: 1.6; max-width: 44rem; margin: -0.4rem 0 1.2rem; }
+.pricing-offer-actions { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; }
+.pricing-offer-actions button {
+  background: none; border: 0; padding: 0.35rem 0; cursor: pointer;
+  color: var(--accent-bright); font: inherit; font-weight: 700; min-height: 44px;
+}
+.pricing-offer-actions a { min-height: 44px; display: inline-flex; align-items: center; }
+.price-contact-link { padding: 0.35rem 0; }

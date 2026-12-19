@@ -50,7 +50,7 @@ if (existsSync(assetsDir)) {
   check("premium dark palette shipped", bundle.includes("#070b14") && bundle.includes("#1677ff"));
   check("no reference-image email", !bundle.includes("syedemanali550"));
   check("no light-theme toggle", !bundle.includes("Switch to light theme"));
-  for (const label of ["Starter Dukaan", "PKR 17,499", "Bundle: Dukaan Launch", "WhatsApp par order karein", "pehle 5 customers"]) {
+  for (const label of ["Pick your website", "PKR 7,999", "Bundle: Dukaan Launch", "Order on WhatsApp", "10 advertisement reels", "15 advertisement reels", "20 advertisement reels", "How to pay"]) {
     check(`pricing shipped: ${label}`, bundle.includes(label));
   }
   check("chatbot widget shipped", bundle.includes("Emanflow Digital assistant"));

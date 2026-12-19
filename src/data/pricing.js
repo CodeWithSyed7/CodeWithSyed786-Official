@@ -1,0 +1,231 @@
+/**
+ * Emanflow Digital pricing. Launch prices approved by Syed Eman.
+ * Edit prices here only. The Pricing section updates itself.
+ * Domain and hosting stay in the client name at actual cost.
+ * Meta message fees and ad budget are separate at actual cost.
+ */
+export const pricingGroups = [
+  {
+    id: "website",
+    label: "Website Development",
+    heading: "Pick your website",
+    sub: "Website development in Pakistan for shops and small businesses. Every plan is mobile friendly and secure.",
+    packages: [
+      {
+        name: "Starter",
+        price: "PKR 7,999",
+        period: "one time",
+        includes: [
+          "Up to 5 pages",
+          "Fast design that works well on mobile",
+          "WhatsApp button on every page",
+          "Call button for one tap calling",
+          "Contact form that sends enquiries to your email",
+          "Google Maps location with address and timings",
+          "Services page with your price list",
+          "Basic Google SEO setup",
+          "HTTPS padlock security and spam protection",
+          "1 free revision for small changes after delivery",
+        ],
+      },
+      {
+        name: "Business",
+        badge: "Recommended",
+        price: "PKR 14,999",
+        period: "one time",
+        includes: [
+          "Everything in Starter",
+          "Up to 10 pages with premium design",
+          "Smooth animations that feel natural",
+          "Order and booking form on WhatsApp and email",
+          "Product catalogue with prices",
+          "Customer reviews section",
+          "Google Business Profile setup help",
+          "Photo gallery of your shop and work",
+          "Better SEO with a title for every page",
+          "Extra security with form checks and rate limits",
+          "Database add on available for PKR 4,999",
+          "2 free revisions for small changes after delivery",
+        ],
+      },
+      {
+        name: "Premium",
+        price: "PKR 24,999",
+        period: "one time",
+        includes: [
+          "Everything in Business",
+          "Up to 15 pages with our best design",
+          "Database included for orders and products",
+          "Easy product updates",
+          "Chatbot widget on your website",
+          "Advanced SEO with sitemap and Search Console",
+          "Speed tuning and backup setup",
+          "Priority support for the first month",
+          "3 free revisions for small changes after delivery",
+        ],
+      },
+    ],
+    note: "Extra page costs PKR 999. Online store starts from PKR 24,999 after we agree the full scope. Website care with updates and backups is PKR 999 a month. Domain and hosting stay in your own name. You see the real bill.",
+  },
+  {
+    id: "whatsapp",
+    label: "WhatsApp AI Agent",
+    heading: "Replies even at night",
+    sub: "A WhatsApp AI agent for your business. It answers customers while you sleep.",
+    packages: [
+      {
+        name: "Starter Jawab",
+        price: "Setup PKR 4,999 + PKR 999/month",
+        period: "setup plus monthly",
+        includes: [
+          "Instant replies day and night",
+          "Answers for price and timing and location",
+          "Welcome message with easy menu buttons",
+          "Your catalogue sent inside the chat",
+          "Order details collected and sent to you",
+          "Human handover button when a person is needed",
+        ],
+      },
+      {
+        name: "Business Order",
+        badge: "Recommended",
+        price: "Setup PKR 9,999 + PKR 1,499/month",
+        period: "setup plus monthly",
+        includes: [
+          "Everything in Starter Jawab",
+          "Understands Roman Urdu and English messages",
+          "Full order taking with confirmation",
+          "Bookings and appointments inside WhatsApp",
+          "Payment number shared only after you confirm",
+          "Customer list saved safely",
+          "Daily order summary sent to you",
+        ],
+      },
+      {
+        name: "Growth",
+        price: "Setup PKR 19,999 + PKR 2,499/month",
+        period: "setup plus monthly",
+        includes: [
+          "Everything in Business Order",
+          "Follow up messages for old customers",
+          "Offer messages prepared for broadcast",
+          "Guidance for a team inbox",
+          "Monthly report on questions and sales",
+          "Priority changes when your menu changes",
+        ],
+      },
+    ],
+    note: "Meta charges a small fee per message. We tell you the real cost before we start. The first 1,000 service messages each month are free from Meta.",
+  },
+  {
+    id: "social",
+    label: "Social Media Marketing",
+    heading: "Posts and reels monthly",
+    sub: "Social media marketing in Pakistan. We make advertisement reels and posts for your business every month.",
+    packages: [
+      {
+        name: "Starter",
+        price: "PKR 1,999/month",
+        period: "monthly",
+        includes: [
+          "10 advertisement reels every month",
+          "5 designed posts every month",
+          "2 platforms handled for you",
+          "Captions and hashtags for every post",
+          "Profile photo and bio and links fixed",
+        ],
+      },
+      {
+        name: "Business",
+        badge: "Recommended",
+        price: "PKR 3,999/month",
+        period: "monthly",
+        includes: [
+          "15 advertisement reels every month",
+          "10 designed posts every month",
+          "3 platforms handled for you",
+          "Stories to keep your page active",
+          "Monthly report in simple words",
+        ],
+      },
+      {
+        name: "Growth",
+        price: "PKR 5,999/month",
+        period: "monthly",
+        includes: [
+          "20 advertisement reels every month",
+          "15 designed posts every month",
+          "4 platforms handled for you",
+          "Stories and help with comment replies",
+          "Monthly report and next month plan",
+        ],
+      },
+    ],
+    note: "Ad budget is separate. You pay Meta directly from your own account. We never promise sales or followers. We promise the work listed here on time.",
+  },
+  {
+    id: "repair",
+    label: "Website Repairing",
+    heading: "Fix your old website",
+    sub: "Website repairing in Pakistan. We fix speed and security and broken pages. You get a clear quote first.",
+    packages: [
+      {
+        name: "Repairing Check-up",
+        price: "PKR 999",
+        period: "one time",
+        includes: [
+          "Full check of speed and mobile and security",
+          "Broken links found and listed",
+          "Fault list written in simple words",
+          "Fixed repair quote before work starts",
+          "This fee is adjusted in your repair bill",
+        ],
+      },
+      {
+        name: "Small Repair",
+        badge: "Recommended",
+        price: "PKR 2,999 to 5,999",
+        period: "fixed quote first",
+        includes: [
+          "Errors and broken forms fixed",
+          "WhatsApp button repaired",
+          "Speed fixed for mobile data",
+          "Security and mobile layout fixed",
+          "Backup taken before any change",
+          "Everything tested before delivery",
+        ],
+      },
+      {
+        name: "Care Plan",
+        price: "PKR 999/month",
+        period: "monthly",
+        includes: [
+          "Website checked every month",
+          "Small updates done for you",
+          "Backup and security check monthly",
+          "Priority repair if something breaks",
+        ],
+      },
+      {
+        name: "Bundle: Dukaan Launch",
+        badge: "Best value",
+        price: "PKR 11,999 + PKR 999/month",
+        period: "one time plus monthly",
+        includes: [
+          "Starter website worth PKR 7,999",
+          "WhatsApp Starter Jawab setup worth PKR 4,999",
+          "Together PKR 11,999 instead of PKR 12,998",
+          "Customers find you on Google",
+          "Customers get replies at night too",
+        ],
+      },
+    ],
+    note: "Launch offer for our first few customers. Repairing and support on our own work stay free for the first month. Limits are agreed in writing. Normal charges apply after that.",
+  },
+];
+
+export const paymentSteps = [
+  "Pick your package. Message us on WhatsApp.",
+  "Pay half to start. Pay the rest when your work is live.",
+  "We share the payment number on message. JazzCash and EasyPaisa and bank all work.",
+];

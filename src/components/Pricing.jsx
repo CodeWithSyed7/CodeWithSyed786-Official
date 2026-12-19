@@ -1,22 +1,34 @@
 import { useState } from "react";
-import { pricingGroups, pricingNote, profile } from "../data/content";
+import { paymentSteps, pricingGroups } from "../data/pricing";
+import { profile } from "../data/content";
 import Reveal from "./Reveal";
 import SectionHead from "./SectionHead";
 import { UiIcon } from "./icons";
+import "./pricing.css";
 
 /**
- * Pricing — problem first, then the solution, then the price.
- * Prices live in src/data/content.js (pricingGroups) so they are easy
- * to edit. Special offer is for the first 5 customers only; when the
- * slots finish, remove the special prices there.
+ * Pricing for Emanflow Digital.
+ * Every button works. WhatsApp opens with the package name ready.
+ * Email opens with the package name in the subject.
+ * Prices live in src/data/pricing.js so they are easy to edit.
  */
-function orderLink(group, pkg) {
-  const text = `Assalam o Alaikum Syed Eman bhai, mujhe Emanflow Digital ka "${pkg.name}" package (${group.heading}) chahiye. Special offer price: ${pkg.special}. Meri dukaan/business ki detail ye hai:`;
-  return `${profile.whatsappUrl}?text=${encodeURIComponent(text)}`;
+function orderText(group, pkg) {
+  return `Assalam o Alaikum. I want the Emanflow Digital ${group.label} package "${pkg.name}" at ${pkg.price}. My business details are:`;
+}
+
+function whatsappLink(group, pkg) {
+  return `${profile.whatsappUrl}?text=${encodeURIComponent(orderText(group, pkg))}`;
+}
+
+function emailLink(group, pkg) {
+  const subject = `Order: ${group.label} ${pkg.name} package`;
+  return `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(orderText(group, pkg))}`;
 }
 
 export default function Pricing() {
   const [active, setActive] = useState(pricingGroups[0].id);
+  const bundleGroup = pricingGroups.find((group) => group.id === "repair");
+  const bundle = bundleGroup.packages.find((pkg) => pkg.name.startsWith("Bundle"));
 
   return (
     <section className="section" id="pricing" aria-labelledby="pricing-heading">
@@ -25,12 +37,28 @@ export default function Pricing() {
           eyebrow="Pricing"
           title={
             <>
-              Saaf Prices, <span className="accent">Koi Chhupa Kharcha Nahi</span>
+              Clear prices. <span className="accent">No surprises.</span>
             </>
           }
-          lede="Har package pehle aap ka masla, phir us ka hal, phir price. Special offer pehle 5 customers ke liye hai — pehle month repairing aur support bhi free."
+          lede="Website development and WhatsApp AI agents and social media marketing in Pakistan. Start small. Check our work first. Then grow with us."
           headingId="pricing-heading"
         />
+
+        <div className="pricing-offer" role="note">
+          <strong>Special offer. Dukaan Launch Bundle.</strong>
+          <span>
+            Starter website plus WhatsApp agent for PKR 11,999 and PKR 999 a month. Customers find
+            your shop on Google. They get replies at night too.
+          </span>
+          <span className="pricing-offer-actions">
+            <a href={whatsappLink(bundleGroup, bundle)} target="_blank" rel="noopener noreferrer">
+              Order this bundle on WhatsApp
+            </a>
+            <button type="button" onClick={() => setActive("repair")}>
+              See bundle details
+            </button>
+          </span>
+        </div>
 
         <div className="pricing-tabs" role="tablist" aria-label="Package categories">
           {pricingGroups.map((group) => (
@@ -38,6 +66,8 @@ export default function Pricing() {
               key={group.id}
               type="button"
               role="tab"
+              id={`pricing-tab-${group.id}`}
+              aria-controls={`pricing-panel-${group.id}`}
               aria-selected={active === group.id}
               className={`pricing-tab${active === group.id ? " is-active" : ""}`}
               onClick={() => setActive(group.id)}
@@ -48,8 +78,15 @@ export default function Pricing() {
         </div>
 
         {pricingGroups.map((group) => (
-          <div key={group.id} hidden={active !== group.id}>
+          <div
+            key={group.id}
+            role="tabpanel"
+            id={`pricing-panel-${group.id}`}
+            aria-labelledby={`pricing-tab-${group.id}`}
+            hidden={active !== group.id}
+          >
             <h3 className="pricing-group-title">{group.heading}</h3>
+            <p className="pricing-group-sub">{group.sub}</p>
             <div className="pricing-grid">
               {group.packages.map((pkg, index) => (
                 <Reveal key={pkg.name} delay={index * 70}>
@@ -59,16 +96,12 @@ export default function Pricing() {
                       {pkg.badge ? <span className="status-pill">{pkg.badge}</span> : null}
                     </div>
 
-                    <p className="price-problem">
-                      <span>Masla</span>
-                      {pkg.problem}
-                    </p>
-                    <p className="price-solution">
-                      <span>Hal</span>
-                      {pkg.solution}
-                    </p>
+                    <div className="price-amount">
+                      <span className="price-special">{pkg.price}</span>
+                      <span className="price-period">{pkg.period}</span>
+                    </div>
 
-                    <ul className="service-includes">
+                    <ul className="service-includes price-features">
                       {pkg.includes.map((item) => (
                         <li key={item}>
                           <span className="check-badge" aria-hidden="true">
@@ -79,33 +112,41 @@ export default function Pricing() {
                       ))}
                     </ul>
 
-                    <div className="price-amount">
-                      <span className="price-normal">{pkg.normal}</span>
-                      <span className="price-special">{pkg.special}</span>
-                      <span className="price-period">{pkg.period} · special offer, pehle 5 customers</span>
-                    </div>
-
                     <a
                       className="btn btn-whatsapp price-order"
-                      href={orderLink(group, pkg)}
+                      href={whatsappLink(group, pkg)}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`Order the ${group.label} ${pkg.name} package on WhatsApp`}
                     >
-                      WhatsApp par order karein
+                      Order on WhatsApp
+                    </a>
+                    <a
+                      className="price-contact-link"
+                      href={emailLink(group, pkg)}
+                      aria-label={`Order the ${group.label} ${pkg.name} package by email`}
+                    >
+                      Order by email instead
+                    </a>
+                    <a className="price-contact-link" href="#contact">
+                      Or use the contact form
                     </a>
                   </article>
                 </Reveal>
               ))}
             </div>
+            <p className="pricing-note">{group.note}</p>
           </div>
         ))}
 
-        <p className="pricing-note">{pricingNote}</p>
-        <p className="pricing-note">
-          WhatsApp agent par Meta ki per-message fees aur social media par ad budget alag hai,
-          asal kharche par — pehle din saaf bata diya jata hai. Payment: 50% advance, baqi kaam
-          live hone par.
-        </p>
+        <div className="pricing-payment">
+          <h3>How to pay</h3>
+          <ol>
+            {paymentSteps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
