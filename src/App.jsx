@@ -8,6 +8,7 @@ import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Journey from "./components/Journey";
+import Pricing from "./components/Pricing";
 import Projects from "./components/Projects";
 import Resume from "./components/Resume";
 import Services from "./components/Services";
@@ -60,6 +61,7 @@ export default function App() {
         <Projects />
         <Skills />
         <Services />
+        <Pricing />
         <Journey />
         <Faq />
         <Contact />
