@@ -1,12 +1,14 @@
-# CodeWithSyed786 — Portfolio (editable rebuild)
+# Emanflow Digital — Portfolio of Syed Eman (CodeWithSyed786)
 
-Personal portfolio of **Syed Eman Ali Shah**, a Computer Information
-Technology student and frontend developer focused on responsive web
-development, React, JavaScript, TypeScript and practical AI-assisted projects.
+**Emanflow Digital** is a Pakistan-based web studio founded by
+**Syed Eman Ali Shah**, known online as **CodeWithSyed786**. It builds
+modern websites, WhatsApp AI agents and social media marketing for small
+businesses, shops and clinics. Syed Eman is a website developer and
+3rd-year Computer Information Technology student in Pakistan.
 
 - **Live site:** https://codewithsyed786-official.vercel.app
+- **Instagram / YouTube / Facebook / TikTok / Threads / LinkedIn:** CodeWithSyed786
 - **GitHub:** https://github.com/CodeWithSyed7
-- **LinkedIn:** https://www.linkedin.com/in/CodeWithSyed786
 
 ## Status: rebuild on a separate branch
 
