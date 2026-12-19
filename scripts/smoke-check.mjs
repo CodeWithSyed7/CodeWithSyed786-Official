@@ -52,9 +52,33 @@ if (existsSync(assetsDir)) {
   check("no light-theme toggle", !bundle.includes("Switch to light theme"));
 }
 
-for (const file of ["robots.txt", "sitemap.xml", "favicon.svg", "site.webmanifest"]) {
+for (const file of ["robots.txt", "sitemap.xml", "llms.txt", "favicon.svg", "site.webmanifest"]) {
   check(`dist/${file} copied from public/`, existsSync(join(root, "dist", file)));
 }
+
+// SEO file contents: existence alone is not enough — a stale domain or a
+// broken manifest would silently hurt search/AI discovery.
+const readDist = (file) => {
+  const path = join(root, "dist", file);
+  return existsSync(path) ? readFileSync(path, "utf8") : "";
+};
+check(
+  "robots.txt points at the official sitemap",
+  readDist("robots.txt").includes(
+    "Sitemap: https://codewithsyed786-official.vercel.app/sitemap.xml",
+  ),
+);
+const sitemap = readDist("sitemap.xml");
+check("sitemap lists the home page", sitemap.includes("<loc>https://codewithsyed786-official.vercel.app/</loc>"));
+check("sitemap lists the weather app", sitemap.includes("<loc>https://codewithsyed786-official.vercel.app/weather/</loc>"));
+check("llms.txt names Emanflow Digital", readDist("llms.txt").includes("Emanflow Digital"));
+let manifest = null;
+try {
+  manifest = JSON.parse(readDist("site.webmanifest"));
+} catch {
+  manifest = null;
+}
+check("site.webmanifest is valid JSON with a name", Boolean(manifest?.name));
 
 if (failures.length > 0) {
   console.error(`\nSmoke check failed: ${failures.length} problem(s).`);
