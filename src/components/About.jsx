@@ -23,7 +23,7 @@ export default function About() {
             <figure className="about-portrait">
               <img
                 src={profile.avatarUrl}
-                alt={`Portrait of ${profile.name}`}
+                alt={`Syed Eman Ali Shah, founder of Emanflow Digital (CodeWithSyed786), website developer in Pakistan`}
                 width={460}
                 height={460}
                 loading="lazy"
@@ -53,9 +53,12 @@ export default function About() {
               A Passionate Software <span className="accent">Developer</span>
             </h2>
             <p>
-              I&rsquo;m <strong>{profile.name}</strong>, a 3rd year CIT student
-              and web developer. I love building useful web apps, exploring AI
-              technologies and learning new skills every day.
+              I&rsquo;m <strong>{profile.name}</strong>, founder of{" "}
+              <strong>Emanflow Digital</strong> and known online as{" "}
+              <strong>CodeWithSyed786</strong>. I&rsquo;m a 3rd year CIT
+              student and website developer in Pakistan, building websites,
+              WhatsApp AI agents and social media marketing for small
+              businesses.
             </p>
             <p>
               Most of my work is <strong>HTML, CSS, JavaScript and React</strong>,

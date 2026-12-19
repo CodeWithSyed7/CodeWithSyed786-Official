@@ -77,7 +77,7 @@ export default function Hero() {
             <div className="portrait-frame">
               <img
                 src={profile.avatarUrl}
-                alt={`Portrait of ${profile.name}`}
+                alt={`Syed Eman Ali Shah, founder of Emanflow Digital (CodeWithSyed786)`}
                 width={460}
                 height={460}
                 loading="eager"
