@@ -47,7 +47,7 @@ if (existsSync(assetsDir)) {
   for (const label of ["Eman AI", "Weather App", "Dr. Kinza Saleem", "Manage covers", "Thanks for visiting"]) {
     check(`bundle contains "${label}"`, bundle.includes(label));
   }
-  check("clean white and black palette shipped", bundle.includes("#fbfbfa") && bundle.includes("#0b0b0c"));
+  check("clean white and blue palette shipped", bundle.includes("#1677ff") && bundle.includes("#0a4fd6"));
   check("no reference-image email", !bundle.includes("syedemanali550"));
   check("no light-theme toggle", !bundle.includes("Switch to light theme"));
   for (const label of ["Pick your website", "PKR 7,999", "Bundle: Dukaan Launch", "Order on WhatsApp", "10 advertisement reels", "15 advertisement reels", "20 advertisement reels", "How to pay"]) {

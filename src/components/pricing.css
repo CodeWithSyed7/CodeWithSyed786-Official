@@ -197,3 +197,26 @@
   .price-card { transition: none; }
   .price-card:hover { transform: none; }
 }
+
+/* White & blue refine (2026-12-20): deep blue Recommended card */
+.pricing-offer { border: 2px solid #1677ff; box-shadow: 0 18px 40px rgba(22, 119, 255, 0.14); background: linear-gradient(160deg, #ffffff, #eef4ff); }
+.pricing-offer-actions button { color: #0a4fd6; }
+.price-card { border: 1.5px solid #dbe7f7; }
+.price-card:hover { border-color: #9ec2f7; box-shadow: 0 24px 48px rgba(10, 79, 214, 0.14); transform: translateY(-6px); }
+.price-special { color: #0a1a33; }
+.price-features { border-top-color: #e6eefb; }
+.price-features li { color: #24344d; }
+.price-order { border: 1.5px solid #1677ff; color: #0a4fd6; }
+.price-order:hover { background: linear-gradient(135deg, #1677ff, #0a4fd6); color: #ffffff; box-shadow: 0 12px 26px rgba(22, 119, 255, 0.30); }
+.price-contact-link:hover { color: #0a4fd6; }
+.price-card.is-featured {
+  background: linear-gradient(170deg, #0a4fd6, #062e7a 65%);
+  border-color: #0a4fd6;
+  box-shadow: 0 28px 56px rgba(10, 79, 214, 0.35);
+}
+.price-card.is-featured:hover { box-shadow: 0 34px 68px rgba(10, 79, 214, 0.42); border-color: #1677ff; }
+.price-card.is-featured .price-period { color: #c9dcf6; }
+.price-card.is-featured .price-features li { color: #e8f1ff; }
+.price-card.is-featured .price-contact-link { color: #c9dcf6; }
+.pricing-payment { border: 1.5px solid #dbe7f7; background: linear-gradient(180deg, #ffffff, #f4f8ff); }
+.pricing-payment li::before { background: linear-gradient(135deg, #1677ff, #0a4fd6); color: #ffffff; box-shadow: 0 10px 22px rgba(22, 119, 255, 0.30); }
