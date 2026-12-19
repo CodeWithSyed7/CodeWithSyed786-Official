@@ -204,49 +204,49 @@ export const skillGroups = [
 export const services = [
   {
     title: "Website Development",
-    status: "Core offering",
+    status: "Core Offering",
     description:
-      "Business websites, portfolio websites and landing pages that load fast and work properly on a phone.",
+      "Business websites, portfolio websites and landing pages that load fast and work properly on any device.",
     includes: [
       "Mobile-first, responsive layouts",
-      "WhatsApp and call buttons customers can tap",
-      "Basic SEO and accessible markup",
-      "Deployment help, for example on Vercel",
-      "Website maintenance through the Care Plan",
+      "WhatsApp and call buttons",
+      "Basic SEO and clean markup",
+      "Deployment help (Vercel / Netlify)",
+      "Website maintenance",
     ],
     limits:
-      "Online stores and large custom systems are quoted separately after we agree the full scope in writing.",
-    workflow: "We agree the pages and price first, you approve the design, then the site is built, tested on phone sizes and launched.",
+      "Online stores and large custom systems are quoted separately.",
+    workflow: "We agree the pages and price first, you approve the design, then the site is built and launched.",
   },
   {
     title: "WhatsApp AI Solutions",
-    status: "AI offering",
+    status: "AI Offering",
     description:
-      "A WhatsApp agent that answers common customer questions and hands over to a person when needed.",
+      "A WhatsApp AI agent that answers questions and handles requests, with a person stepping in when needed.",
     includes: [
-      "Customer question automation in Roman Urdu and English",
-      "FAQ workflows for price, timing and location",
-      "Inquiry and order handling inside the chat",
-      "Human handover button on every flow",
+      "Custom question automation (Roman + English)",
+      "FAQ for price, timing and location",
+      "Order / inquiry handling in chat",
+      "Human handover when needed",
     ],
     limits:
-      "Meta charges a small fee per message, paid at actual cost. The agent answers from information you approve; it does not invent prices.",
-    workflow: "We write your answers together, test the chat with real questions, then connect it to your number.",
+      "Meta charges a small fee per message at actual cost. I don't control their pricing, and the agent only answers from information you approve.",
+    workflow: "We write your answers, test the chat with real questions and connect it to your number.",
   },
   {
     title: "Social Media Creative Services",
-    status: "Marketing offering",
+    status: "Marketing Offering",
     description:
       "Advertisement reels, designed posts and a simple monthly plan that keeps your business visible.",
     includes: [
-      "Short-form advertisement video content",
-      "Promotional post designs with captions",
-      "Social media planning for the month",
-      "Profile, bio and links fixed properly",
+      "Short-form advertisement videos",
+      "Post designs with captions",
+      "Monthly content planning",
+      "Profile, bio and links setup",
     ],
     limits:
-      "Ad budget is paid by you directly to Meta. We promise the listed work on time, never guaranteed sales or followers.",
-    workflow: "We agree the monthly plan, you approve the content list, then reels and posts are made and scheduled.",
+      "Ad budget is paid directly to Meta. I promise only my work and time, never guaranteed sales or followers.",
+    workflow: "We plan the content, you approve, then I create and schedule the posts.",
   },
 ];
 
