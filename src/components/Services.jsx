@@ -2,6 +2,7 @@ import { services } from "../data/content";
 import Reveal from "./Reveal";
 import SectionHead from "./SectionHead";
 import { UiIcon } from "./icons";
+import "./services.css";
 
 /**
  * Services, recreated from the owner's reference design: three light,
