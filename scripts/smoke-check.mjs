@@ -50,11 +50,50 @@ if (existsSync(assetsDir)) {
   check("premium dark palette shipped", bundle.includes("#070b14") && bundle.includes("#1677ff"));
   check("no reference-image email", !bundle.includes("syedemanali550"));
   check("no light-theme toggle", !bundle.includes("Switch to light theme"));
+  check("chatbot widget shipped", bundle.includes("Emanflow Digital assistant"));
+  check("chatbot calls /api/chat", bundle.includes("/api/chat"));
+  check("no API key in browser bundle", !/gsk_[A-Za-z0-9]|nvapi-[A-Za-z0-9]/.test(bundle));
 }
 
-for (const file of ["robots.txt", "sitemap.xml", "favicon.svg", "site.webmanifest"]) {
+// Chatbot serverless function: exists, reads key from env only, has fallback.
+const chatApi = existsSync(join(root, "api", "chat.js"))
+  ? readFileSync(join(root, "api", "chat.js"), "utf8")
+  : "";
+check("api/chat.js exists", chatApi.length > 0);
+check("chat api reads GROQ_API_KEY from env", chatApi.includes("process.env.GROQ_API_KEY"));
+check("chat api has built-in fallback answers", chatApi.includes("fallbackAnswer"));
+check("chat api has rate limiting", chatApi.includes("rateLimited"));
+check("no hard-coded key in chat api", !/gsk_[A-Za-z0-9]|nvapi-[A-Za-z0-9]/.test(chatApi));
+const vercelJson = readFileSync(join(root, "vercel.json"), "utf8");
+check("vercel rewrite excludes /api/", vercelJson.includes("(?!api/)"));
+
+for (const file of ["robots.txt", "sitemap.xml", "llms.txt", "favicon.svg", "site.webmanifest"]) {
   check(`dist/${file} copied from public/`, existsSync(join(root, "dist", file)));
 }
+
+// SEO file contents: existence alone is not enough — a stale domain or a
+// broken manifest would silently hurt search/AI discovery.
+const readDist = (file) => {
+  const path = join(root, "dist", file);
+  return existsSync(path) ? readFileSync(path, "utf8") : "";
+};
+check(
+  "robots.txt points at the official sitemap",
+  readDist("robots.txt").includes(
+    "Sitemap: https://codewithsyed786-official.vercel.app/sitemap.xml",
+  ),
+);
+const sitemap = readDist("sitemap.xml");
+check("sitemap lists the home page", sitemap.includes("<loc>https://codewithsyed786-official.vercel.app/</loc>"));
+check("sitemap lists the weather app", sitemap.includes("<loc>https://codewithsyed786-official.vercel.app/weather/</loc>"));
+check("llms.txt names Emanflow Digital", readDist("llms.txt").includes("Emanflow Digital"));
+let manifest = null;
+try {
+  manifest = JSON.parse(readDist("site.webmanifest"));
+} catch {
+  manifest = null;
+}
+check("site.webmanifest is valid JSON with a name", Boolean(manifest?.name));
 
 if (failures.length > 0) {
   console.error(`\nSmoke check failed: ${failures.length} problem(s).`);
