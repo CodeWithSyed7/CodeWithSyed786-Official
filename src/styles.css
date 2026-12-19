@@ -2915,7 +2915,7 @@ body { background: #ffffff; color: var(--ink); }
 /* Photos fresh treatment (2026-12-20): hero portrait tight crop in
    floating blue frame; About uses his second real photo, different
    crop and frame so both places feel new. */
-.portrait-frame img { object-position: center 12%; transform: scale(1.06); }
+.portrait-frame img { object-position: center 8%; transform: scale(1.02); }
 .about-portrait {
   border-radius: 32px 32px 32px 96px; overflow: hidden;
   border: 1px solid #c9dcf6;
