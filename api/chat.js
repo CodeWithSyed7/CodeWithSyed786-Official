@@ -30,8 +30,11 @@ Weather App (live city weather with 5-day forecast, Open-Meteo data).
 Contact: WhatsApp is the fastest way; there is also a contact form and email
 sg541914@gmail.com on this site. Socials: CodeWithSyed786 on Instagram, YouTube,
 Facebook, TikTok, Threads and LinkedIn; GitHub CodeWithSyed7.
-Prices are NOT listed publicly: scope and price are agreed on WhatsApp before
-any work starts. Never invent a price, discount, client, statistic or testimonial.
+Public launch prices are listed in the Pricing section of this site: websites
+from PKR 7,999, WhatsApp AI setup from PKR 4,999 plus PKR 999/month, social
+media from PKR 1,999/month, website check-up PKR 999. Point visitors to the
+Pricing section for full packages. Never invent a price, discount, client,
+statistic or testimonial beyond what is listed there.
 `.trim();
 
 const SYSTEM_PROMPT = `You are the friendly assistant on the Emanflow Digital portfolio website.
@@ -54,7 +57,7 @@ function fallbackAnswer(question) {
   const q = question.toLowerCase();
   const has = (...words) => words.some((w) => q.includes(w));
   if (has("price", "cost", "rate", "charge", "kitna", "qeemat", "قیمت", "کتنا"))
-    return "Prices are not listed publicly because every project is different. Message Syed Eman on WhatsApp with your business details and he will reply with a clear scope and price before any work starts.";
+    return "Clear prices are listed in the Pricing section on this page: websites from PKR 7,999, WhatsApp AI setup from PKR 4,999 plus PKR 999/month, and social media from PKR 1,999/month. Message Syed Eman on WhatsApp and he will confirm the total before any work starts.";
   if (has("whatsapp agent", "whatsapp ai", "chatbot", "bot"))
     return "Yes — Emanflow Digital builds WhatsApp AI agents that answer common customer questions and guide people to the right information, with a human fallback when needed. Tap the WhatsApp button below to discuss yours.";
   if (has("website", "site", "web", "shop", "store", "clinic", "business"))
@@ -131,8 +134,26 @@ async function askAI(messages) {
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
   if (req.method !== "POST") {
+    res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed" });
+  }
+  // Same-site only: reject cross-site browser calls when Origin is present.
+  const origin = req.headers.origin;
+  const host = req.headers.host;
+  if (origin && host) {
+    try {
+      if (new URL(origin).host !== host) {
+        return res.status(403).json({ error: "Forbidden" });
+      }
+    } catch {
+      return res.status(403).json({ error: "Forbidden" });
+    }
+  }
+  const contentType = String(req.headers["content-type"] || "");
+  if (!contentType.includes("application/json")) {
+    return res.status(415).json({ error: "JSON body required" });
   }
   const ip =
     (req.headers["x-forwarded-for"] || "").split(",")[0].trim() ||
@@ -149,8 +170,15 @@ export default async function handler(req, res) {
     try { body = JSON.parse(body); } catch { body = null; }
   }
   const raw = Array.isArray(body?.messages) ? body.messages : null;
-  if (!raw || raw.length === 0) {
+  if (!raw || raw.length === 0 || raw.length > 20) {
     return res.status(400).json({ error: "messages array required" });
+  }
+  const totalChars = raw.reduce(
+    (sum, m) => sum + (typeof m?.content === "string" ? m.content.length : 0),
+    0,
+  );
+  if (totalChars > 8000) {
+    return res.status(413).json({ error: "message too large" });
   }
   // Validate + cap history: last 8 turns, plain text only, length-capped.
   const messages = raw
