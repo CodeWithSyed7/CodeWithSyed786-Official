@@ -2549,3 +2549,41 @@ ol {
 .chat-note { margin: .6rem 1rem 1rem; color: var(--muted); font-size: .78rem; text-align: center; }
 @media (max-width: 30rem) { .chat-widget { right: .7rem; bottom: .7rem; } }
 @media (prefers-reduced-motion: reduce) { .chat-toggle:hover { filter: none; } }
+
+/* ---------- Pricing (Emanflow Digital packages) ---------- */
+.pricing-tabs { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.4rem; }
+.pricing-tab { min-height: 44px; padding: .55rem 1.1rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-2); color: var(--muted); font: inherit; font-weight: 650; font-size: .92rem; cursor: pointer; transition: color var(--duration) var(--ease), border-color var(--duration) var(--ease), background-color var(--duration) var(--ease); }
+.pricing-tab:hover { color: var(--ink); border-color: rgb(var(--accent-bright-rgb) / .65); }
+.pricing-tab.is-active { background: linear-gradient(180deg, var(--accent-bright), var(--accent)); border-color: transparent; color: var(--on-accent); box-shadow: var(--shadow-btn); }
+.pricing-group-title { font-size: 1.3rem; margin-bottom: 1rem; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
+.pricing-grid > .reveal { display: flex; }
+.price-card { display: flex; flex-direction: column; width: 100%; min-width: 0; padding: 1.4rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); transition: transform var(--duration) var(--ease), border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease); }
+.price-card:hover { transform: translateY(-4px); border-color: rgb(var(--accent-bright-rgb) / .65); box-shadow: var(--shadow-card); }
+.price-card.is-featured { border-color: rgb(var(--accent-bright-rgb) / .8); background: linear-gradient(180deg, var(--muted-blue), var(--card) 55%); }
+.price-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; margin-bottom: .9rem; }
+.price-top h4 { font-size: 1.18rem; }
+.price-problem, .price-solution { color: var(--muted); font-size: .93rem; line-height: 1.6; }
+.price-solution { margin-top: .65rem; color: var(--ink); }
+.price-problem span, .price-solution span { display: block; font-size: .72rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; margin-bottom: .2rem; }
+.price-problem span { color: var(--error); }
+.price-solution span { color: var(--success); }
+.price-amount { margin-top: auto; padding-top: 1.2rem; display: grid; gap: .15rem; }
+.price-normal { color: var(--muted); font-size: .95rem; text-decoration: line-through; text-decoration-thickness: 2px; }
+.price-special { color: var(--accent-bright); font-size: clamp(1.35rem, 2.4vw, 1.65rem); font-weight: 800; letter-spacing: -.01em; line-height: 1.2; overflow-wrap: anywhere; }
+.price-period { color: var(--muted); font-size: .82rem; }
+.btn-whatsapp { background: var(--whatsapp); border-color: var(--whatsapp); color: #fff; }
+.btn-whatsapp:hover { background: var(--whatsapp-hover); }
+.price-order { margin-top: 1rem; width: 100%; min-height: 48px; white-space: normal; text-align: center; }
+.pricing-note { margin-top: 1.1rem; max-width: 56rem; color: var(--muted); font-size: .9rem; line-height: 1.65; }
+@media (max-width: 64rem) { .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 47.99rem) { .pricing-grid { grid-template-columns: 1fr; } }
+@media screen and (max-width: 640px) {
+  .pricing-tabs { gap: .45rem; }
+  .pricing-tab { flex: 1 1 auto; padding-inline: .7rem; font-size: .88rem; }
+  .pricing-grid { gap: 1rem; }
+  .price-card { padding: 1.15rem; }
+  .price-top h4 { font-size: 1.1rem; }
+  .price-special { font-size: 1.45rem; }
+}
+@media (prefers-reduced-motion: reduce) { .price-card, .pricing-tab { transition: none; } .price-card:hover { transform: none; } }
