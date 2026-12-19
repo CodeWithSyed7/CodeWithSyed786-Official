@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import About from "./components/About";
+import ChatWidget from "./components/ChatWidget";
 import ClosingCta from "./components/ClosingCta";
 import Contact from "./components/Contact";
 import Faq from "./components/Faq";
@@ -42,6 +43,7 @@ export default function App() {
           <Resume />
         </main>
         <Footer />
+        <ChatWidget />
       </>
     );
   }
@@ -64,6 +66,7 @@ export default function App() {
         <ClosingCta />
       </main>
       <Footer />
+      <ChatWidget />
     </>
   );
 }
