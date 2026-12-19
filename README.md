@@ -1,57 +1,152 @@
-# CodeWithSyed — Portfolio
+# CodeWithSyed786 — Portfolio (editable rebuild)
 
-Personal portfolio of **Syed Eman Ali Shah**, a Computer Information Technology student and frontend developer focused on React, JavaScript, TypeScript, responsive interfaces and practical AI-assisted projects.
+Personal portfolio of **Syed Eman Ali Shah**, a Computer Information
+Technology student and frontend developer focused on responsive web
+development, React, JavaScript, TypeScript and practical AI-assisted projects.
 
-## Live website
+- **Live site:** https://codewithsyed786-official.vercel.app
+- **GitHub:** https://github.com/CodeWithSyed7
+- **LinkedIn:** https://www.linkedin.com/in/CodeWithSyed786
 
-https://code-with-syed.vercel.app/
+## Status: rebuild on a separate branch
 
-## Repository structure
+The previous version of this repository contained only a compiled production
+bundle — the original editable source was not available. This is a fresh,
+newly authored **React + Vite + JavaScript** rebuild (plain JavaScript on
+purpose — see below) that reuses verified
+content (projects, skills, resume facts, public links) and presents every
+project at its actual stage.
+
+**Deployment gate:** this rebuild must not be merged into `main` or deployed
+to production without the repository owner's explicit approval. The compiled
+production site remains the safety net until a preview build has been
+reviewed and approved.
+
+## Develop
+
+Requirements: Node.js 20+ and npm.
+
+```bash
+npm install
+npm run dev        # local development server
+npm run build      # production build into dist/
+npm run preview    # preview the production build locally
+npm run smoke      # sanity-check dist/ output (title, meta, assets)
+```
+
+No environment variables are required. There is no backend: the contact
+form composes a message and opens WhatsApp or the visitor's email app
+with it prefilled (the visitor presses send there), and project cover
+uploads are saved in the visitor's own browser — see below.
+
+## Structure
 
 ```text
 .
-├── Assets/
-│   ├── Core Web/
-│   ├── Frontend Development/
-│   ├── Development Tools/
-│   ├── AI & Backend Tools/
-│   └── Programming/
-├── code-with-syed.vercel.app/
-│   ├── index.html
-│   └── assets/
-│       ├── index-DSi1VSnj.js
-│       └── index-5caprO4X.css
-├── index.html
-├── resume.html
-├── README.md
-└── LICENSE
+├── index.html              # SEO metadata, theme init, JSON-LD
+├── public/
+│   ├── favicon.svg
+│   ├── site.webmanifest
+│   ├── robots.txt
+│   └── sitemap.xml
+├── src/
+│   ├── main.jsx
+│   ├── App.jsx
+│   ├── styles.css          # design tokens + components (premium dark)
+│   ├── data/content.js     # ALL copy: profile, skills, services, projects…
+│   ├── lib/coverStore.js   # project cover upload/save (browser storage)
+│   └── components/         # Header, Hero (+ HeroSlideshow), About, Projects,
+│                           # Skills, Services, Journey, Resume, Contact,
+│                           # ClosingCta, Footer, Reveal, SectionHead, icons
+├── scripts/smoke-check.mjs # dependency-free build sanity check
+├── docs/REBUILD-NOTES.md   # decisions, unknowns, verification TODOs
+├── vercel.json             # Vite framework, dist output, SPA rewrite
+└── package.json
 ```
 
-## Features
+## Editing this site yourself
 
-- Responsive personal portfolio
-- Light and dark appearance
-- Technology logo marquee using local SVG assets
-- Featured project showcase
-- Developer notes and learning journey
-- Contact section and social links
-- Print-ready resume page
+This project uses plain **HTML, CSS, JavaScript and React** — no
+TypeScript, nothing hard to read. The owner is learning JavaScript/React,
+so the code is deliberately kept simple and commented.
 
-## Technology assets
+- **Words, projects, skills, links:** edit `src/data/content.js`. Almost
+  everything visitors read lives in that one file. Change the text between
+  the quotes and save; to add a project, copy an existing `{ ... }` block.
+- **Colours, spacing, layout:** edit `src/styles.css`. The premium-dark
+  palette (`--bg: #070b14`, `--accent: #1677ff`, …) is defined at the top
+  of the file — change it there and the whole site follows.
+- **Sections (About, Projects, Contact…):** each one is a small file in
+  `src/components/`, named after the section (for example
+  `src/components/Projects.jsx`).
+- **Page title and search/social descriptions:** edit `index.html`.
 
-The `Assets/` directory contains SVG logos used by the technology marquee. Keep the relative paths and folder names unchanged unless the references in the compiled bundle are updated too.
+Components read from `content.js`, so normal copy changes never need
+component changes.
 
-## Deployment
+## Design and content rules
 
-This repository currently contains the production browser bundle rather than the original editable React source project. The root `index.html` is configured as the static deployment entry point and loads the compiled files from `code-with-syed.vercel.app/assets/`.
+- Look and feel follows the owner's master PRD + two design references
+  (2026-12-19): premium dark navy (`#070B14` family), white typography,
+  electric blue (`#1677FF`/`#258BFF`) used strategically, real workspace
+  photography, compact sections, hero with his portrait on the home page
+  (reference 1) and the best components from both references. Dark only —
+  no light theme. Subtle scroll reveals and a five-photo hero slideshow;
+  no animation libraries.
+- Honest positioning only: no invented experience, statistics,
+  testimonials, project features or links. Concepts are labelled concepts.
+- No floating assistant/voice UI. No fake contact form (it opens
+  WhatsApp/email with the message prefilled and says so).
+- Accessible anchor navigation, visible focus, reduced-motion support.
 
-For a full source-level development workflow, restore the original source files and package manifest when they become available.
+## Content-verification TODOs
 
-## Contact
+See `docs/REBUILD-NOTES.md` for the full list. In short, before production:
 
-- Portfolio: https://code-with-syed.vercel.app/
-- GitHub: https://github.com/CodeWithSyed7
-- LinkedIn: https://www.linkedin.com/in/codewithsyed786/
+1. Confirm the canonical domain (`codewithsyed786-official.vercel.app` vs
+   the older `code-with-syed.vercel.app` referenced by the old bundle).
+2. Verify status and add real links for ARVIONEX, Hospital Connect, JARVIS,
+   Eman AI and AstraFlow AI when they exist.
+3. The contact form opens WhatsApp/email with a prefilled message (no
+   backend). Decide later whether a real form service is wanted.
+4. Decide the fate of the old root `resume.html` (see rebuild notes — the
+   new Resume section stands alone and prints to PDF).
+
+## Project cover images
+
+Every project card has a prominent cover area. Two ways to set a cover:
+
+1. **Permanent (for every visitor):** save the screenshot into
+   `public/projects/` (e.g. `public/projects/quespry.png`) and set that
+   project's `image` field in `src/data/content.js` to
+   `"/projects/quespry.png"`. Wide screenshots (~16:10, e.g. 1280×800)
+   fit best; they are cropped to fill, never stretched.
+2. **Quick preview (no code):** click **Manage covers** in the Projects
+   section to upload / replace / remove a cover (JPG, PNG or WebP, max
+   8 MB) with a preview before saving. The image is cropped, resized and
+   compressed in the browser and saved in **that browser only**
+   (IndexedDB) — other visitors won't see it until you use option 1.
+
+With no cover set, the card shows a clean designed placeholder with the
+project name — never a fake screenshot.
+
+## Photo credits
+
+Workspace photos are from [Unsplash](https://unsplash.com) under the
+Unsplash License (hero slideshow, About, Journey and closing CTA):
+
+- https://images.unsplash.com/photo-1498050108023-c5249f4df085
+- https://images.unsplash.com/photo-1461749280684-dccba630e2f6
+- https://images.unsplash.com/photo-1555066931-4365d14bab8c
+- https://images.unsplash.com/photo-1517180102446-f3ece451e9d8
+- https://images.unsplash.com/photo-1587620962725-abab7fe55159
+- https://images.unsplash.com/photo-1517694712202-14dd9538aa97
+- https://images.unsplash.com/photo-1496181133206-80ce9b88a853
+- https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2
+
+Technology logos are served from the Devicon and Simple Icons CDNs, with
+a letter fallback if a logo fails to load.
 
 ---
+
 © Syed Eman Ali Shah. All rights reserved.

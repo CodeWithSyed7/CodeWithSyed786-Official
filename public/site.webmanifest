@@ -1,0 +1,19 @@
+{
+  "name": "CodeWithSyed786 \u2014 Syed Eman Ali Shah",
+  "short_name": "CodeWithSyed786",
+  "description": "Portfolio of Syed Eman Ali Shah, frontend developer building responsive websites and practical AI-assisted projects.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
