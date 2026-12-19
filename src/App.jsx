@@ -17,9 +17,9 @@ import Skills from "./components/Skills";
 /**
  * CodeWithSyed786 portfolio — editable rebuild.
  * Single page, real anchor navigation, no embedded assistant, no fake form.
- * Look: premium dark navy (#070B14), white type, electric blue accents,
- * real workspace photography and compact sections, following the owner's
- * two design references (hero with his photo, best components from both).
+ * Look: clean white & black premium (2026-12-20, matching the
+ * owner's approved demo sample), brand blue as a small accent,
+ * real workspace photography, Sora + Plus Jakarta Sans.
  */
 export default function App() {
   const [showResume, setShowResume] = useState(
