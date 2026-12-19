@@ -3483,3 +3483,69 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.35rem); }
 }
 
 @media (max-width: 25rem) { .hero-open-pill { font-size: 0.8rem; } }
+
+/* Homepage spacing fix (2026-12-20): the old .hero rule added
+   padding-top calc(header + 3rem) AND .hero-ref-grid added its own
+   clamp(8.5rem, 11vw, 10rem), stacking ~262px above the pill on a
+   laptop. One offset only now: hero starts right below the fixed
+   header with a small gap, and sizes use vh too so the whole hero
+   (heading, buttons, trust points, portrait) fits a 768px-tall
+   laptop screen like the reference. Homepage only. */
+.hero-ref { padding-top: 0; }
+.hero-ref-grid {
+  align-items: start;
+  padding: clamp(6.9rem, 15vh, 7.6rem) 0 clamp(2rem, 4.5vh, 3rem);
+  gap: clamp(2rem, 4.5vw, 4rem);
+}
+.hero-ref-headline {
+  margin-top: 1.15rem;
+  font-size: clamp(2.85rem, min(5.1vw, 8.6vh), 4.35rem);
+  line-height: 1.09;
+}
+.hero-ref-copy { margin-top: 1.05rem; font-size: clamp(1.02rem, 1.45vw, 1.16rem); line-height: 1.58; }
+.hero-ref-actions { margin-top: 1.55rem; }
+.hero-trust { margin-top: 2rem; }
+.hero-ref-portrait {
+  width: min(445px, 100%, 60vh);
+  margin-top: 1.4rem;
+  padding-bottom: 2.7rem;
+}
+.hero-ref-photo { aspect-ratio: 4 / 4.35; }
+.hero-founder-card { bottom: 4rem; }
+.hero-tech-strip { margin-bottom: clamp(2rem, 4.5vh, 3rem); }
+.hero-ref::before { top: 5rem; }
+.hero-ref::after { top: 7.5rem; }
+
+@media (max-width: 68.75rem) {
+  .hero-trust li { padding-right: 0.85rem; margin-right: 0.85rem; gap: 0.55rem; }
+  .hero-trust strong { font-size: 0.9rem; }
+  .hero-trust small { font-size: 0.8rem; }
+  .hero-trust-icon svg { width: 24px; height: 24px; }
+}
+@media (max-width: 63.99rem) {
+  .hero-ref-grid { padding-top: 6.9rem; gap: 2.2rem; }
+  .hero-ref-portrait { width: min(420px, 92vw); margin-top: 0; }
+}
+@media (max-width: 47.99rem) {
+  .site-header { padding-block: 0.65rem; }
+  .hero-ref-grid { padding-top: 6.15rem; padding-bottom: 1.9rem; gap: 1.9rem; }
+  .hero-ref-headline { margin-top: 1rem; font-size: clamp(2.3rem, 10.6vw, 2.95rem); line-height: 1.12; }
+  .hero-ref-copy { margin-top: 0.9rem; font-size: 1.02rem; }
+  .hero-ref-actions { margin-top: 1.3rem; gap: 0.75rem; }
+  .hero-ref-actions .btn { min-height: 52px; padding-block: 0.85rem; }
+  .hero-trust { margin-top: 1.6rem; gap: 1rem 0.9rem; }
+  .hero-ref-portrait { width: min(385px, 90vw); padding-bottom: 2.5rem; }
+  .hero-founder-card { bottom: 3.7rem; }
+  .hero-tech-strip { margin-bottom: 2rem; }
+}
+@media (max-width: 23.5rem) {
+  .hero-ref-headline { font-size: 2.05rem; }
+  .hero-ref-grid { padding-top: 5.9rem; }
+}
+@media (min-width: 64rem) and (max-width: 71.99rem) {
+  .primary-nav ul { gap: 1.05rem; }
+  .primary-nav a { font-size: 0.92rem; }
+  .header-cta { padding: 0.75rem 1.25rem; }
+  .brand-name { font-size: 1.22rem; }
+  .header-inner { padding-left: 1.05rem; }
+}
