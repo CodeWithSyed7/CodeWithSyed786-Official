@@ -12,7 +12,7 @@ import { SocialIcon, UiIcon } from "./icons";
  * exactly that; it never pretends to have sent anything itself.
  */
 
-const initialValues = { name: "", email: "", subject: "", message: "" };
+const initialValues = { name: "", email: "", subject: "", message: "", projectType: "Website Development", budget: "" };
 
 function validate(values) {
   const errors = {};
@@ -50,6 +50,7 @@ export default function Contact() {
       subject,
       body: [
         `Hi Syed Eman, I'm ${values.name.trim()}.`,
+        `Project type: ${values.projectType}${values.budget.trim() ? ` · Budget: ${values.budget.trim()}` : ""}`,
         "",
         values.message.trim(),
         "",
@@ -110,7 +111,7 @@ export default function Contact() {
     }
   };
 
-  const maxLengths = { name: 80, email: 120, subject: 120, message: 2000 };
+  const maxLengths = { name: 80, email: 120, subject: 120, message: 2000, budget: 60 };
   const fieldProps = (field) => ({
     id: `contact-${field}`,
     maxLength: maxLengths[field],
@@ -232,6 +233,24 @@ export default function Contact() {
               </div>
 
               <div className="form-field">
+                <label htmlFor="contact-projectType">Project Type</label>
+                <select id="contact-projectType" name="projectType" value={values.projectType} onChange={setField("projectType")}>
+                  <option>Website Development</option>
+                  <option>WhatsApp AI Agent</option>
+                  <option>Social Media Marketing</option>
+                  <option>Website Repairing</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="contact-budget">
+                  Budget <span className="form-optional">(optional)</span>
+                </label>
+                <input type="text" placeholder="For example PKR 15,000" {...fieldProps("budget")} />
+              </div>
+
+              <div className="form-field">
                 <label htmlFor="contact-message">Your Message</label>
                 <textarea rows={5} placeholder="Tell me about your project or idea…" {...fieldProps("message")} />
                 {errors.message ? (
@@ -254,9 +273,10 @@ export default function Contact() {
                 </button>
               </div>
               <p className="form-note">
-                Your message goes straight to Syed Eman&rsquo;s email. Prefer
-                chat? Use the WhatsApp button — it opens WhatsApp with your
-                message ready.
+                Your message goes straight to Syed Eman&rsquo;s email and is
+                used only to reply to you. See the{" "}
+                <a href="#privacy">Privacy Policy</a>. Prefer chat? Use the
+                WhatsApp button.
               </p>
               {status ? (
                 <p className="form-success" role="status">

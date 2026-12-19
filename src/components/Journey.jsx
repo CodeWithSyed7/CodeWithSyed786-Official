@@ -1,5 +1,4 @@
 import { journey } from "../data/content";
-import { journeyPhoto } from "../data/photos";
 import Reveal from "./Reveal";
 import SectionHead from "./SectionHead";
 
@@ -24,7 +23,7 @@ export default function Journey() {
           headingId="journey-heading"
         />
 
-        <div className="journey-grid">
+        <div className="journey-grid journey-grid-single">
           <ol className="journey-timeline">
             {journey.map((stage, index) => (
               <li key={stage.title}>
@@ -40,22 +39,6 @@ export default function Journey() {
             ))}
           </ol>
 
-          <Reveal variant="right" delay={100}>
-            <figure className="journey-photo">
-              <img
-                src={journeyPhoto}
-                alt="Syed Eman at a formal event, wearing a white shirt and tie"
-                width={841}
-                height={1100}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>
-                <strong>Build → debug → improve.</strong>
-                <span>The working style behind every stage on the left.</span>
-              </figcaption>
-            </figure>
-          </Reveal>
         </div>
       </div>
     </section>

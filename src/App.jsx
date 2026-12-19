@@ -8,6 +8,7 @@ import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Journey from "./components/Journey";
+import Legal from "./components/Legal";
 import Pricing from "./components/Pricing";
 import Projects from "./components/Projects";
 import Resume from "./components/Resume";
@@ -22,26 +23,33 @@ import Skills from "./components/Skills";
  * real workspace photography, Sora + Plus Jakarta Sans.
  */
 export default function App() {
-  const [showResume, setShowResume] = useState(
-    () => typeof window !== "undefined" && window.location.hash === "#resume"
+  const pageFromHash = () =>
+    ["#resume", "#privacy", "#terms"].includes(window.location.hash)
+      ? window.location.hash.slice(1)
+      : "";
+  const [page, setPage] = useState(() =>
+    typeof window !== "undefined" ? pageFromHash() : ""
   );
 
   useEffect(() => {
     const sync = () => {
-      const isResume = window.location.hash === "#resume";
-      setShowResume(isResume);
-      if (isResume) window.scrollTo({ top: 0 });
+      const next = pageFromHash();
+      setPage(next);
+      if (next) window.scrollTo({ top: 0 });
     };
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);
 
-  if (showResume) {
+  if (page) {
     return (
       <>
+        <a className="skip-link" href="#main-content">
+          Skip to main content
+        </a>
         <Header />
         <main id="main-content">
-          <Resume />
+          {page === "resume" ? <Resume /> : <Legal page={page} />}
         </main>
         <Footer />
         <ChatWidget />

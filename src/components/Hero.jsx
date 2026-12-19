@@ -1,117 +1,53 @@
-import { useEffect, useState } from "react";
-import { profile } from "../data/content";
-import HeroSlideshow from "./HeroSlideshow";
+import { profile, socials } from "../data/content";
 import Reveal from "./Reveal";
 import { heroPhoto } from "../data/photos";
-import { TechIcon } from "./icons";
 
 /**
- * Homepage hero (fresh words, owner order 2026-12-20): the old
- * "Hi, I'm ..." line is gone. Friendly promise for shop owners first,
- * his name right after, then one rotating line that names each
- * service in plain words. Words rise in one by one on load.
+ * Hero (MASTER PRD 2026-12-20): identity first, honest copy.
+ * Who he is, what he builds, then two clear actions.
+ * No stock slideshow, no promotional slogan standing alone.
  */
-const heroTech = ["React", "JavaScript", "HTML", "CSS", "Tailwind CSS", "GitHub"];
-
-const rotatingLines = [
-  "Websites that bring customers.",
-  "WhatsApp replies while you sleep.",
-  "Reels that get your shop seen.",
-];
-
-function RotatingLine() {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(
-      () => setIndex((value) => (value + 1) % rotatingLines.length),
-      2800,
-    );
-    return () => clearInterval(timer);
-  }, []);
-
-  return (
-    <p className="hero-rotate">
-      <span className="visually-hidden">
-        Websites that bring customers. WhatsApp replies while you sleep.
-        Reels that get your shop seen.
-      </span>
-      <span className="hero-rotate-word" key={index} aria-hidden="true">
-        {rotatingLines[index]}
-      </span>
-    </p>
-  );
-}
-
-const headlineWords = ["Your", "business.", "Online.", "Open", "all", "day."];
-
 export default function Hero() {
   return (
     <section className="hero" id="explore" aria-labelledby="hero-heading">
-      <HeroSlideshow />
-      <p className="visually-hidden">
-        Background photos behind this introduction show programming work:
-        code editors and laptops on developer desks, changing every few
-        seconds.
-      </p>
       <div className="container hero-grid">
         <Reveal variant="left">
-          <p className="hero-pill">
-            <span className="dot" aria-hidden="true" />
-            Emanflow Digital is open for new work
+          <p className="hero-eyebrow">
+            {profile.shortName} · {profile.brand} · Founder, Emanflow Digital
           </p>
-
           <h1 id="hero-heading" className="hero-headline">
-            {headlineWords.map((word, i) => (
-              <span
-                key={word + i}
-                className={
-                  word === "Online." ? "hero-word accent" : "hero-word"
-                }
-                style={{ animationDelay: `${i * 70}ms` }}
-              >
-                {word}
-                {i < headlineWords.length - 1 ? " " : ""}
-              </span>
-            ))}
-            <span className="visually-hidden">
-              {" "}
-              Website development in Pakistan by {profile.name} (
-              {profile.shortName}).
-            </span>
+            Building practical digital experiences for real businesses.
           </h1>
-
-          <RotatingLine />
-
           <p className="hero-copy">
-            Assalam-o-Alaikum. I am {profile.shortName}. I make websites for
-            shops and small businesses in Pakistan. Clear prices. Honest
-            work. Support in simple words.
+            I&rsquo;m {profile.shortName}, a web developer in Pakistan focused
+            on responsive websites, useful web applications and practical
+            AI-powered solutions for shops and small businesses.
           </p>
-
+          <p className="hero-availability">
+            <span className="dot" aria-hidden="true" />
+            Available for new projects · Clear prices below
+          </p>
           <div className="hero-actions">
-            <a className="btn btn-primary" href="#pricing">
-              See clear prices
-              <span className="arrow" aria-hidden="true">
-                →
-              </span>
+            <a className="btn btn-primary" href="#projects">
+              Explore My Work
+              <span className="arrow" aria-hidden="true">→</span>
             </a>
-            <a className="btn btn-secondary" href="#projects">
-              View my work
-            </a>
-            <a className="btn btn-ghost" href="#contact">
-              Talk to me
+            <a className="btn btn-secondary" href="#contact">
+              Discuss a Project
             </a>
           </div>
-
-          <ul className="hero-tech" aria-label="Technologies I build with">
-            {heroTech.map((tech) => (
-              <li key={tech}>
-                <TechIcon name={tech} size={30} />
-                <span>{tech === "Tailwind CSS" ? "Tailwind" : tech}</span>
+          <ul className="hero-links" aria-label="Profiles">
+            {socials.slice(0, 3).map((social) => (
+              <li key={social.label}>
+                <a href={social.href} target="_blank" rel="noopener noreferrer">
+                  {social.label}
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
               </li>
             ))}
+            <li>
+              <a href="#pricing">See clear prices</a>
+            </li>
           </ul>
         </Reveal>
 
@@ -120,7 +56,7 @@ export default function Hero() {
             <div className="portrait-frame">
               <img
                 src={heroPhoto}
-                alt={`Syed Eman Ali Shah, founder of Emanflow Digital (CodeWithSyed786)`}
+                alt="Syed Eman Ali Shah, founder of Emanflow Digital (CodeWithSyed786)"
                 width={460}
                 height={460}
                 loading="eager"
@@ -129,8 +65,8 @@ export default function Hero() {
               />
             </div>
             <figcaption className="hero-badge">
-              <strong>{profile.shortName}</strong>
-              <span>Founder. Emanflow Digital.</span>
+              <strong>{profile.name}</strong>
+              <span>Web developer · CIT student · Pakistan</span>
             </figcaption>
           </figure>
         </Reveal>

@@ -7,6 +7,7 @@
 export const pricingGroups = [
   {
     id: "website",
+    extra: "Domain and hosting at actual cost in your name. Extra page PKR 999. Online store quoted separately.",
     label: "Website Development",
     heading: "Pick your website",
     sub: "Website development in Pakistan for shops and small businesses. Every plan is mobile friendly and secure.",
@@ -69,6 +70,7 @@ export const pricingGroups = [
   },
   {
     id: "whatsapp",
+    extra: "Meta message fees at actual cost. A WhatsApp Business number in your name is required.",
     label: "WhatsApp AI Agent",
     heading: "Replies even at night",
     sub: "A WhatsApp AI agent for your business. It answers customers while you sleep.",
@@ -119,6 +121,7 @@ export const pricingGroups = [
   },
   {
     id: "social",
+    extra: "Ad budget paid by you directly to Meta. Extra reels or posts are quoted before work starts.",
     label: "Social Media Marketing",
     heading: "Posts and reels monthly",
     sub: "Social media marketing in Pakistan. We make advertisement reels and posts for your business every month.",
@@ -165,6 +168,7 @@ export const pricingGroups = [
   },
   {
     id: "repair",
+    extra: "New features and redesign work are quoted separately. The check-up fee is adjusted in the repair bill.",
     label: "Website Repairing",
     heading: "Fix your old website",
     sub: "Website repairing in Pakistan. We fix speed and security and broken pages. You get a clear quote first.",

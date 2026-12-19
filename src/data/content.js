@@ -99,6 +99,41 @@ export const faqs = [
       "Message Syed Eman on WhatsApp or use the contact form on this portfolio. Tell him about your business and what you need; he will reply with a clear scope and price before any work starts.",
   },
   {
+    question: "How long does a website take?",
+    answer:
+      "It depends on the pages and content. Before work starts you get a clear scope, price and delivery estimate in writing. Half is paid to start and the rest when the work is live.",
+  },
+  {
+    question: "Who owns the domain and hosting?",
+    answer:
+      "You do. Domain and hosting stay in your own name and email, and you see the real bill. Nothing is locked to Emanflow Digital.",
+  },
+  {
+    question: "What does maintenance cover?",
+    answer:
+      "The Care Plan at PKR 999 a month covers a monthly check, small updates, backup and security check, and priority repair if something breaks.",
+  },
+  {
+    question: "How many revisions are included?",
+    answer:
+      "Starter includes 1 free revision, Business 2 and Premium 3, for small changes after delivery. Bigger changes are quoted before work starts.",
+  },
+  {
+    question: "What extra costs can there be?",
+    answer:
+      "Domain and hosting at actual cost, Meta message fees for WhatsApp AI, and ad budget paid directly to Meta. Every extra cost is told before you pay.",
+  },
+  {
+    question: "Can you repair my existing website?",
+    answer:
+      "Yes. A repairing check-up costs PKR 999 and is adjusted in the repair bill. You get the fault list and a fixed quote before any repair starts.",
+  },
+  {
+    question: "What do you need from me to start?",
+    answer:
+      "Your business name, services, prices, photos if you have them, and the WhatsApp number customers should reach. The rest is agreed together in simple words.",
+  },
+  {
     question: "Where is Emanflow Digital based?",
     answer:
       "Emanflow Digital is based in Pakistan and works with businesses online, so clients anywhere in Pakistan can order a website, a WhatsApp AI agent or social media marketing.",
@@ -109,11 +144,8 @@ export const faqs = [
 export const navLinks = [
   { label: "Home", href: "#explore" },
   { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
+  { label: "Work", href: "#projects" },
   { label: "Services", href: "#services" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Journey", href: "#journey" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -125,21 +157,19 @@ export const skillGroups = [
       { name: "HTML", level: "Building with" },
       { name: "CSS", level: "Building with" },
       { name: "JavaScript", level: "Building with" },
-      { name: "Responsive UI", level: "Building with" },
-      { name: "TypeScript", level: "Learning" },
     ],
   },
   {
-    title: "Frontend development",
-    summary: "Component-based interfaces and the styling tools around them.",
+    title: "Frontend",
+    summary: "Component-based interfaces that work well on phones first.",
     skills: [
       { name: "React", level: "Building with" },
+      { name: "Responsive UI", level: "Building with" },
       { name: "Tailwind CSS", level: "Learning" },
-      { name: "Bootstrap", level: "Exploring" },
     ],
   },
   {
-    title: "Tools & workflow",
+    title: "Tools",
     summary: "How the work gets written, versioned and debugged.",
     skills: [
       { name: "Git", level: "Building with" },
@@ -148,17 +178,21 @@ export const skillGroups = [
     ],
   },
   {
-    title: "AI & backend tools",
-    summary: "Used practically in projects; deeper backend work is still ahead.",
+    title: "Currently learning",
+    summary: "In progress, one project at a time. Not sold as expertise yet.",
     skills: [
-      { name: "AI tools (OpenAI, Gemini)", level: "Building with" },
+      { name: "TypeScript", level: "Learning" },
       { name: "Firebase", level: "Exploring" },
+      { name: "C++", level: "Coursework" },
     ],
   },
   {
-    title: "Programming foundations",
-    summary: "From CIT coursework, still being strengthened.",
-    skills: [{ name: "C++", level: "Learning" }],
+    title: "AI & integrations",
+    summary: "Only what is genuinely used in the projects above.",
+    skills: [
+      { name: "AI tools (OpenAI, Gemini)", level: "Building with" },
+      { name: "Open-Meteo API", level: "Used in Weather App" },
+    ],
   },
 ];
 
@@ -167,22 +201,47 @@ export const services = [
     title: "Website Development",
     status: "Core offering",
     description:
-      "Fast, modern websites for businesses — built with React and checked on real phone sizes.",
-    includes: ["Mobile-first, responsive layouts", "Basic SEO and accessible markup", "Deployment help (e.g. Vercel)"],
+      "Business websites, portfolio websites and landing pages that load fast and work properly on a phone.",
+    includes: [
+      "Mobile-first, responsive layouts",
+      "WhatsApp and call buttons customers can tap",
+      "Basic SEO and accessible markup",
+      "Deployment help, for example on Vercel",
+      "Website maintenance through the Care Plan",
+    ],
+    limits:
+      "Online stores and large custom systems are quoted separately after we agree the full scope in writing.",
+    workflow: "We agree the pages and price first, you approve the design, then the site is built, tested on phone sizes and launched.",
   },
   {
-    title: "WhatsApp AI Agent Development",
+    title: "WhatsApp AI Solutions",
     status: "AI offering",
     description:
-      "WhatsApp agents that answer common customer questions and guide people to the right information.",
-    includes: ["Question-answering flows", "Careful prompts, human fallback", "Clear, honest limits"],
+      "A WhatsApp agent that answers common customer questions and hands over to a person when needed.",
+    includes: [
+      "Customer question automation in Roman Urdu and English",
+      "FAQ workflows for price, timing and location",
+      "Inquiry and order handling inside the chat",
+      "Human handover button on every flow",
+    ],
+    limits:
+      "Meta charges a small fee per message, paid at actual cost. The agent answers from information you approve; it does not invent prices.",
+    workflow: "We write your answers together, test the chat with real questions, then connect it to your number.",
   },
   {
-    title: "Social Media Marketing & Advertising",
+    title: "Social Media Creative Services",
     status: "Marketing offering",
     description:
-      "Content, posts and ads that help local businesses get seen and bring customers to their website.",
-    includes: ["Profile and content planning", "Promotional posts and ads", "Consistent branding and links"],
+      "Advertisement reels, designed posts and a simple monthly plan that keeps your business visible.",
+    includes: [
+      "Short-form advertisement video content",
+      "Promotional post designs with captions",
+      "Social media planning for the month",
+      "Profile, bio and links fixed properly",
+    ],
+    limits:
+      "Ad budget is paid by you directly to Meta. We promise the listed work on time, never guaranteed sales or followers.",
+    workflow: "We agree the monthly plan, you approve the content list, then reels and posts are made and scheduled.",
   },
 ];
 
@@ -209,7 +268,9 @@ export const services = [
 export const featuredProjects = [
   {
     name: "Eman AI",
-    status: "Working project",
+    status: "Live project",
+    type: "Personal project",
+    contribution: "Designed and built the chat interface and AI-assisted responses.",
     category: "Islamic Assistant",
     summary: "Islamic knowledge assistant with a calm, focused chat interface.",
     description:
@@ -223,7 +284,9 @@ export const featuredProjects = [
   },
   {
     name: "Dr. Kinza Saleem",
-    status: "Client portfolio — live",
+    status: "Live project",
+    type: "Client project",
+    contribution: "Designed and built the full portfolio website for the client.",
     category: "Professional Portfolio",
     summary: "Professional portfolio website built for a real client.",
     description:
@@ -238,7 +301,9 @@ export const featuredProjects = [
   },
   {
     name: "Weather App",
-    status: "Small tool project — live",
+    status: "Live project",
+    type: "Personal project",
+    contribution: "Built with plain HTML, CSS and JavaScript using the Open-Meteo API.",
     category: "Web App",
     summary: "Live weather for any city, with a 5-day forecast.",
     description:

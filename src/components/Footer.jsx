@@ -4,7 +4,7 @@ import { logoFull } from "../data/logo";
 
 export default function Footer() {
   const year = new Date().getFullYear();
-  const exploreLinks = [...navLinks, { label: "My Resume", href: "#resume" }];
+  const exploreLinks = [...navLinks, { label: "Pricing", href: "#pricing" }, { label: "My Resume", href: "#resume" }];
 
   return (
     <footer className="site-footer">
@@ -51,6 +51,16 @@ export default function Footer() {
           </nav>
 
           <div className="footer-col">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="#services">Website Development</a></li>
+              <li><a href="#services">WhatsApp AI Solutions</a></li>
+              <li><a href="#services">Social Media Creative Services</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
             <h3>Connect</h3>
             <ul>
               <li>
@@ -76,19 +86,11 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p>
-            © {year} {profile.shortName}. All rights reserved.
-            <br />
-            <small>
-              Workspace photos via{" "}
-              <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">
-                Unsplash
-              </a>
-              . Technology logos via Devicon and Simple Icons.
-            </small>
-          </p>
+            © {year} Emanflow Digital · {profile.name}. All rights reserved.</p>
           <p className="footer-credit">
-            {profile.brand} <span aria-hidden="true">❤</span>
-            <span className="visually-hidden">(made with care)</span>
+            <a href="#privacy">Privacy Policy</a>
+            {" · "}
+            <a href="#terms">Terms &amp; Conditions</a>
           </p>
           <a href="#explore">Back to top ↑</a>
         </div>

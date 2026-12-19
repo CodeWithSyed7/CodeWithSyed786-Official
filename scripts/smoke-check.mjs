@@ -44,10 +44,10 @@ if (existsSync(assetsDir)) {
     .filter((file) => /\.(js|css)$/.test(file))
     .map((file) => readFileSync(join(assetsDir, file), "utf8"))
     .join("\n");
-  for (const label of ["Eman AI", "Weather App", "Dr. Kinza Saleem", "Manage covers", "Thanks for visiting"]) {
+  for (const label of ["Eman AI", "Weather App", "Dr. Kinza Saleem", "Manage covers", "Have a project in mind?", "Privacy Policy", "Discuss a Project"]) {
     check(`bundle contains "${label}"`, bundle.includes(label));
   }
-  check("clean white and blue palette shipped", bundle.includes("#1677ff") && bundle.includes("#0a4fd6"));
+  check("PRD palette shipped", bundle.includes("#2457d6") && bundle.includes("#fafaf8"));
   check("no reference-image email", !bundle.includes("syedemanali550"));
   check("no light-theme toggle", !bundle.includes("Switch to light theme"));
   for (const label of ["Pick your website", "PKR 7,999", "Bundle: Dukaan Launch", "Order on WhatsApp", "10 advertisement reels", "15 advertisement reels", "20 advertisement reels", "How to pay"]) {

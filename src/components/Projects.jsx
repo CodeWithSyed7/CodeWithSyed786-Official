@@ -120,10 +120,15 @@ function ProjectCard({ project, managing, savedCover, onSaveCover, onRemoveCover
           {project.category ? <p className="project-category">{project.category}</p> : null}
         </div>
         <p className="project-description">{project.summary || project.description}</p>
+        {project.type ? (
+          <p className="project-meta">
+            {project.type} · {project.status}
+          </p>
+        ) : null}
 
         {project.tech?.length > 0 ? (
           <ul className="tag-list project-tags" aria-label={`${project.name} technologies`}>
-            {project.tech.slice(0, 3).map((tech) => (
+            {project.tech.map((tech) => (
               <li className="tag" key={tech}>
                 {tech}
               </li>
@@ -258,6 +263,15 @@ function ProjectDetail({ project, savedCover, onClose }) {
           {project.category ? <p className="project-category">{project.category}</p> : null}
           <h3 id="project-detail-title">{project.name}</h3>
           <p className="project-detail-description">{project.description}</p>
+          {project.contribution ? (
+            <p className="project-detail-description">
+              <strong>My contribution:</strong> {project.contribution}
+            </p>
+          ) : null}
+          <p className="project-meta">
+            Cover artwork is a designed cover, not a screenshot. Open the live
+            demo to see the real project.
+          </p>
           {project.highlights?.length > 0 ? (
             <ul className="project-highlights">
               {project.highlights.map((highlight) => (
@@ -369,13 +383,13 @@ export default function Projects() {
     <section className="section section-alt" id="projects" aria-labelledby="projects-heading">
       <div className="container">
         <SectionHead
-          eyebrow="My Projects"
+          eyebrow="Work"
           title={
             <>
-              Some of My <span className="accent">Work</span>
+              Selected <span className="accent">Work</span>
             </>
           }
-          lede="A few projects I've built — tap View Details for the full story."
+          lede="Real projects with honest status labels. Live demos are linked where they exist."
           headingId="projects-heading"
           action={
             <button

@@ -351,3 +351,40 @@
   .price-features li { font-size: 1rem; }
   .pricing-offer-actions a { width: 100%; justify-content: center; }
 }
+
+/* MASTER PRD pricing polish: flat cards, readable Recommended */
+.pricing-offer { border: 1px solid var(--border); border-radius: 16px; box-shadow: none; background: #fff; }
+.pricing-offer-actions a { background: var(--whatsapp); box-shadow: none; border-radius: 12px; }
+.pricing-tab { border: 1px solid var(--border); background: #fff; color: var(--ink); border-radius: 999px; min-height: 48px; }
+.pricing-tab.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.price-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 16px;
+  box-shadow: none; height: 100%; display: flex; flex-direction: column;
+}
+.price-card:hover { transform: translateY(-3px); border-color: #cfd8e6; box-shadow: var(--shadow-card); }
+.price-top h4 { color: var(--accent); }
+.price-special { color: var(--ink); }
+.price-order { border: 1.5px solid var(--accent); color: var(--accent); background: #fff; border-radius: 12px; }
+.price-order:hover { background: var(--accent); color: #fff; }
+.price-card.is-featured {
+  background: #12294f; border: 2px solid var(--accent); color: #fff;
+  box-shadow: 0 16px 40px rgba(18, 41, 79, 0.22);
+}
+.price-card.is-featured:hover { box-shadow: 0 20px 48px rgba(18, 41, 79, 0.28); border-color: var(--accent); }
+.price-card.is-featured .price-top h4 { color: #ffffff; }
+.price-card.is-featured .status-pill {
+  background: #ffffff; color: #12294f; border: 0; font-weight: 800;
+}
+.price-card.is-featured .price-special { color: #ffffff; }
+.price-card.is-featured .price-period { color: #dbe6f7; }
+.price-card.is-featured .price-features { border-top-color: rgba(255,255,255,0.22); }
+.price-card.is-featured .price-features li { color: #ffffff; }
+.price-card.is-featured .check-badge { background: #ffffff; color: #12294f; }
+.price-card.is-featured .price-order {
+  background: var(--whatsapp); border-color: var(--whatsapp); color: #ffffff;
+}
+.price-card.is-featured .price-order:hover { background: var(--success); }
+.price-card.is-featured .price-contact-link { color: #dbe6f7; }
+.price-card.is-featured .price-contact-link:hover { color: #ffffff; }
+.pricing-note { color: var(--muted); }
+.pricing-extra strong { color: var(--ink); }
