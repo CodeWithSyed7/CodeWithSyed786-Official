@@ -1,55 +1,199 @@
-/* Pricing additions (Version 4): weekly offer strip, long price-first
-   cards, simple payment steps. Base pricing styles live in styles.css. */
+/* Pricing look (2026-12-20): matches the owner's approved demo
+   sample. White cards, soft borders, big radii, centered price,
+   black Recommended card, green WhatsApp order buttons.
+   Prices and words live in src/data/pricing.js. */
+
+/* Weekly offer strip */
 .pricing-offer {
   display: grid;
-  gap: 0.35rem;
-  margin-bottom: 1.4rem;
-  padding: 1rem 1.2rem;
-  border: 1px solid rgb(var(--accent-bright-rgb) / 0.55);
-  border-radius: var(--radius);
-  background: linear-gradient(180deg, var(--muted-blue), var(--card));
+  gap: 0.4rem;
+  margin-bottom: 1.6rem;
+  padding: 1.4rem 1.6rem;
+  border: 2px solid #0b0b0c;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(11, 11, 12, 0.10);
 }
-.pricing-offer strong { font-size: 1.02rem; }
-.pricing-offer span { color: var(--muted); line-height: 1.6; font-size: 0.94rem; }
-.pricing-offer a { color: var(--accent-bright); font-weight: 700; width: fit-content; }
-.price-card .price-amount { margin-top: 0; padding-top: 0; margin-bottom: 1rem; }
-.price-features { margin-bottom: 1.2rem; }
-.price-features li { line-height: 1.55; }
-.price-order { margin-top: auto; }
+.pricing-offer strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+  letter-spacing: -0.01em;
+}
+.pricing-offer span { color: var(--muted); line-height: 1.6; font-size: 0.98rem; }
+.pricing-offer-actions { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; margin-top: 0.3rem; }
+.pricing-offer-actions a {
+  display: inline-flex; align-items: center; min-height: 48px;
+  padding: 0.7rem 1.5rem; border-radius: 999px;
+  background: #1fa855; color: #ffffff; font-weight: 800;
+  box-shadow: 0 10px 24px rgba(31, 168, 85, 0.25);
+}
+.pricing-offer-actions a:hover { background: #178a44; text-decoration: none; }
+.pricing-offer-actions button {
+  background: none; border: 0; padding: 0.35rem 0; cursor: pointer;
+  color: #0b0b0c; font: inherit; font-weight: 750; min-height: 44px;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* Package cards */
+.pricing-grid { align-items: start; gap: 1.4rem; }
+.price-card {
+  position: relative;
+  padding: 2rem 1.7rem 1.7rem;
+  background: #ffffff;
+  border: 1.5px solid #e4e4e0;
+  border-radius: 26px;
+  transition: transform 240ms var(--ease), box-shadow 240ms var(--ease), border-color 240ms var(--ease);
+}
+.price-card:hover {
+  transform: translateY(-4px);
+  border-color: #cfcfc9;
+  box-shadow: 0 20px 44px rgba(11, 11, 12, 0.10);
+}
+.price-top {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  margin-bottom: 0;
+}
+.price-top h4 {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1677ff;
+}
+.price-amount { margin-top: 1.1rem; padding-top: 0; margin-bottom: 0; text-align: center; gap: 0.3rem; }
+.price-special {
+  color: #0b0b0c;
+  font-size: clamp(2rem, 4.5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.price-period { color: var(--muted); font-size: 0.9rem; font-weight: 650; }
+.price-features {
+  margin: 1.5rem 0 1.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid #eeeeea;
+  display: grid;
+  gap: 0.8rem;
+}
+.price-features li { line-height: 1.55; font-size: 0.96rem; color: #2b2f36; }
+.price-features .check-badge { background: #e2f5ea; color: #128c4b; }
+
+/* Order buttons: outline on white cards, green on Recommended */
+.price-order {
+  margin-top: auto;
+  min-height: 52px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid #0b0b0c;
+  color: #0b0b0c;
+  font-weight: 800;
+  box-shadow: none;
+}
+.price-order:hover { background: #0b0b0c; color: #ffffff; }
 .price-contact-link {
   display: block;
-  margin-top: 0.65rem;
+  margin-top: 0.55rem;
+  padding: 0.35rem 0;
   text-align: center;
   color: var(--muted);
   font-size: 0.88rem;
   font-weight: 650;
 }
-.price-contact-link:hover { color: var(--accent-bright); }
-.pricing-payment {
-  margin-top: 1.6rem;
-  padding: 1.2rem 1.4rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--card);
+.price-contact-link:hover { color: #0b0b0c; }
+
+/* Recommended card: black, like the demo's dark middle card */
+.price-card.is-featured {
+  background: linear-gradient(170deg, #17181a, #0b0b0c 60%);
+  border-color: #0b0b0c;
+  color: #ffffff;
+  box-shadow: 0 28px 56px rgba(11, 11, 12, 0.28);
 }
-.pricing-payment h3 { margin-bottom: 0.7rem; font-size: 1.12rem; }
+.price-card.is-featured:hover { box-shadow: 0 32px 64px rgba(11, 11, 12, 0.34); border-color: #0b0b0c; }
+.price-card.is-featured .status-pill {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1fa855;
+  border-color: #1fa855;
+  color: #ffffff;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.42rem 1rem;
+  box-shadow: 0 8px 18px rgba(31, 168, 85, 0.35);
+}
+.price-card.is-featured .price-top h4 { color: #7db9ff; margin-top: 0.4rem; }
+.price-card.is-featured .price-special { color: #ffffff; }
+.price-card.is-featured .price-period { color: #c9ccd1; }
+.price-card.is-featured .price-features { border-top-color: rgba(255, 255, 255, 0.16); }
+.price-card.is-featured .price-features li { color: #e6e7e9; }
+.price-card.is-featured .check-badge { background: rgba(31, 168, 85, 0.25); color: #6fe3a1; }
+.price-card.is-featured .price-order {
+  background: #1fa855;
+  border-color: #1fa855;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(31, 168, 85, 0.30);
+}
+.price-card.is-featured .price-order:hover { background: #178a44; }
+.price-card.is-featured .price-contact-link { color: #c9ccd1; }
+.price-card.is-featured .price-contact-link:hover { color: #ffffff; }
+
+.pricing-group-sub { color: var(--muted); line-height: 1.65; max-width: 44rem; margin: -0.4rem 0 1.4rem; font-size: 1.02rem; }
+
+/* How to pay */
+.pricing-payment {
+  margin-top: 2rem;
+  padding: 2rem 1.8rem;
+  border: 1.5px solid #e4e4e0;
+  border-radius: 26px;
+  background: #ffffff;
+}
+.pricing-payment h3 {
+  text-align: center;
+  margin-bottom: 1.4rem;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  letter-spacing: -0.02em;
+}
 .pricing-payment ol {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  padding-left: 1.2rem;
+  gap: 1.6rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: pay-step;
   color: var(--muted);
   line-height: 1.6;
+  text-align: center;
 }
+.pricing-payment li { counter-increment: pay-step; max-width: 34ch; margin-inline: auto; }
+.pricing-payment li::before {
+  content: counter(pay-step);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 0.9rem;
+  border-radius: 50%;
+  background: #f0f0ee;
+  color: #0b0b0c;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
 @media (max-width: 47.99rem) {
-  .pricing-payment ol { grid-template-columns: 1fr; gap: 0.5rem; }
-  .pricing-offer { padding: 0.95rem 1rem; }
+  .pricing-payment { padding: 1.6rem 1.2rem; }
+  .pricing-payment ol { grid-template-columns: 1fr; gap: 1.3rem; }
+  .pricing-offer { padding: 1.2rem 1.1rem; }
+  .price-card { padding: 1.7rem 1.3rem 1.4rem; border-radius: 22px; }
+  .price-special { font-size: 2.1rem; }
 }
-.pricing-group-sub { color: var(--muted); line-height: 1.6; max-width: 44rem; margin: -0.4rem 0 1.2rem; }
-.pricing-offer-actions { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; }
-.pricing-offer-actions button {
-  background: none; border: 0; padding: 0.35rem 0; cursor: pointer;
-  color: var(--accent-bright); font: inherit; font-weight: 700; min-height: 44px;
+@media (prefers-reduced-motion: reduce) {
+  .price-card { transition: none; }
+  .price-card:hover { transform: none; }
 }
-.pricing-offer-actions a { min-height: 44px; display: inline-flex; align-items: center; }
-.price-contact-link { padding: 0.35rem 0; }
