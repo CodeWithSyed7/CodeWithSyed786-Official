@@ -2440,3 +2440,49 @@ ol {
 
 .whatsapp-cta{display:inline-flex;align-items:center;gap:10px;margin:18px 0 6px;background:#128C4B;border-color:#128C4B}
 .whatsapp-cta:hover{background:#17a857}
+
+/* ---------- Mobile compact polish (v5): small but amazing ---------- */
+@media screen and (max-width: 640px) {
+  .section { padding-block: 3rem; }
+  .container { padding-inline: 1rem; }
+  .section-head { margin-bottom: 1.4rem; gap: .6rem; }
+  .section-head h2, h2 { font-size: 1.65rem; line-height: 1.15; }
+  body { font-size: 15px; }
+  /* Hero: deliberate composition, photo compact not a huge block */
+  .hero { padding-top: 6.5rem; padding-bottom: 2.5rem; min-height: auto; }
+  .hero-grid { gap: 1.6rem; }
+  .hero h1 { font-size: 2.35rem; line-height: 1.08; }
+  .hero-copy { font-size: .98rem; }
+  .hero-portrait { max-width: 280px; margin-inline: auto; width: 100%; }
+  .portrait-frame img { aspect-ratio: 4/4.4; object-fit: cover; }
+  .hero-actions .btn { min-height: 46px; }
+  .hero-tech { gap: .8rem; font-size: .82rem; }
+  /* About: one main image on mobile, workspace accent hidden to avoid clash */
+  .about-media { max-width: 320px; margin-inline: auto; }
+  .about-workspace, .about-media-caption { display: none; }
+  .about-portrait img { aspect-ratio: 4/4.2; object-fit: cover; }
+  /* Cards compact */
+  .project-grid, .services-grid { gap: 1rem; }
+  .project-cover { aspect-ratio: 16/9; }
+  .project-body { padding: 1rem; }
+  .project-body h3 { font-size: 1.12rem; margin-bottom: .3rem; }
+  .project-body p { font-size: .92rem; }
+  .service-card { padding: 1.1rem; }
+  .service-card h3 { font-size: 1.08rem; }
+  .service-card > p { font-size: .92rem; }
+  .skill-tiles { grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+  .skill-tile { padding: .7rem .4rem; font-size: .8rem; }
+  .skill-tile img { width: 30px; height: 30px; }
+  /* Contact tidy stacking */
+  .contact-grid { gap: 1.6rem; }
+  .contact-form { padding: 1.1rem; }
+  .form-actions { flex-direction: column; }
+  .form-actions .btn, .whatsapp-cta { width: 100%; justify-content: center; min-height: 48px; text-align: center; }
+  .contact-cards a, .contact-card-static { padding: .85rem 1rem; }
+  input, textarea, select { font-size: 16px; } /* stops iOS zoom */
+}
+@media screen and (max-width: 380px) {
+  .hero h1 { font-size: 2.05rem; }
+  .skill-tiles { grid-template-columns: repeat(3, 1fr); }
+  .hero-portrait { max-width: 240px; }
+}
