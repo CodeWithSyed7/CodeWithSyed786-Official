@@ -64,7 +64,7 @@ export default function Header() {
     };
   }, [menuOpen]);
 
-  const mobileLinks = [...navLinks, { label: "My Resume", href: "#resume" }];
+  const mobileLinks = [...navLinks, { label: "Pricing", href: "#pricing" }, { label: "Journey", href: "#journey" }, { label: "My Resume", href: "#resume" }];
 
   return (
     <header className="site-header" data-scrolled={scrolled}>
@@ -94,7 +94,7 @@ export default function Header() {
 
         <div className="header-actions">
           <a className="btn btn-primary btn-small header-cta" href="#contact">
-            Let&rsquo;s Talk
+            Discuss a Project
             <span className="arrow" aria-hidden="true">
               →
             </span>
@@ -139,7 +139,7 @@ export default function Header() {
             ))}
             <li>
               <a className="btn btn-primary mobile-cta" href="#contact" onClick={closeMenu}>
-                Let&rsquo;s Talk →
+                Discuss a Project →
               </a>
             </li>
           </ul>

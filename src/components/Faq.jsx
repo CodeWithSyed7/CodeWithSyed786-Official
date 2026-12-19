@@ -15,7 +15,7 @@ export default function Faq() {
           eyebrow="FAQ"
           title={
             <>
-              About <span className="accent">Emanflow Digital</span>
+              Questions, <span className="accent">answered clearly</span>
             </>
           }
           lede="Emanflow Digital is a Pakistan-based web studio founded by Syed Eman Ali Shah (CodeWithSyed786), building websites, WhatsApp AI agents and social media marketing for small businesses."

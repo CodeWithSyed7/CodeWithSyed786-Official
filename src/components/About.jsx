@@ -1,4 +1,4 @@
-import { profile } from "../data/content";
+import { profile, socials } from "../data/content";
 import { aboutPhoto } from "../data/photos";
 import Reveal from "./Reveal";
 import { UiIcon } from "./icons";
@@ -9,10 +9,10 @@ import { UiIcon } from "./icons";
  * text and photo never compete for the same space.
  */
 const checklist = [
-  "Web Development",
-  "AI Applications",
-  "Creative Problem Solving",
-  "Continuous Learning",
+  "3rd-year Computer Information Technology student",
+  "Building with HTML, CSS, JavaScript and React",
+  "Currently learning TypeScript, one project at a time",
+  "Clear scope and price agreed before work starts",
 ];
 
 export default function About() {
@@ -31,13 +31,6 @@ export default function About() {
                 decoding="async"
               />
             </figure>
-            <img
-              className="about-workspace"
-              src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&crop=entropy&w=960&q=85"
-              alt="A laptop on a desk showing code in an editor"
-              loading="lazy"
-              decoding="async"
-            />
             <p className="about-media-caption" aria-hidden="true">
               Build · Debug · Improve
             </p>
@@ -51,7 +44,7 @@ export default function About() {
               About Me
             </p>
             <h2 id="about-heading">
-              A Passionate Software <span className="accent">Developer</span>
+              Web developer. <span className="accent">Honest work.</span>
             </h2>
             <p>
               I&rsquo;m <strong>{profile.name}</strong>, founder of{" "}
@@ -91,6 +84,18 @@ export default function About() {
               <a className="btn btn-secondary" href="#journey">
                 My Journey
               </a>
+              {socials.slice(0, 2).map((social) => (
+                <a
+                  key={social.label}
+                  className="btn btn-ghost"
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {social.label}
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              ))}
             </div>
           </div>
         </Reveal>

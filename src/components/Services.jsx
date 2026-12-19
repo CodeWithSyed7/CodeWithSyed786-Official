@@ -46,6 +46,18 @@ export default function Services() {
                     </li>
                   ))}
                 </ul>
+                <p className="service-note">
+                  <strong>How it works:</strong> {service.workflow}
+                </p>
+                <p className="service-note">
+                  <strong>Honest limits:</strong> {service.limits}
+                </p>
+                <a className="service-link" href="#pricing">
+                  See prices
+                  <span className="arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
                 <a className="service-link" href="#contact">
                   Discuss a project
                   <span className="arrow" aria-hidden="true">

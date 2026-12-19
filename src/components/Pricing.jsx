@@ -71,6 +71,18 @@ export default function Pricing() {
               aria-selected={active === group.id}
               className={`pricing-tab${active === group.id ? " is-active" : ""}`}
               onClick={() => setActive(group.id)}
+              onKeyDown={(event) => {
+                const ids = pricingGroups.map((item) => item.id);
+                const index = ids.indexOf(group.id);
+                let next = null;
+                if (event.key === "ArrowRight") next = ids[(index + 1) % ids.length];
+                if (event.key === "ArrowLeft") next = ids[(index - 1 + ids.length) % ids.length];
+                if (next) {
+                  event.preventDefault();
+                  setActive(next);
+                  document.getElementById(`pricing-tab-${next}`)?.focus();
+                }
+              }}
             >
               {group.label}
             </button>
@@ -136,6 +148,9 @@ export default function Pricing() {
               ))}
             </div>
             <p className="pricing-note">{group.note}</p>
+            <p className="pricing-note pricing-extra">
+              <strong>Not included / extra costs:</strong> {group.extra}
+            </p>
           </div>
         ))}
 
