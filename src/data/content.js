@@ -268,11 +268,11 @@ export const services = [
 export const featuredProjects = [
   {
     name: "Eman AI",
-    status: "Live project",
-    type: "Personal project",
+    status: "Live Project",
+    type: "Personal Project",
     contribution: "Designed and built the chat interface and AI-assisted responses.",
-    category: "Islamic Assistant",
-    summary: "Islamic knowledge assistant with a calm, focused chat interface.",
+    category: "Islamic Knowledge Assistant",
+    summary: "AI assistant that provides authentic Islamic knowledge with a calm, focused chat interface.",
     description:
       "A conversational Islamic knowledge assistant designed to make learning resources easier to explore through a focused, accessible web interface, bringing AI-assisted interaction and a clean user experience together.",
     highlights: [
@@ -284,11 +284,11 @@ export const featuredProjects = [
   },
   {
     name: "Dr. Kinza Saleem",
-    status: "Live project",
-    type: "Client project",
+    status: "Live Project",
+    type: "Client Project",
     contribution: "Designed and built the full portfolio website for the client.",
     category: "Professional Portfolio",
-    summary: "Professional portfolio website built for a real client.",
+    summary: "Professional portfolio website built for a real client to showcase her services and expertise.",
     description:
       "A responsive professional portfolio created for a real client, with clear content structure and a polished interface presenting services, information and contact details across desktop and mobile screens.",
     highlights: [
@@ -301,11 +301,11 @@ export const featuredProjects = [
   },
   {
     name: "Weather App",
-    status: "Live project",
-    type: "Personal project",
+    status: "Live Project",
+    type: "Personal Project",
     contribution: "Built with plain HTML, CSS and JavaScript using the Open-Meteo API.",
-    category: "Web App",
-    summary: "Live weather for any city, with a 5-day forecast.",
+    category: "Web Application",
+    summary: "Live weather app for any city with a 5-day forecast using Open-Meteo API.",
     description:
       "A small practice/tool project built with plain HTML, CSS and JavaScript. Search any city to see current temperature, condition, humidity, wind and a 5-day forecast, using live data from the free Open-Meteo API.",
     highlights: [

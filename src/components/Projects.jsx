@@ -27,6 +27,28 @@ export const projectSlug = (name) =>
 
 const allProjects = [...featuredProjects];
 
+/* Small line icons for the card heads and the bottom strip. */
+const ICON_PATHS = {
+  sparkle: "M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1",
+  heart: "M12 20.5s-7.5-4.6-9.3-9C1.4 8 3.4 4.9 6.6 4.9c2 0 3.7 1.1 5.4 3 1.7-1.9 3.4-3 5.4-3 3.2 0 5.2 3.1 3.9 6.6-1.8 4.4-9.3 9-9.3 9z",
+  cloud: "M7 18h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 6.8 8.6 4.5 4.5 0 0 0 7 18z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  shield: "M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3zM9 12l2 2 4-4",
+  code: "M8 6l-6 6 6 6M16 6l6 6-6 6",
+  rocket: "M12 15c5-3.5 7-8.5 7-12-3.5 0-8.5 2-12 7l-3 7 7-3zM5 15c-1.5.5-2.5 2-3 4 2-.5 3.5-1.5 4-3M14.5 9.5h.01",
+};
+
+function ProjectIcon({ name, size = 24 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={ICON_PATHS[name] || ICON_PATHS.grid} />
+    </svg>
+  );
+}
+
+const PROJECT_ICONS = { "Eman AI": "sparkle", "Dr. Kinza Saleem": "heart", "Weather App": "cloud" };
+
 function CoverPlaceholder({ project }) {
   return (
     <div className="cover-placeholder" aria-hidden="true">
@@ -116,13 +138,26 @@ function ProjectCard({ project, managing, savedCover, onSaveCover, onRemoveCover
 
       <div className="project-body">
         <div className="project-title-line">
-          <h3>{project.name}</h3>
-          {project.category ? <p className="project-category">{project.category}</p> : null}
+          <span className="project-icon" aria-hidden="true">
+            <ProjectIcon name={PROJECT_ICONS[project.name]} />
+          </span>
+          <div>
+            <h3>{project.name}</h3>
+            {project.category ? <p className="project-category">{project.category}</p> : null}
+          </div>
         </div>
         <p className="project-description">{project.summary || project.description}</p>
         {project.type ? (
           <p className="project-meta">
-            {project.type} · {project.status}
+            <span className="project-meta-item">
+              <span className="meta-dot meta-dot-blue" aria-hidden="true" />
+              {project.type}
+            </span>
+            <span className="project-meta-sep" aria-hidden="true" />
+            <span className="project-meta-item">
+              <span className="meta-dot meta-dot-green" aria-hidden="true" />
+              Live
+            </span>
           </p>
         ) : null}
 
@@ -138,7 +173,7 @@ function ProjectCard({ project, managing, savedCover, onSaveCover, onRemoveCover
 
         <div className="project-actions">
           <a className="btn btn-primary btn-small" href={`#project/${projectSlug(project.name)}`}>
-            View Details
+            View Details <span aria-hidden="true">→</span>
           </a>
           {project.link ? (
             <a
@@ -331,6 +366,12 @@ function ProjectGrid({ projects, managing, covers, onSaveCover, onRemoveCover })
 }
 
 export default function Projects() {
+  /* Cover management is an owner tool, not a public control: it only
+     appears with ?manage-covers=1 in the URL and saves to this
+     browser only. Visitors never see a fake admin button. */
+  const canManage =
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("manage-covers") === "1";
   const [managing, setManaging] = useState(false);
   const [covers, setCovers] = useState({});
   const [selected, setSelected] = useState(null);
@@ -386,21 +427,27 @@ export default function Projects() {
           eyebrow="Work"
           title={
             <>
-              Selected <span className="accent">Work</span>
+              Selected <span className="accent">Work.</span>
             </>
           }
           lede="Real projects with honest status labels. Live demos are linked where they exist."
           headingId="projects-heading"
           action={
-            <button
-              type="button"
-              className="btn btn-secondary btn-small"
-              aria-pressed={managing}
-              onClick={() => setManaging((value) => !value)}
-            >
-              <UiIcon name="image" size={15} />
-              {managing ? "Done managing" : "Manage covers"}
-            </button>
+            canManage ? (
+              <button
+                type="button"
+                className="btn btn-secondary btn-small"
+                aria-pressed={managing}
+                onClick={() => setManaging((value) => !value)}
+              >
+                <UiIcon name="image" size={15} />
+                {managing ? "Done managing" : "Manage covers"}
+              </button>
+            ) : (
+              <p className="projects-count" aria-label={`${featuredProjects.length} projects listed`}>
+                {String(featuredProjects.length).padStart(2, "0")} Projects
+              </p>
+            )
           }
         />
 
@@ -422,6 +469,37 @@ export default function Projects() {
           onSaveCover={onSaveCover}
           onRemoveCover={onRemoveCover}
         />
+
+        <ul className="projects-strip">
+          <li>
+            <span className="projects-strip-icon"><ProjectIcon name="grid" size={22} /></span>
+            <span>
+              <strong>{String(featuredProjects.length).padStart(2, "0")}</strong>
+              <small>Projects Listed</small>
+            </span>
+          </li>
+          <li>
+            <span className="projects-strip-icon"><ProjectIcon name="shield" size={22} /></span>
+            <span>
+              <strong>Honest Status</strong>
+              <small>Live labels, no fake claims</small>
+            </span>
+          </li>
+          <li>
+            <span className="projects-strip-icon"><ProjectIcon name="code" size={22} /></span>
+            <span>
+              <strong>Clean Code</strong>
+              <small>Best Practices</small>
+            </span>
+          </li>
+          <li>
+            <span className="projects-strip-icon"><ProjectIcon name="rocket" size={22} /></span>
+            <span>
+              <strong>Always Learning</strong>
+              <small>Improving Every Day</small>
+            </span>
+          </li>
+        </ul>
 
       </div>
       {selected ? (
