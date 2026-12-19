@@ -36,6 +36,7 @@ export default function Contact() {
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
   const [honey, setHoney] = useState("");
+  const [cooldownUntil, setCooldownUntil] = useState(0);
 
   const setField = (field) => (event) => {
     setValues((previous) => ({ ...previous, [field]: event.target.value }));
@@ -74,6 +75,11 @@ export default function Contact() {
       return;
     }
     // Direct email via FormSubmit (free, no secret key in code).
+    if (Date.now() < cooldownUntil) {
+      setStatus("Please wait a few seconds before sending another message.");
+      return;
+    }
+    setCooldownUntil(Date.now() + 30000);
     setSending(true);
     setStatus("Sending your message…");
     try {
