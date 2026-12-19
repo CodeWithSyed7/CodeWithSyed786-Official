@@ -45,3 +45,11 @@
   .pricing-payment ol { grid-template-columns: 1fr; gap: 0.5rem; }
   .pricing-offer { padding: 0.95rem 1rem; }
 }
+.pricing-group-sub { color: var(--muted); line-height: 1.6; max-width: 44rem; margin: -0.4rem 0 1.2rem; }
+.pricing-offer-actions { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; }
+.pricing-offer-actions button {
+  background: none; border: 0; padding: 0.35rem 0; cursor: pointer;
+  color: var(--accent-bright); font: inherit; font-weight: 700; min-height: 44px;
+}
+.pricing-offer-actions a { min-height: 44px; display: inline-flex; align-items: center; }
+.price-contact-link { padding: 0.35rem 0; }
