@@ -69,7 +69,7 @@ export default function Hero() {
                 className={
                   word === "Online." ? "hero-word accent" : "hero-word"
                 }
-                style={{ animationDelay: `${i * 110}ms` }}
+                style={{ animationDelay: `${i * 70}ms` }}
               >
                 {word}
                 {i < headlineWords.length - 1 ? " " : ""}
@@ -115,7 +115,7 @@ export default function Hero() {
           </ul>
         </Reveal>
 
-        <Reveal variant="right" delay={120}>
+        <Reveal variant="right" delay={60}>
           <figure className="hero-portrait">
             <div className="portrait-frame">
               <img
