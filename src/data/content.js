@@ -152,46 +152,51 @@ export const navLinks = [
 export const skillGroups = [
   {
     title: "Core web",
+    icon: "globe",
     summary: "The fundamentals every project here is built on.",
     skills: [
-      { name: "HTML", level: "Building with" },
-      { name: "CSS", level: "Building with" },
-      { name: "JavaScript", level: "Building with" },
+      { name: "HTML", level: "Building with", note: "Strong foundation" },
+      { name: "CSS", level: "Building with", note: "Clean & responsive" },
+      { name: "JavaScript", level: "Building with", note: "Dynamic & interactive" },
     ],
   },
   {
     title: "Frontend",
+    icon: "layout",
     summary: "Component-based interfaces that work well on phones first.",
     skills: [
-      { name: "React", level: "Building with" },
-      { name: "Responsive UI", level: "Building with" },
-      { name: "Tailwind CSS", level: "Learning" },
+      { name: "React", level: "Building with", note: "UI library of choice" },
+      { name: "Responsive UI", level: "Building with", note: "Mobile-first design" },
+      { name: "Tailwind CSS", level: "Learning", note: "Utility-first CSS" },
     ],
   },
   {
     title: "Tools",
+    icon: "wrench",
     summary: "How the work gets written, versioned and debugged.",
     skills: [
-      { name: "Git", level: "Building with" },
-      { name: "GitHub", level: "Building with" },
-      { name: "Visual Studio Code", level: "Building with" },
+      { name: "Git", level: "Building with", note: "Version control" },
+      { name: "GitHub", level: "Building with", note: "Code hosting" },
+      { name: "Visual Studio Code", level: "Building with", note: "My daily editor" },
     ],
   },
   {
     title: "Currently learning",
+    icon: "book",
     summary: "In progress, one project at a time. Not sold as expertise yet.",
     skills: [
-      { name: "TypeScript", level: "Learning" },
-      { name: "Firebase", level: "Exploring" },
-      { name: "C++", level: "Coursework" },
+      { name: "TypeScript", level: "Learning", note: "Better JavaScript" },
+      { name: "Firebase", level: "Exploring", note: "Backend services" },
+      { name: "C++", level: "Coursework", note: "Programming basics" },
     ],
   },
   {
     title: "AI & integrations",
+    icon: "sparkles",
     summary: "Only what is genuinely used in the projects above.",
     skills: [
-      { name: "AI tools (OpenAI, Gemini)", level: "Building with" },
-      { name: "Open-Meteo API", level: "Used in Weather App" },
+      { name: "AI tools (OpenAI, Gemini)", level: "Building with", note: "Smart features" },
+      { name: "Open-Meteo API", level: "Used in", note: "Weather App" },
     ],
   },
 ];
