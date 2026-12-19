@@ -1,5 +1,5 @@
 import { profile } from "../data/content";
-import { journeyPhoto } from "../data/photos";
+import { aboutPhoto } from "../data/photos";
 import Reveal from "./Reveal";
 import { UiIcon } from "./icons";
 
@@ -23,7 +23,7 @@ export default function About() {
           <div className="about-media">
             <figure className="about-portrait">
               <img
-                src={journeyPhoto}
+                src={aboutPhoto}
                 alt={`Syed Eman Ali Shah, founder of Emanflow Digital (CodeWithSyed786), website developer in Pakistan`}
                 width={460}
                 height={460}

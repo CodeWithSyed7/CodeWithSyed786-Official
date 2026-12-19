@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { profile } from "../data/content";
 import HeroSlideshow from "./HeroSlideshow";
 import Reveal from "./Reveal";
+import { heroPhoto } from "../data/photos";
 import { TechIcon } from "./icons";
 
 /**
@@ -118,7 +119,7 @@ export default function Hero() {
           <figure className="hero-portrait">
             <div className="portrait-frame">
               <img
-                src={profile.avatarUrl}
+                src={heroPhoto}
                 alt={`Syed Eman Ali Shah, founder of Emanflow Digital (CodeWithSyed786)`}
                 width={460}
                 height={460}
