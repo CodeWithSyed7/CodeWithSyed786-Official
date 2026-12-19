@@ -1,5 +1,6 @@
 import { navLinks, profile, socials } from "../data/content";
 import { SocialIcon } from "./icons";
+import { logoFull } from "../data/logo";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -11,16 +12,13 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <a className="brand" href="#explore" aria-label={`${profile.brand} — back to top`}>
-              <span className="brand-mark" aria-hidden="true">
-                {"</>"}
-              </span>
+              <img className="footer-logo" src={logoFull} alt="Emanflow Digital" width="190" height="57" loading="lazy" />
               <span className="brand-text">
-                {profile.shortName}
-                <small>Build · Learn · Grow</small>
+                <small>{profile.brand} · Build · Learn · Grow</small>
               </span>
             </a>
             <p>
-              {profile.name} — {profile.study.toLowerCase()} building modern
+              {profile.name}, founder of Emanflow Digital — {profile.study.toLowerCase()} building modern
               websites, WhatsApp AI agents and social media marketing, one real project
               at a time.
             </p>

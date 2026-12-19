@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { navLinks, profile } from "../data/content";
+import { logoHeader } from "../data/logo";
 
 /**
  * Floating glass-pill header like the current live site
@@ -68,12 +69,9 @@ export default function Header() {
   return (
     <header className="site-header" data-scrolled={scrolled}>
       <div className="container header-inner">
-        <a className="brand" href="#explore" aria-label={`${profile.brand} — back to top`}>
-          <span className="brand-mark" aria-hidden="true">
-            {"</>"}
-          </span>
+        <a className="brand" href="#explore" aria-label="Emanflow Digital — CodeWithSyed786, back to top">
+          <img className="brand-logo" src={logoHeader} alt="Emanflow Digital" width="118" height="30" />
           <span className="brand-text">
-            {profile.shortName}
             <small>{profile.brand}</small>
           </span>
         </a>
