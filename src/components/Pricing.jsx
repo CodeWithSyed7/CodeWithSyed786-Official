@@ -1,17 +1,20 @@
 import { useState } from "react";
-import { pricingGroups, pricingNote, profile } from "../data/content";
+import { paymentSteps, pricingGroups } from "../data/pricing";
+import { profile } from "../data/content";
 import Reveal from "./Reveal";
 import SectionHead from "./SectionHead";
 import { UiIcon } from "./icons";
+import "./pricing.css";
 
 /**
- * Pricing — problem first, then the solution, then the price.
- * Prices live in src/data/content.js (pricingGroups) so they are easy
- * to edit. Special offer is for the first 5 customers only; when the
- * slots finish, remove the special prices there.
+ * Pricing — Emanflow Digital launch packages (Version 4).
+ * Simple, easy English. Long cards: plan name and price first,
+ * then the full feature list. Bigger plan, more features,
+ * so the difference is clear in one look.
+ * Prices live in src/data/pricing.js so they are easy to edit.
  */
 function orderLink(group, pkg) {
-  const text = `Assalam o Alaikum Syed Eman bhai, mujhe Emanflow Digital ka "${pkg.name}" package (${group.heading}) chahiye. Special offer price: ${pkg.special}. Meri dukaan/business ki detail ye hai:`;
+  const text = `Assalam o Alaikum, I want the Emanflow Digital "${pkg.name}" package (${group.heading}) at ${pkg.price}. My business details are:`;
   return `${profile.whatsappUrl}?text=${encodeURIComponent(text)}`;
 }
 
@@ -25,12 +28,21 @@ export default function Pricing() {
           eyebrow="Pricing"
           title={
             <>
-              Saaf Prices, <span className="accent">Koi Chhupa Kharcha Nahi</span>
+              Clear Prices, <span className="accent">No Hidden Charges</span>
             </>
           }
-          lede="Har package pehle aap ka masla, phir us ka hal, phir price. Special offer pehle 5 customers ke liye hai — pehle month repairing aur support bhi free."
+          lede="Start small and check our work first. Every plan shows exactly what you get, what it costs, and how to order. Free revision means small changes after delivery, like text, photo or colour fixes."
           headingId="pricing-heading"
         />
+
+        <div className="pricing-offer" role="note">
+          <strong>This week's special offer: Dukaan Launch Bundle</strong>
+          <span>
+            Starter website + WhatsApp Starter agent together for PKR 11,999 + PKR 999/month.
+            Your shop on Google, and instant replies for customers, day and night.
+          </span>
+          <a href="#contact">Ask about this offer</a>
+        </div>
 
         <div className="pricing-tabs" role="tablist" aria-label="Package categories">
           {pricingGroups.map((group) => (
@@ -59,16 +71,12 @@ export default function Pricing() {
                       {pkg.badge ? <span className="status-pill">{pkg.badge}</span> : null}
                     </div>
 
-                    <p className="price-problem">
-                      <span>Masla</span>
-                      {pkg.problem}
-                    </p>
-                    <p className="price-solution">
-                      <span>Hal</span>
-                      {pkg.solution}
-                    </p>
+                    <div className="price-amount">
+                      <span className="price-special">{pkg.price}</span>
+                      <span className="price-period">{pkg.period}</span>
+                    </div>
 
-                    <ul className="service-includes">
+                    <ul className="service-includes price-features">
                       {pkg.includes.map((item) => (
                         <li key={item}>
                           <span className="check-badge" aria-hidden="true">
@@ -79,33 +87,33 @@ export default function Pricing() {
                       ))}
                     </ul>
 
-                    <div className="price-amount">
-                      <span className="price-normal">{pkg.normal}</span>
-                      <span className="price-special">{pkg.special}</span>
-                      <span className="price-period">{pkg.period} · special offer, pehle 5 customers</span>
-                    </div>
-
                     <a
                       className="btn btn-whatsapp price-order"
                       href={orderLink(group, pkg)}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      WhatsApp par order karein
+                      Order on WhatsApp
+                    </a>
+                    <a className="price-contact-link" href="#contact">
+                      Or send the contact form
                     </a>
                   </article>
                 </Reveal>
               ))}
             </div>
+            <p className="pricing-note">{group.note}</p>
           </div>
         ))}
 
-        <p className="pricing-note">{pricingNote}</p>
-        <p className="pricing-note">
-          WhatsApp agent par Meta ki per-message fees aur social media par ad budget alag hai,
-          asal kharche par — pehle din saaf bata diya jata hai. Payment: 50% advance, baqi kaam
-          live hone par.
-        </p>
+        <div className="pricing-payment">
+          <h3>How payment works</h3>
+          <ol>
+            {paymentSteps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
