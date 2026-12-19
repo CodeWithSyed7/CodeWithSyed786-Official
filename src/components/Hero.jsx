@@ -1,15 +1,49 @@
+import { useEffect, useState } from "react";
 import { profile } from "../data/content";
 import HeroSlideshow from "./HeroSlideshow";
 import Reveal from "./Reveal";
 import { TechIcon } from "./icons";
 
 /**
- * Homepage hero, following design reference 1: introduction on the
- * left, his own portrait on the right in an asymmetric frame, a real
- * coding-workspace photo slideshow behind a dark veil, and a row of
- * the technologies he actually builds with. No statistics or claims.
+ * Homepage hero (fresh words, owner order 2026-12-20): the old
+ * "Hi, I'm ..." line is gone. Friendly promise for shop owners first,
+ * his name right after, then one rotating line that names each
+ * service in plain words. Words rise in one by one on load.
  */
 const heroTech = ["React", "JavaScript", "HTML", "CSS", "Tailwind CSS", "GitHub"];
+
+const rotatingLines = [
+  "Websites that bring customers.",
+  "WhatsApp replies while you sleep.",
+  "Reels that get your shop seen.",
+];
+
+function RotatingLine() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(
+      () => setIndex((value) => (value + 1) % rotatingLines.length),
+      2800,
+    );
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <p className="hero-rotate">
+      <span className="visually-hidden">
+        Websites that bring customers. WhatsApp replies while you sleep.
+        Reels that get your shop seen.
+      </span>
+      <span className="hero-rotate-word" key={index} aria-hidden="true">
+        {rotatingLines[index]}
+      </span>
+    </p>
+  );
+}
+
+const headlineWords = ["Your", "business.", "Online.", "Open", "all", "day."];
 
 export default function Hero() {
   return (
@@ -24,41 +58,49 @@ export default function Hero() {
         <Reveal variant="left">
           <p className="hero-pill">
             <span className="dot" aria-hidden="true" />
-            Software Developer
+            Emanflow Digital is open for new work
           </p>
 
-          <h1 id="hero-heading">
-            Hi, I&rsquo;m
-            <br />
-            <span className="accent">{profile.shortName}</span>
-            <span className="visually-hidden"> ({profile.name})</span>
+          <h1 id="hero-heading" className="hero-headline">
+            {headlineWords.map((word, i) => (
+              <span
+                key={word + i}
+                className={
+                  word === "Online." ? "hero-word accent" : "hero-word"
+                }
+                style={{ animationDelay: `${i * 110}ms` }}
+              >
+                {word}
+                {i < headlineWords.length - 1 ? " " : ""}
+              </span>
+            ))}
+            <span className="visually-hidden">
+              {" "}
+              Website development in Pakistan by {profile.name} (
+              {profile.shortName}).
+            </span>
           </h1>
 
-          <p className="hero-role">
-            I build modern websites, WhatsApp AI agents and social media marketing —
-            digital solutions that work properly on a phone, not just in a
-            screenshot.
-          </p>
+          <RotatingLine />
 
           <p className="hero-copy">
-            I&rsquo;m a 3rd year Computer Information Technology student and
-            frontend developer, building with HTML, CSS, JavaScript and React
-            and learning in the open. What&rsquo;s on this page is labelled at
-            its real stage — built work, work in progress, and concepts.
+            Assalam-o-Alaikum. I am {profile.shortName}. I make websites for
+            shops and small businesses in Pakistan. Clear prices. Honest
+            work. Support in simple words.
           </p>
 
           <div className="hero-actions">
-            <a className="btn btn-primary" href="#projects">
-              View My Projects
+            <a className="btn btn-primary" href="#pricing">
+              See clear prices
               <span className="arrow" aria-hidden="true">
                 →
               </span>
             </a>
-            <a className="btn btn-secondary" href="#contact">
-              Contact Me
+            <a className="btn btn-secondary" href="#projects">
+              View my work
             </a>
-            <a className="btn btn-ghost" href="#resume">
-              My Resume
+            <a className="btn btn-ghost" href="#contact">
+              Talk to me
             </a>
           </div>
 
@@ -85,6 +127,10 @@ export default function Hero() {
                 fetchPriority="high"
               />
             </div>
+            <figcaption className="hero-badge">
+              <strong>{profile.shortName}</strong>
+              <span>Founder. Emanflow Digital.</span>
+            </figcaption>
           </figure>
         </Reveal>
       </div>
