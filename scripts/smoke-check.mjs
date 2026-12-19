@@ -21,7 +21,7 @@ check("dist/index.html exists (run npm run build first)", existsSync(distIndex))
 
 if (existsSync(distIndex)) {
   const html = readFileSync(distIndex, "utf8");
-  check("page title present", /<title>[^<]*Syed Eman Ali Shah[^<]*<\/title>/.test(html));
+  check("page title present", /<title>[^<]*Emanflow Digital[^<]*<\/title>/.test(html));
   check("meta description present", html.includes('name="description"'));
   check(
     "canonical points at the official domain",

@@ -2491,3 +2491,9 @@ ol {
 .brand-logo { height: 30px; width: auto; display: block; }
 .footer-logo { height: 52px; width: auto; display: block; }
 @media (max-width: 47.99rem) { .brand-logo { height: 25px; } .footer-logo { height: 44px; } }
+
+/* FAQ (Emanflow Digital entity answers) */
+.faq-list { display: grid; gap: .8rem; max-width: 52rem; }
+.faq-item { background: var(--card, #111c30); border: 1px solid var(--border, #24334c); border-radius: 14px; padding: 1rem 1.2rem; }
+.faq-item summary { cursor: pointer; font-weight: 650; color: var(--text, #f5f7fc); }
+.faq-item p { margin: .6rem 0 0; color: var(--muted, #aab5c8); line-height: 1.65; }

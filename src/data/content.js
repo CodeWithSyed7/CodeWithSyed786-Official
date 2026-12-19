@@ -60,6 +60,49 @@ export const socials = [
     href: "https://www.youtube.com/@CodeWithSyed786",
     handle: "@CodeWithSyed786",
   },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/@CodeWithSyed786",
+    handle: "@CodeWithSyed786",
+  },
+  {
+    label: "Threads",
+    href: "https://www.threads.net/@CodeWithSyed786",
+    handle: "@CodeWithSyed786",
+  },
+];
+
+/**
+ * FAQ — keep in sync with the FAQPage schema in index.html.
+ * Plain factual answers so search engines and AI assistants describe
+ * Emanflow Digital correctly. No invented claims.
+ */
+export const faqs = [
+  {
+    question: "What is Emanflow Digital?",
+    answer:
+      "Emanflow Digital is a Pakistan-based web studio founded by Syed Eman Ali Shah, known online as CodeWithSyed786. It builds modern websites, WhatsApp AI agents and social media marketing for small businesses, shops and clinics.",
+  },
+  {
+    question: "Who is Syed Eman Ali Shah (CodeWithSyed786)?",
+    answer:
+      "Syed Eman Ali Shah is a website developer and 3rd-year Computer Information Technology student in Pakistan. He is the founder of Emanflow Digital and posts as CodeWithSyed786 on Instagram, YouTube, Facebook, TikTok, Threads, LinkedIn and GitHub.",
+  },
+  {
+    question: "What services does Emanflow Digital offer?",
+    answer:
+      "Emanflow Digital offers website development as its main service, plus WhatsApp AI agents that answer customer messages, and social media marketing and advertising for businesses.",
+  },
+  {
+    question: "How can I get a website made by Emanflow Digital?",
+    answer:
+      "Message Syed Eman on WhatsApp or use the contact form on this portfolio. Tell him about your business and what you need; he will reply with a clear scope and price before any work starts.",
+  },
+  {
+    question: "Where is Emanflow Digital based?",
+    answer:
+      "Emanflow Digital is based in Pakistan and works with businesses online, so clients anywhere in Pakistan can order a website, a WhatsApp AI agent or social media marketing.",
+  },
 ];
 
 /** Primary navigation, in page order. "Resume" is handled separately in the header/footer. */
