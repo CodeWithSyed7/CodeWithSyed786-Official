@@ -1,6 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { navLinks, profile } from "../data/content";
-import { logoHeader } from "../data/logo";
+import { profile } from "../data/content";
+
+// Homepage reference nav (2026-12-20): same sections as the reference
+// image, every link a real anchor on this page.
+const navLinks = [
+  { label: "Home", href: "#explore" },
+  { label: "About", href: "#about" },
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Services", href: "#services" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Journey", href: "#journey" },
+  { label: "Contact", href: "#contact" },
+];
 
 /**
  * Floating glass-pill header like the current live site
@@ -64,14 +76,15 @@ export default function Header() {
     };
   }, [menuOpen]);
 
-  const mobileLinks = [...navLinks, { label: "Pricing", href: "#pricing" }, { label: "Journey", href: "#journey" }, { label: "My Resume", href: "#resume" }];
+  const mobileLinks = [...navLinks, { label: "My Resume", href: "#resume" }];
 
   return (
     <header className="site-header" data-scrolled={scrolled}>
       <div className="container header-inner">
         <a className="brand" href="#explore" aria-label="Emanflow Digital — CodeWithSyed786, back to top">
-          <img className="brand-logo" src={logoHeader} alt="Emanflow Digital" width="118" height="30" />
+          <span className="brand-mark" aria-hidden="true">&lt;/&gt;</span>
           <span className="brand-text">
+            <span className="brand-name">eman<span>flow</span></span>
             <small>{profile.brand}</small>
           </span>
         </a>
@@ -94,7 +107,7 @@ export default function Header() {
 
         <div className="header-actions">
           <a className="btn btn-primary btn-small header-cta" href="#contact">
-            Discuss a Project
+            Let&rsquo;s Talk
             <span className="arrow" aria-hidden="true">
               →
             </span>
@@ -139,7 +152,7 @@ export default function Header() {
             ))}
             <li>
               <a className="btn btn-primary mobile-cta" href="#contact" onClick={closeMenu}>
-                Discuss a Project →
+                Let&rsquo;s Talk →
               </a>
             </li>
           </ul>
