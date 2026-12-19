@@ -312,34 +312,41 @@ export const pricingGroups = [
 
 export const paymentSteps = [
   {
+    icon: "cart",
     title: "Choose a package",
-    text: "Message us the package name. We confirm total price first.",
+    text: "Message us the package name. We confirm the total price first.",
   },
   {
+    icon: "wallet",
     title: "Pay half to start",
-    text: "Rest when your website is live.",
+    text: "You pay 50% to start. Rest when your website is live.",
   },
   {
+    icon: "chat",
     title: "Get payment number",
-    text: "JazzCash, EasyPaisa or bank. We send the number in chat.",
+    text: "We send you JazzCash, EasyPaisa or bank number in the chat.",
   },
 ];
 
 export const pricingFaqs = [
   {
+    icon: "globe",
     q: "Domain aur hosting ki price alag hai?",
-    a: "Ji, domain aur hosting ka kharcha alag hai aur asal qeemat par hai. Domain aapke apne naam par rehta hai, aur hum pehle qeemat bata dete hain. Koi chhupa charge nahi.",
+    a: "Ji, domain aur hosting ka kharcha alag hai. Asal qeemat kaam shuru honay se pehle bata kar aap se confirm ki jayegi. Domain aapke apne naam par rehta hai.",
   },
   {
+    icon: "card",
     q: "Payment kaise karni hai?",
-    a: "Package select karke WhatsApp par message karein. Aadhi payment kaam shuru karne par, baqi website live honay par. Payment number hum chat mein bhejte hain — JazzCash, EasyPaisa ya bank.",
+    a: "Pehle package select karein aur total qeemat confirm karein. Aadhi payment kaam shuru karne par aur baqi website live honay par hai. JazzCash, EasyPaisa ya bank ki details chat mein bheji jati hain.",
   },
   {
+    icon: "refresh",
     q: "Social media plan kabhi bhi band kar sakte hain?",
-    a: "Ji, monthly plan hai. Agla mahina shuru honay se pehle bata dein, plan band ho jayega. Jo mahina chal raha hai uski reels aur posts poori milengi.",
+    a: "Plan band karne se pehle current billing period aur pehle se scheduled kaam confirm kar lein, taake koi post ya reel adhoori na rahe. Hum koi chhupa charge nahi lagate.",
   },
   {
+    icon: "help",
     q: "Package select karne ke baad kya hoga?",
-    a: "WhatsApp par aapke business ki details li jayengi, total qeemat confirm hogi, phir aadhi payment par kaam shuru hoga. Har step par update milegi aur delivery se pehle sab test hoga.",
+    a: "Hum requirements, scope, timeline aur total qeemat confirm karenge. Kaam agreed advance payment aur zaroori content milne ke baad shuru hoga, aur delivery se pehle testing hogi.",
   },
 ];

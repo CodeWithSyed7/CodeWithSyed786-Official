@@ -2,7 +2,7 @@ import { useState } from "react";
 import { paymentSteps, pricingFaqs, pricingGroups } from "../data/pricing";
 import { profile } from "../data/content";
 import Reveal from "./Reveal";
-import { UiIcon } from "./icons";
+import { SocialIcon, UiIcon } from "./icons";
 import "./pricing.css";
 
 /**
@@ -38,6 +38,13 @@ const BENEFITS = [
 ];
 
 const CARD_ICONS = ["rocket", "layout", "sparkles", "shield"];
+
+const TRUST_POINTS = [
+  { icon: "shield", text: "Clear scope and pricing" },
+  { icon: "check", text: "Total confirmed before work starts" },
+  { icon: "sparkles", text: "Careful testing before delivery" },
+  { icon: "chat", text: "Support options after delivery" },
+];
 
 export default function Pricing() {
   const [active, setActive] = useState(pricingGroups[0].id);
@@ -204,21 +211,74 @@ export default function Pricing() {
                 </Reveal>
               ))}
             </div>
-            <p className="pricing-note">
-              <strong>Extra costs, clearly:</strong> {group.extra}
-            </p>
-            <p className="pricing-note">{group.note}</p>
+            <div className="pricing-extra-banner">
+              <span className="pricing-extra-icon" aria-hidden="true">
+                <UiIcon name="layers" size={26} />
+              </span>
+              <div className="pricing-extra-copy">
+                <h4>Extra costs, clearly:</h4>
+                {group.id === "website" ? (
+                  <>
+                    <ul className="pricing-extra-list">
+                      <li>
+                        Extra page <strong>PKR 999</strong>
+                      </li>
+                      <li>
+                        Database for Business <strong>PKR 4,999</strong>
+                      </li>
+                      <li>
+                        Care Plan <strong>PKR 999 / month</strong>
+                      </li>
+                    </ul>
+                    <p>
+                      Domain and hosting cost extra. We tell you the price first. Domain stays
+                      in your name.
+                    </p>
+                  </>
+                ) : (
+                  <p>{group.extra}</p>
+                )}
+              </div>
+              <span className="pricing-receipt-art" aria-hidden="true">
+                <span>PKR</span>
+                <i />
+                <i />
+                <i />
+              </span>
+            </div>
+            <div className="pricing-store-banner">
+              <span className="pricing-store-icon" aria-hidden="true">
+                <UiIcon name="shield" size={26} />
+              </span>
+              {group.id === "website" ? (
+                <p>
+                  Online store starts from <strong>PKR 24,999</strong>
+                  <span>after we agree the full scope in writing.</span>
+                </p>
+              ) : (
+                <p>{group.note}</p>
+              )}
+              <span className="pricing-store-art" aria-hidden="true">
+                <UiIcon name="store" size={58} />
+              </span>
+            </div>
           </div>
         ))}
 
         <Reveal>
           <div className="pricing-payment">
             <h3>How to pay</h3>
+            <span className="pricing-title-rule" aria-hidden="true">
+              <i />
+            </span>
             <ol>
               {paymentSteps.map((step, index) => (
                 <li key={step.title}>
                   <span className="pricing-step-num" aria-hidden="true">
                     {index + 1}
+                  </span>
+                  <span className="pricing-step-icon" aria-hidden="true">
+                    <UiIcon name={step.icon} size={30} />
                   </span>
                   <strong>{step.title}</strong>
                   <span>{step.text}</span>
@@ -231,20 +291,48 @@ export default function Pricing() {
         <Reveal>
           <div className="pricing-faq">
             <h3>Pricing questions</h3>
-            {pricingFaqs.map((item) => (
-              <details key={item.q}>
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
-            ))}
+            <span className="pricing-faq-rule" aria-hidden="true" />
+            <div className="pricing-faq-list">
+              {pricingFaqs.map((item) => (
+                <details key={item.q}>
+                  <summary>
+                    <span className="pricing-faq-icon" aria-hidden="true">
+                      <UiIcon name={item.icon} size={20} />
+                    </span>
+                    <span className="pricing-faq-question">{item.q}</span>
+                    <span className="pricing-faq-plus" aria-hidden="true" />
+                  </summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </Reveal>
 
         <Reveal>
+          <ul className="pricing-trust-strip" aria-label="How we work">
+            {TRUST_POINTS.map((item) => (
+              <li key={item.text}>
+                <span aria-hidden="true">
+                  <UiIcon name={item.icon} size={19} />
+                </span>
+                {item.text}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <Reveal>
           <div className="pricing-final-cta">
-            <div>
-              <h3>Not sure which package?</h3>
+            <div className="pricing-final-copy">
+              <h3>
+                Not sure which <span>package?</span>
+              </h3>
               <p>Message us about your business. We will suggest the smallest package that fits.</p>
+              <p className="pricing-final-honest">
+                <UiIcon name="shield" size={18} />
+                Clear scope and pricing. No fake promises.
+              </p>
             </div>
             <span className="pricing-final-actions">
               <a
@@ -254,11 +342,30 @@ export default function Pricing() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Talk to us now on WhatsApp"
               >
-                Talk to us now
+                <span className="pricing-cta-icon" aria-hidden="true">
+                  <SocialIcon label="WhatsApp" size={30} />
+                </span>
+                <span className="pricing-cta-text">
+                  <strong>Talk to us now</strong>
+                  <small>Get quick reply on WhatsApp</small>
+                </span>
+                <UiIcon name="arrow-right" size={22} />
               </a>
-              <a className="pricing-cta-email" href={`mailto:${profile.email}`}>
-                Email us
+              <a
+                className="pricing-cta-email"
+                href={`mailto:${profile.email}`}
+                aria-label={`Email us at ${profile.email}`}
+              >
+                <span className="pricing-cta-icon is-email" aria-hidden="true">
+                  <UiIcon name="mail" size={25} />
+                </span>
+                <span className="pricing-cta-text">
+                  <strong>Email us</strong>
+                  <small>{profile.email}</small>
+                </span>
+                <UiIcon name="arrow-right" size={22} />
               </a>
             </span>
           </div>

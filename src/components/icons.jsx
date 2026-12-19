@@ -241,6 +241,64 @@ export function UiIcon({ name, size = 20 }) {
           <path d="M19 12H5m6-7-7 7 7 7" />
         </svg>
       );
+    case "arrow-right":
+      return (
+        <svg {...common}>
+          <path d="M5 12h14m-6-7 7 7-7 7" />
+        </svg>
+      );
+    case "layers":
+      return (
+        <svg {...common}>
+          <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+          <path d="m3 13 9 5 9-5" />
+        </svg>
+      );
+    case "cart":
+      return (
+        <svg {...common}>
+          <circle cx="9" cy="20" r="1.4" />
+          <circle cx="18" cy="20" r="1.4" />
+          <path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21 8H6" />
+        </svg>
+      );
+    case "wallet":
+      return (
+        <svg {...common}>
+          <path d="M4 7a2 2 0 0 1 2-2h12v3" />
+          <path d="M4 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2Z" />
+          <circle cx="16.5" cy="14" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "card":
+      return (
+        <svg {...common}>
+          <rect x="2.5" y="5" width="19" height="14" rx="2" />
+          <path d="M2.5 10h19M6 15h4" />
+        </svg>
+      );
+    case "refresh":
+      return (
+        <svg {...common}>
+          <path d="M20 12a8 8 0 1 1-2.3-5.6" />
+          <path d="M20 3v5h-5" />
+        </svg>
+      );
+    case "help":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9.5 9.2A2.7 2.7 0 1 1 12 12.5V14" />
+          <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "store":
+      return (
+        <svg {...common}>
+          <path d="M4 10v10h16V10M3 6l1.5-3h15L21 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z" />
+          <path d="M9 20v-6h6v6" />
+        </svg>
+      );
     default:
       return null;
   }
