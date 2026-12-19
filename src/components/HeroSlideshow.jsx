@@ -26,7 +26,7 @@ const photos = [
 ];
 
 function photoUrl(id, width) {
-  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=80`;
+  return `https://images.unsplash.com/${id}?auto=format&fit=crop&crop=entropy&w=${width}&q=85`;
 }
 
 export default function HeroSlideshow() {
@@ -89,8 +89,8 @@ export default function HeroSlideshow() {
             }
           >
             <img
-              src={photoUrl(id, 1600)}
-              srcSet={`${photoUrl(id, 800)} 800w, ${photoUrl(id, 1600)} 1600w`}
+              src={photoUrl(id, 1920)}
+              srcSet={`${photoUrl(id, 960)} 960w, ${photoUrl(id, 1920)} 1920w`}
               sizes="100vw"
               alt=""
               width={1600}

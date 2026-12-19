@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import About from "./components/About";
 import ClosingCta from "./components/ClosingCta";
 import Contact from "./components/Contact";
@@ -18,6 +19,32 @@ import Skills from "./components/Skills";
  * two design references (hero with his photo, best components from both).
  */
 export default function App() {
+  const [showResume, setShowResume] = useState(
+    () => typeof window !== "undefined" && window.location.hash === "#resume"
+  );
+
+  useEffect(() => {
+    const sync = () => {
+      const isResume = window.location.hash === "#resume";
+      setShowResume(isResume);
+      if (isResume) window.scrollTo({ top: 0 });
+    };
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  if (showResume) {
+    return (
+      <>
+        <Header />
+        <main id="main-content">
+          <Resume />
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -31,7 +58,6 @@ export default function App() {
         <Skills />
         <Services />
         <Journey />
-        <Resume />
         <Contact />
         <ClosingCta />
       </main>

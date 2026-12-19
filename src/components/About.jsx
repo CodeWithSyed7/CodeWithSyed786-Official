@@ -32,7 +32,7 @@ export default function About() {
             </figure>
             <img
               className="about-workspace"
-              src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=720&q=80"
+              src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&crop=entropy&w=960&q=85"
               alt="A laptop on a desk showing code in an editor"
               loading="lazy"
               decoding="async"

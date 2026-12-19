@@ -6,9 +6,9 @@ import SectionHead from "./SectionHead";
 import { UiIcon } from "./icons";
 
 /**
- * Projects as real product cards: a prominent cover image on top,
- * name, category, honest status, description, tech chips and a link
- * only where one is verified.
+ * Projects as light product cards: cover, name, honest status, a
+ * one-line summary and buttons. Full details live in a shareable
+ * hash-routed detail view (#project/<slug>) behind "View Details".
  *
  * Cover images (see src/lib/coverStore.js):
  * - "Manage covers" reveals per-project upload / replace / remove
@@ -20,6 +20,12 @@ import { UiIcon } from "./icons";
  * - With neither, the card shows a clean designed placeholder —
  *   never a fake screenshot.
  */
+
+
+export const projectSlug = (name) =>
+  name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const allProjects = [...featuredProjects, ...moreProjects, ...conceptProjects];
 
 function CoverPlaceholder({ project }) {
   return (
@@ -113,44 +119,33 @@ function ProjectCard({ project, managing, savedCover, onSaveCover, onRemoveCover
           <h3>{project.name}</h3>
           {project.category ? <p className="project-category">{project.category}</p> : null}
         </div>
-        <p className="project-description">{project.description}</p>
+        <p className="project-description">{project.summary || project.description}</p>
 
-        {project.highlights?.length > 0 ? (
-          <ul className="project-highlights">
-            {project.highlights.map((highlight) => (
-              <li key={highlight}>{highlight}</li>
+        {project.tech?.length > 0 ? (
+          <ul className="tag-list project-tags" aria-label={`${project.name} technologies`}>
+            {project.tech.slice(0, 3).map((tech) => (
+              <li className="tag" key={tech}>
+                {tech}
+              </li>
             ))}
           </ul>
         ) : null}
 
-        <div className="project-footer">
-          {project.tech?.length > 0 ? (
-            <ul className="tag-list" aria-label={`${project.name} technologies`}>
-              {project.tech.map((tech) => (
-                <li className="tag" key={tech}>
-                  {tech}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <span />
-          )}
+        <div className="project-actions">
+          <a className="btn btn-primary btn-small" href={`#project/${projectSlug(project.name)}`}>
+            View Details
+          </a>
           {project.link ? (
             <a
-              className="project-link"
+              className="btn btn-secondary btn-small"
               href={project.link.href}
               target="_blank"
               rel="noopener noreferrer"
             >
-              {project.link.label}
-              <span className="arrow" aria-hidden="true">
-                ↗
-              </span>
+              Live Demo <span aria-hidden="true">↗</span>
               <span className="visually-hidden"> (opens in a new tab)</span>
             </a>
-          ) : (
-            <span className="project-nolink">Public link not available yet</span>
-          )}
+          ) : null}
         </div>
 
         {managing ? (
@@ -213,6 +208,96 @@ function ProjectCard({ project, managing, savedCover, onSaveCover, onRemoveCover
   );
 }
 
+
+function ProjectDetail({ project, savedCover, onClose }) {
+  const closeRef = useRef(null);
+  const coverSrc = savedCover || project.image || "";
+  const github = project.githubLink || project.github;
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement;
+    closeRef.current?.focus();
+    document.body.style.overflow = "hidden";
+    const onKey = (event) => {
+      if (event.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      previouslyFocused?.focus?.();
+    };
+  }, [onClose]);
+
+  return (
+    <div className="project-detail-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <article
+        className="project-detail"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-detail-title"
+      >
+        <button
+          ref={closeRef}
+          type="button"
+          className="project-detail-close"
+          onClick={onClose}
+          aria-label="Close project details"
+        >
+          <UiIcon name="close" size={18} />
+        </button>
+        <div className="project-cover project-detail-cover">
+          {coverSrc ? (
+            <img src={coverSrc} alt={`Cover image for ${project.name}`} width={1280} height={800} />
+          ) : (
+            <CoverPlaceholder project={project} />
+          )}
+          <span className="status-pill project-status">{project.status}</span>
+        </div>
+        <div className="project-detail-body">
+          {project.category ? <p className="project-category">{project.category}</p> : null}
+          <h3 id="project-detail-title">{project.name}</h3>
+          <p className="project-detail-description">{project.description}</p>
+          {project.highlights?.length > 0 ? (
+            <ul className="project-highlights">
+              {project.highlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
+              ))}
+            </ul>
+          ) : null}
+          {project.tech?.length > 0 ? (
+            <ul className="tag-list" aria-label={`${project.name} technologies`}>
+              {project.tech.map((tech) => (
+                <li className="tag" key={tech}>{tech}</li>
+              ))}
+            </ul>
+          ) : null}
+          <div className="project-actions project-detail-actions">
+            {project.link ? (
+              <a className="btn btn-primary btn-small" href={project.link.href} target="_blank" rel="noopener noreferrer">
+                Live Demo <span aria-hidden="true">↗</span>
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            ) : null}
+            {github ? (
+              <a className="btn btn-secondary btn-small" href={github.href || github} target="_blank" rel="noopener noreferrer">
+                GitHub <span aria-hidden="true">↗</span>
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            ) : null}
+            {!project.link && !github ? (
+              <span className="project-nolink">No public link yet — ask me for a demo.</span>
+            ) : null}
+            <a className="btn btn-ghost btn-small" href="#projects" onClick={onClose}>
+              <UiIcon name="arrow-left" size={15} /> Back to projects
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}
+
 function ProjectGrid({ projects, managing, covers, onSaveCover, onRemoveCover }) {
   return (
     <div className="project-grid">
@@ -234,6 +319,27 @@ function ProjectGrid({ projects, managing, covers, onSaveCover, onRemoveCover })
 export default function Projects() {
   const [managing, setManaging] = useState(false);
   const [covers, setCovers] = useState({});
+  const [selected, setSelected] = useState(null);
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const match = window.location.hash.match(/^#project\/(.+)$/);
+      setSelected(
+        match ? allProjects.find((project) => projectSlug(project.name) === match[1]) || null : null
+      );
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, []);
+
+  const closeDetail = useCallback(() => {
+    if (window.location.hash.startsWith("#project/")) {
+      window.history.pushState(null, "", "#projects");
+    }
+    setSelected(null);
+    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -269,7 +375,7 @@ export default function Projects() {
               Some of My <span className="accent">Work</span>
             </>
           }
-          lede="Here are a few projects I've built using modern technologies — each labelled with its actual status, and linked only where a link has been verified."
+          lede="A few projects I've built — tap View Details for the full story."
           headingId="projects-heading"
           action={
             <button
@@ -306,7 +412,7 @@ export default function Projects() {
         <Reveal>
           <div className="projects-subhead">
             <h3>More work</h3>
-            <p>Client work and a concept in development — shown at their real stage.</p>
+            <p>Client work and a concept, at their real stage.</p>
           </div>
         </Reveal>
         <ProjectGrid
@@ -320,11 +426,7 @@ export default function Projects() {
         <Reveal>
           <div className="projects-subhead">
             <h3>In development &amp; concepts</h3>
-            <p>
-              Named directions I&rsquo;m exploring. These are not finished
-              products, so they carry no invented features, technologies or
-              links — just an honest status.
-            </p>
+            <p>Exploring these next — not finished products yet.</p>
           </div>
         </Reveal>
         <ProjectGrid
@@ -335,6 +437,9 @@ export default function Projects() {
           onRemoveCover={onRemoveCover}
         />
       </div>
+      {selected ? (
+        <ProjectDetail project={selected} savedCover={covers[selected.name]} onClose={closeDetail} />
+      ) : null}
     </section>
   );
 }

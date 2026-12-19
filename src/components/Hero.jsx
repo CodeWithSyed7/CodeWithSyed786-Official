@@ -35,7 +35,7 @@ export default function Hero() {
           </h1>
 
           <p className="hero-role">
-            I build modern websites, mobile apps and WhatsApp AI agents —
+            I build modern websites, WhatsApp AI agents and social media marketing —
             digital solutions that work properly on a phone, not just in a
             screenshot.
           </p>
@@ -56,6 +56,9 @@ export default function Hero() {
             </a>
             <a className="btn btn-secondary" href="#contact">
               Contact Me
+            </a>
+            <a className="btn btn-ghost" href="#resume">
+              My Resume
             </a>
           </div>
 

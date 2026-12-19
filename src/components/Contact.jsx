@@ -20,6 +20,10 @@ function validate(values) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
     errors.email = "Please add a valid email address.";
   }
+  if (values.name.trim().length > 80) errors.name = "Please keep your name under 80 characters.";
+  if (values.email.trim().length > 120) errors.email = "Please keep your email under 120 characters.";
+  if (values.subject.trim().length > 120) errors.subject = "Please keep the subject under 120 characters.";
+  if (values.message.trim().length > 2000) errors.message = "Please keep your message under 2,000 characters.";
   if (values.message.trim().length < 10) {
     errors.message = "Please write a little more (at least 10 characters).";
   }
@@ -75,8 +79,10 @@ export default function Contact() {
     }
   };
 
+  const maxLengths = { name: 80, email: 120, subject: 120, message: 2000 };
   const fieldProps = (field) => ({
     id: `contact-${field}`,
+    maxLength: maxLengths[field],
     name: field,
     value: values[field],
     onChange: setField(field),

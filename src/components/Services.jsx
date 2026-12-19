@@ -5,9 +5,9 @@ import { UiIcon } from "./icons";
 
 /**
  * Services with honest status labels: website development is the core
- * offering; mobile and WhatsApp AI work are developing offerings.
+ * offering, with WhatsApp AI agents and social media marketing.
  */
-const serviceIcons = ["globe", "phone", "chat"];
+const serviceIcons = ["globe", "chat", "megaphone"];
 
 export default function Services() {
   return (

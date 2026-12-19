@@ -63,7 +63,7 @@ export default function Header() {
     };
   }, [menuOpen]);
 
-  const mobileLinks = [...navLinks, { label: "Resume", href: "#resume" }];
+  const mobileLinks = [...navLinks, { label: "My Resume", href: "#resume" }];
 
   return (
     <header className="site-header" data-scrolled={scrolled}>

@@ -9,10 +9,10 @@ export default function ClosingCta() {
     <section className="closing-cta" aria-labelledby="closing-heading">
       <img
         className="closing-cta-photo"
-        src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?auto=format&fit=crop&w=1600&q=80"
+        src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?auto=format&fit=crop&crop=entropy&w=1920&q=85"
         alt=""
-        width={1600}
-        height={900}
+        width={1920}
+        height={1080}
         loading="lazy"
         decoding="async"
         aria-hidden="true"

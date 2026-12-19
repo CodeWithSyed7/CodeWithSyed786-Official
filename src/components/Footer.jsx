@@ -3,7 +3,7 @@ import { SocialIcon } from "./icons";
 
 export default function Footer() {
   const year = new Date().getFullYear();
-  const exploreLinks = [...navLinks, { label: "Resume", href: "#resume" }];
+  const exploreLinks = [...navLinks, { label: "My Resume", href: "#resume" }];
 
   return (
     <footer className="site-footer">
@@ -21,7 +21,7 @@ export default function Footer() {
             </a>
             <p>
               {profile.name} — {profile.study.toLowerCase()} building modern
-              websites, mobile apps and WhatsApp AI agents, one real project
+              websites, WhatsApp AI agents and social media marketing, one real project
               at a time.
             </p>
             <ul className="social-row" aria-label="Social profiles">

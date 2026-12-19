@@ -1,131 +1,130 @@
-import { profile, resumeFacts, skillGroups } from "../data/content";
-import Reveal from "./Reveal";
-import SectionHead from "./SectionHead";
+import { featuredProjects, moreProjects, profile, resumeFacts, skillGroups } from "../data/content";
 
 /**
- * Standalone resume section: complete on its own, with a print/save-as-PDF
- * action (window.print + print stylesheet). It also links to the previous
- * /resume.html page; note that file is not part of the Vite build output,
- * so the link only resolves where that file is still served — see
- * docs/REBUILD-NOTES.md.
+ * Dedicated resume view (#resume), hidden from the main page behind
+ * "My Resume" buttons. Styled as a clean classic CV document;
+ * "Download as PDF" prints only this document (white A4 via the
+ * print stylesheet). Honest, existing facts only.
  */
 export default function Resume() {
-  const skillSnapshot = skillGroups.flatMap((group) =>
-    group.skills.map((skill) => `${skill.name} — ${skill.level.toLowerCase()}`),
-  );
+  const projects = [...featuredProjects, ...moreProjects.filter((p) => p.link)];
 
   return (
-    <section className="section section-alt" id="resume" aria-labelledby="resume-heading">
+    <section className="section resume-section" id="resume" aria-labelledby="resume-heading">
       <div className="container">
-        <SectionHead
-          eyebrow="Resume"
-          title={<>The Short Version, <span className="accent">On One Page</span></>}
-          lede="Education, experience and skills as they actually stand. Print it or save it as a PDF straight from your browser."
-          headingId="resume-heading"
-        />
+        <div className="resume-toolbar">
+          <a className="btn btn-secondary btn-small" href="#explore">
+            ← Back
+          </a>
+          <button
+            type="button"
+            className="btn btn-primary btn-small"
+            onClick={() => window.print()}
+          >
+            Download as PDF
+          </button>
+        </div>
 
-        <Reveal>
-          <article className="resume-card" aria-label={`Resume of ${profile.name}`}>
-            <div className="resume-head">
-              <div>
-                <h3>{profile.name}</h3>
-                <p className="resume-role">
-                  {profile.study} · {profile.role}
-                </p>
-                <p className="resume-contact">
-                  <a href={`mailto:${profile.email}`}>{profile.email}</a>
-                  <a href={profile.whatsappUrl} target="_blank" rel="noopener noreferrer">
-                    WhatsApp
-                    <span className="visually-hidden"> (opens in a new tab)</span>
-                  </a>
-                  <a
-                    href="https://github.com/CodeWithSyed7"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    github.com/CodeWithSyed7
-                    <span className="visually-hidden"> (opens in a new tab)</span>
-                  </a>
-                </p>
-              </div>
-              <div className="resume-actions">
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  onClick={() => window.print()}
-                >
-                  Print / Save as PDF
-                </button>
-                <a className="btn btn-secondary" href="/resume.html">
-                  Previous resume page
-                </a>
-              </div>
-            </div>
+        <article className="cv" aria-label={`Resume of ${profile.name}`}>
+          <header className="cv-head">
+            <h2 id="resume-heading">{profile.name}</h2>
+            <p className="cv-role">
+              Website Developer · WhatsApp AI Agents · Social Media Marketing
+            </p>
+            <p className="cv-contact">
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+              <span aria-hidden="true">·</span>
+              <a href={profile.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                WhatsApp
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="https://github.com/CodeWithSyed7" target="_blank" rel="noopener noreferrer">
+                github.com/CodeWithSyed7
+              </a>
+              <span aria-hidden="true">·</span>
+              <span>{profile.location}</span>
+            </p>
+          </header>
 
-            <div className="resume-grid">
-              <div className="resume-block">
-                <h4>Profile</h4>
+          <div className="cv-grid">
+            <div className="cv-main">
+              <section className="cv-block">
+                <h3>Profile</h3>
                 <p>{resumeFacts.summary}</p>
-              </div>
+              </section>
 
-              <div className="resume-block">
-                <h4>Education</h4>
-                <p className="strong">{resumeFacts.education.qualification}</p>
-                <p className="muted">{resumeFacts.education.institution}</p>
-                <ul style={{ marginTop: "0.6rem" }}>
-                  {resumeFacts.education.subjects.map((subject) => (
-                    <li key={subject}>{subject}</li>
+              <section className="cv-block">
+                <h3>Projects</h3>
+                <ul className="cv-projects">
+                  {projects.map((project) => (
+                    <li key={project.name}>
+                      <p className="cv-item-title">
+                        {project.name}
+                        <span className="cv-item-meta"> — {project.status}</span>
+                      </p>
+                      <p>{project.summary || project.description}</p>
+                    </li>
                   ))}
                 </ul>
-              </div>
+              </section>
 
-              <div className="resume-block">
-                <h4>Experience</h4>
-                <p className="strong">{resumeFacts.experience.title}</p>
-                <p className="muted">{resumeFacts.experience.detail}</p>
-                <ul style={{ marginTop: "0.6rem" }}>
+              <section className="cv-block">
+                <h3>Experience</h3>
+                <p className="cv-item-title">{resumeFacts.experience.title}</p>
+                <p className="cv-item-meta">{resumeFacts.experience.detail}</p>
+                <ul className="cv-list">
                   {resumeFacts.experience.points.map((point) => (
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
-              </div>
+              </section>
 
-              <div className="resume-block">
-                <h4>Technical skills</h4>
-                <ul>
-                  {skillSnapshot.map((skill) => (
-                    <li key={skill}>{skill}</li>
-                  ))}
-                </ul>
-              </div>
+              <section className="cv-block">
+                <h3>Education</h3>
+                <p className="cv-item-title">{resumeFacts.education.qualification}</p>
+                <p className="cv-item-meta">{resumeFacts.education.institution}</p>
+                <p>{resumeFacts.education.subjects.join(" · ")}</p>
+              </section>
+            </div>
 
-              <div className="resume-block">
-                <h4>Languages</h4>
-                <ul>
+            <aside className="cv-side">
+              <section className="cv-block">
+                <h3>Skills</h3>
+                {skillGroups.map((group) => (
+                  <div key={group.title} className="cv-skill-group">
+                    <h4>{group.title}</h4>
+                    <ul className="cv-list">
+                      {group.skills.map((skill) => (
+                        <li key={skill.name}>
+                          {skill.name}
+                          <span className="cv-item-meta"> — {skill.level.toLowerCase()}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </section>
+
+              <section className="cv-block">
+                <h3>Languages</h3>
+                <ul className="cv-list">
                   {resumeFacts.languages.map((language) => (
                     <li key={language}>{language}</li>
                   ))}
                 </ul>
-              </div>
+              </section>
 
-              <div className="resume-block">
-                <h4>Interests</h4>
-                <ul>
+              <section className="cv-block">
+                <h3>Interests</h3>
+                <ul className="cv-list">
                   {resumeFacts.interests.map((interest) => (
                     <li key={interest}>{interest}</li>
                   ))}
                 </ul>
-              </div>
-            </div>
-          </article>
-        </Reveal>
-
-        <Reveal>
-          <p className="resume-note">
-            Skill levels here match the Skills section above — building with,
-            learning, or exploring. Nothing is rounded up for effect.
-          </p>
-        </Reveal>
+              </section>
+            </aside>
+          </div>
+        </article>
       </div>
     </section>
   );

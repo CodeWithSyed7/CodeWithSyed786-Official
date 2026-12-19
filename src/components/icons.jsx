@@ -174,6 +174,25 @@ export function UiIcon({ name, size = 20 }) {
           <path d="m4 18 5-5 3 3 4-4 4 4" />
         </svg>
       );
+    case "megaphone":
+      return (
+        <svg {...common}>
+          <path d="m3 11 14-5v12L3 13v-2Z" />
+          <path d="M7 13v5a2 2 0 0 0 4 0v-3.5M20 9a4 4 0 0 1 0 6" />
+        </svg>
+      );
+    case "close":
+      return (
+        <svg {...common}>
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      );
+    case "arrow-left":
+      return (
+        <svg {...common}>
+          <path d="M19 12H5m6-7-7 7 7 7" />
+        </svg>
+      );
     default:
       return null;
   }

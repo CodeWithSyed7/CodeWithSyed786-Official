@@ -122,35 +122,22 @@ export const services = [
     title: "Website Development",
     status: "Core offering",
     description:
-      "Responsive websites and landing pages — portfolios, business sites and small web apps — built with clean HTML, CSS, JavaScript and React, and checked on real mobile sizes before delivery.",
-    includes: [
-      "Mobile-first, responsive layouts",
-      "Clear content structure and readable typography",
-      "Basic SEO metadata and accessible markup",
-      "Deployment help (for example, Vercel)",
-    ],
-  },
-  {
-    title: "Mobile App Development",
-    status: "Developing offering",
-    description:
-      "A current area of growth rather than a long track record. If you have a small app idea, I can help shape the interface and a first working version, and I will be upfront about what I can and cannot take on.",
-    includes: [
-      "App interface design and prototyping",
-      "Simple, focused first versions over feature bloat",
-      "Honest scoping before any commitment",
-    ],
+      "Fast, modern websites for businesses — built with React and checked on real phone sizes.",
+    includes: ["Mobile-first, responsive layouts", "Basic SEO and accessible markup", "Deployment help (e.g. Vercel)"],
   },
   {
     title: "WhatsApp AI Agent Development",
-    status: "Developing offering",
+    status: "AI offering",
     description:
-      "AI-assisted WhatsApp experiences for answering common questions and guiding people to the right information. This builds on my practical work with AI tools; scope and limits are agreed clearly at the start.",
-    includes: [
-      "Question-answering flows for common enquiries",
-      "Careful prompts and fallback to a human",
-      "Clear limits — no claims the agent cannot support",
-    ],
+      "WhatsApp agents that answer common customer questions and guide people to the right information.",
+    includes: ["Question-answering flows", "Careful prompts, human fallback", "Clear, honest limits"],
+  },
+  {
+    title: "Social Media Marketing & Advertising",
+    status: "Marketing offering",
+    description:
+      "Content, posts and ads that help local businesses get seen and bring customers to their website.",
+    includes: ["Profile and content planning", "Promotional posts and ads", "Consistent branding and links"],
   },
 ];
 
@@ -179,6 +166,7 @@ export const featuredProjects = [
     name: "Eman AI",
     status: "Built project",
     category: "Islamic Assistant",
+    summary: "Islamic knowledge assistant with a calm, focused chat interface.",
     description:
       "A conversational Islamic knowledge assistant designed to make learning resources easier to explore through a focused, accessible web interface, bringing AI-assisted interaction and a clean user experience together.",
     highlights: [
@@ -193,6 +181,7 @@ export const featuredProjects = [
     name: "Quespry",
     status: "Built project",
     category: "Math Scanner App",
+    summary: "Math question scanner that helps students work through problems.",
     description:
       "A math question scanner for students — point it at a maths question and get help working through it, instead of staring at a blank page.",
     highlights: [],
@@ -204,6 +193,7 @@ export const featuredProjects = [
     name: "PromptForge",
     status: "Built project",
     category: "Prompt Manager",
+    summary: "Save, organise and reuse the AI prompts that actually work.",
     description:
       "A smart prompt manager app for saving, organising and reusing the AI prompts that actually work, instead of losing them in old chat threads.",
     highlights: [],
@@ -219,6 +209,7 @@ export const moreProjects = [
     name: "AstraFlow AI",
     status: "Concept in development",
     category: "AI Workspace",
+    summary: "Concept workspace where specialist AI assistants share tasks.",
     description:
       "A multi-agent AI workspace concept for organising development tasks and working with specialist assistants, built around practical workflows and a streamlined developer experience.",
     highlights: [
@@ -232,6 +223,7 @@ export const moreProjects = [
     name: "Dr. Kinza Saleem",
     status: "Client portfolio",
     category: "Professional Portfolio",
+    summary: "Professional portfolio website built for a real client.",
     description:
       "A responsive professional portfolio created for a real client, with clear content structure and a polished interface presenting services, information and contact details across desktop and mobile screens.",
     highlights: [
@@ -252,6 +244,7 @@ export const conceptProjects = [
   {
     name: "ARVIONEX",
     status: "In development",
+    summary: "Architecture and AI website, currently in development.",
     description: "An architecture and AI-related website project, currently in development.",
     highlights: [],
     tech: [],
@@ -260,6 +253,7 @@ export const conceptProjects = [
   {
     name: "Hospital Connect",
     status: "Academic concept",
+    summary: "Academic concept for appointments and issue reporting.",
     description:
       "An academic project concept for hospital appointments and issue reporting. A study concept, not a deployed hospital system.",
     highlights: [],
@@ -269,6 +263,7 @@ export const conceptProjects = [
   {
     name: "JARVIS",
     status: "Concept",
+    summary: "AI personal assistant concept — not a finished product.",
     description:
       "An AI personal assistant application concept. It is presented here as a concept only — there is no assistant embedded in this portfolio.",
     highlights: [],
@@ -307,7 +302,7 @@ export const journey = [
     phase: "Now",
     title: "Current focus",
     description:
-      "Strengthening React and JavaScript, learning TypeScript, and developing mobile app and WhatsApp AI agent skills. The working style stays the same: build, debug, improve.",
+      "Strengthening React and JavaScript, learning TypeScript, and building websites, WhatsApp AI agents and social media marketing skills. The working style stays the same: build, debug, improve.",
   },
 ];
 
