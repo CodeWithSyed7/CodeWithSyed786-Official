@@ -8,6 +8,8 @@ import "./faq.css";
  * Same 12 questions/answers as the FAQPage schema in index.html —
  * keep both in sync when editing (src/data/content.js + index.html).
  * One question open at a time; first open on desktop, all closed on mobile.
+ * Accordion animation (faq.css): grid-rows height expansion, answer
+ * fade/slide, plus icon rotating into a minus, light-blue open row.
  */
 
 const trustItems = [
@@ -109,9 +111,9 @@ export default function Faq() {
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="faq-q-text">{faq.question}</span>
-                    <span className="faq-sign" aria-hidden="true">
-                      {open ? "−" : "+"}
-                    </span>
+                    {/* Plus icon drawn with two CSS bars; the vertical bar
+                        rotates flat when open, so it becomes a minus. */}
+                    <span className="faq-sign" aria-hidden="true" />
                   </button>
                 </h3>
                 <div
@@ -119,7 +121,7 @@ export default function Faq() {
                   role="region"
                   aria-labelledby={buttonId}
                   className="faq-panel"
-                  hidden={!open}
+                  aria-hidden={!open}
                 >
                   <div className="faq-panel-inner">
                     <p>{faq.answer}</p>
