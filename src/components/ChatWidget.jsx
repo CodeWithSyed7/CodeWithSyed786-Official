@@ -9,7 +9,7 @@ import { profile } from "../data/content";
  * To edit the greeting or quick questions, change the two lists below.
  */
 const GREETING =
-  "Assalam-o-Alaikum! I am the Emanflow Digital assistant. Ask me about Syed Eman's services, projects, or how to get a website made.";
+  "Hello! I am the Emanflow Digital assistant. Ask me about Syed Eman's services, projects, or how to get a website made.";
 const QUICK_QUESTIONS = [
   "What services do you offer?",
   "How much does a website cost?",
@@ -69,7 +69,7 @@ export default function ChatWidget() {
   }
 
   const whatsappHref = `${profile.whatsappUrl}?text=${encodeURIComponent(
-    "Assalam-o-Alaikum Syed Eman, I visited your Emanflow Digital website and I want to discuss a project.",
+    "Hello Syed Eman, I visited your Emanflow Digital website and I want to discuss a project.",
   )}`;
 
   return (
