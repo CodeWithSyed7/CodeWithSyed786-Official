@@ -176,7 +176,7 @@ export default function Contact() {
       </p>
     ) : null;
 
-  const whatsappChatUrl = `${profile.whatsappUrl}?text=${encodeURIComponent("Assalam o Alaikum Syed Eman! I saw your portfolio and I want to discuss a project.")}`;
+  const whatsappChatUrl = `${profile.whatsappUrl}?text=${encodeURIComponent("Hello Syed Eman! I saw your portfolio and I want to discuss a project.")}`;
 
   return (
     <section className="section ct" id="contact" aria-labelledby="contact-heading">
