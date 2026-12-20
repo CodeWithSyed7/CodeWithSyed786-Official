@@ -68,7 +68,7 @@ check("chat api has built-in fallback answers", chatApi.includes("fallbackAnswer
 check("chat api has rate limiting", chatApi.includes("rateLimited"));
 check("no hard-coded key in chat api", !/gsk_[A-Za-z0-9]|nvapi-[A-Za-z0-9]/.test(chatApi));
 const vercelJson = readFileSync(join(root, "vercel.json"), "utf8");
-check("vercel rewrite excludes /api/", vercelJson.includes("(?!api/)"));
+check("vercel rewrite only serves app shell at /", vercelJson.includes('"source": "/"'));
 
 for (const file of ["robots.txt", "sitemap.xml", "llms.txt", "favicon.svg", "site.webmanifest"]) {
   check(`dist/${file} copied from public/`, existsSync(join(root, "dist", file)));
