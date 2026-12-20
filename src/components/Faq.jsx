@@ -147,7 +147,7 @@ export default function Faq() {
           <div className="faq-cta-actions">
             <a
               className="faq-cta-wa"
-              href={`${profile.whatsappUrl}?text=${encodeURIComponent("Assalam o Alaikum Syed Eman! I have a question about your services.")}`}
+              href={`${profile.whatsappUrl}?text=${encodeURIComponent("Hello Syed Eman! I have a question about your services.")}`}
               target="_blank"
               rel="noopener noreferrer"
             >
