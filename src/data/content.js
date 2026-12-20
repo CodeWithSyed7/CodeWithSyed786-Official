@@ -217,7 +217,7 @@ export const services = [
     description:
       "A WhatsApp AI agent that answers questions and handles requests, with a person stepping in when needed.",
     includes: [
-      "Custom question automation (Roman + English)",
+      "Custom answers in Urdu and English",
       "FAQ for price, timing and location",
       "Order / inquiry handling in chat",
       "Human handover when needed",

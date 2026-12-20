@@ -18,7 +18,7 @@ function priceLine(pkg) {
 }
 
 function orderText(pkg) {
-  return `Assalam o Alaikum. Mujhe ${pkg.waLabel} package chahiye. Price ${priceLine(pkg)}. Details bata dein.`;
+  return `Hello. I want the ${pkg.waLabel} package. Price ${priceLine(pkg)}. Please share the details.`;
 }
 
 function whatsappLink(pkg) {
@@ -101,7 +101,7 @@ export default function Pricing() {
               <UiIcon name="shield" size={22} />
             </span>
             <div className="pricing-offer-text">
-              <strong>Special offer. Dukaan Launch Bundle.</strong>
+              <strong>Special offer. Shop Launch Bundle.</strong>
               <span>
                 Starter website plus WhatsApp agent for PKR 11,999 and PKR 999 / month.
                 Customers find your shop on Google. They get replies at night too.
@@ -338,7 +338,7 @@ export default function Pricing() {
               <a
                 className="pricing-cta-whatsapp"
                 href={`${profile.whatsappUrl}?text=${encodeURIComponent(
-                  "Assalam o Alaikum. Mujhe apne business ke liye sahi package chahiye. Guide kar dein.",
+                  "Hello. I need the right package for my business. Please guide me.",
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
