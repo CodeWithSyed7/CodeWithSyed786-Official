@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import About from "./components/About";
-import ChatWidget from "./components/ChatWidget";
 import ClosingCta from "./components/ClosingCta";
 import Contact from "./components/Contact";
 import Faq from "./components/Faq";
@@ -8,12 +7,16 @@ import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Journey from "./components/Journey";
-import Legal from "./components/Legal";
 import Pricing from "./components/Pricing";
 import Projects from "./components/Projects";
-import Resume from "./components/Resume";
 import Services from "./components/Services";
 import Skills from "./components/Skills";
+
+// Loaded after the main page so first paint stays light: the chat
+// widget, and the resume / legal views most visitors never open.
+const ChatWidget = lazy(() => import("./components/ChatWidget"));
+const Legal = lazy(() => import("./components/Legal"));
+const Resume = lazy(() => import("./components/Resume"));
 
 /**
  * CodeWithSyed786 portfolio — editable rebuild.
@@ -49,10 +52,10 @@ export default function App() {
         </a>
         <Header />
         <main id="main-content">
-          {page === "resume" ? <Resume /> : <Legal page={page} />}
+          <Suspense fallback={null}>{page === "resume" ? <Resume /> : <Legal page={page} />}</Suspense>
         </main>
         <Footer />
-        <ChatWidget />
+        <Suspense fallback={null}><ChatWidget /></Suspense>
       </>
     );
   }
@@ -76,7 +79,7 @@ export default function App() {
         <ClosingCta />
       </main>
       <Footer />
-      <ChatWidget />
+      <Suspense fallback={null}><ChatWidget /></Suspense>
     </>
   );
 }

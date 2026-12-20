@@ -1,10 +1,23 @@
-import { navLinks, profile, socials } from "../data/content";
+import { profile, socials } from "../data/content";
 import { SocialIcon } from "./icons";
 import { logoFull } from "../data/logo";
 
+// Every main section, in page order, so the footer works as a full map.
+const exploreLinks = [
+  { label: "Home", href: "#explore" },
+  { label: "About", href: "#about" },
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Services", href: "#services" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Journey", href: "#journey" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Contact", href: "#contact" },
+  { label: "My Resume", href: "#resume" },
+];
+
 export default function Footer() {
   const year = new Date().getFullYear();
-  const exploreLinks = [...navLinks, { label: "Pricing", href: "#pricing" }, { label: "My Resume", href: "#resume" }];
 
   return (
     <footer className="site-footer">
@@ -72,14 +85,10 @@ export default function Footer() {
                   <span className="visually-hidden"> (opens in a new tab)</span>
                 </a>
               </li>
-              {socials.map((social) => (
-                <li key={social.label}>
-                  <a href={social.href} target="_blank" rel="noopener noreferrer">
-                    {social.label}
-                    <span className="visually-hidden"> (opens in a new tab)</span>
-                  </a>
-                </li>
-              ))}
+              <li>{profile.location}</li>
+              <li>
+                <a href="#contact">Start a project</a>
+              </li>
             </ul>
           </div>
         </div>

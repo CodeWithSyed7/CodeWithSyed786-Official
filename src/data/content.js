@@ -18,21 +18,14 @@ import { drKinzaCover, emanAiCover, weatherCover } from "./covers";
  * - No statistics, testimonials or achievements without a real source.
  */
 
-import { portraitPhoto } from "./photos";
 
 export const profile = {
   name: "Syed Eman Ali Shah",
   shortName: "Syed Eman",
-  location: "Pakistan",
+  location: "Jhelum, Pakistan",
   brand: "CodeWithSyed786",
   role: "Frontend developer",
   study: "Computer Information Technology student",
-  // PORTRAIT PHOTO: to swap in a new photo, change ONLY this one line.
-  // Either paste a new image URL, or put the file in public/ (for
-  // example public/portrait.jpg) and set this to "/portrait.jpg"
-  // (currently the embedded photo from src/data/photos.js).
-  // The hero and About sections both use it automatically.
-  avatarUrl: portraitPhoto,
   email: "sg541914@gmail.com",
   whatsappUrl: "https://wa.me/923416130231",
   siteUrl: "https://codewithsyed786-official.vercel.app/",

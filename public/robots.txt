@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://codewithsyed786-official.vercel.app/sitemap.xml
