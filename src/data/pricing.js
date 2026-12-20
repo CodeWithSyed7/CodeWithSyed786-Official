@@ -99,12 +99,12 @@ export const pricingGroups = [
       "Meta message charges are separate. We tell you the amount before starting. A WhatsApp Business number in your name is required.",
     packages: [
       {
-        name: "Starter Jawab",
+        name: "Starter Reply",
         subtitle: "Replies day and night",
         price: "PKR 4,999",
         period: "setup + PKR 999 / month",
-        cta: "Start with Starter Jawab",
-        waLabel: "WhatsApp AI Starter Jawab",
+        cta: "Start with Starter Reply",
+        waLabel: "WhatsApp AI Starter Reply",
         includes: [
           "Instant replies 24/7",
           "Prices, timings and location answers",
@@ -125,7 +125,7 @@ export const pricingGroups = [
         cta: "Start with Business Order",
         waLabel: "WhatsApp AI Business Order",
         includes: [
-          "Everything in Starter Jawab plus",
+          "Everything in Starter Reply plus",
           "Understands Roman Urdu and English",
           "Full order taking",
           "Bookings and appointments",
@@ -289,17 +289,17 @@ export const pricingGroups = [
         ],
       },
       {
-        name: "Bundle: Dukaan Launch",
+        name: "Bundle: Shop Launch",
         badge: "Best value",
         subtitle: "Website plus WhatsApp agent",
         price: "PKR 11,999",
         period: "one-time + PKR 999 / month",
         cta: "Order this bundle on WhatsApp",
-        waLabel: "Dukaan Launch Bundle",
+        waLabel: "Shop Launch Bundle",
         wide: true,
         includes: [
           "Starter website worth PKR 7,999",
-          "WhatsApp Starter Jawab setup worth PKR 4,999",
+          "WhatsApp Starter Reply setup worth PKR 4,999",
           "Together PKR 11,999 instead of PKR 12,998",
           "Customers find you on Google",
           "Customers get replies at night too",
@@ -331,22 +331,22 @@ export const paymentSteps = [
 export const pricingFaqs = [
   {
     icon: "globe",
-    q: "Domain aur hosting ki price alag hai?",
-    a: "Ji, domain aur hosting ka kharcha alag hai. Asal qeemat kaam shuru honay se pehle bata kar aap se confirm ki jayegi. Domain aapke apne naam par rehta hai.",
+    q: "Are domain and hosting charged separately?",
+    a: "Yes. Domain and hosting cost extra. We tell you the real price and confirm it with you before work starts. The domain stays in your own name.",
   },
   {
     icon: "card",
-    q: "Payment kaise karni hai?",
-    a: "Pehle package select karein aur total qeemat confirm karein. Aadhi payment kaam shuru karne par aur baqi website live honay par hai. JazzCash, EasyPaisa ya bank ki details chat mein bheji jati hain.",
+    q: "How do I pay?",
+    a: "First choose a package and confirm the total price. You pay half to start and the rest when your website is live. We send the JazzCash, EasyPaisa or bank details in the chat.",
   },
   {
     icon: "refresh",
-    q: "Social media plan kabhi bhi band kar sakte hain?",
-    a: "Plan band karne se pehle current billing period aur pehle se scheduled kaam confirm kar lein, taake koi post ya reel adhoori na rahe. Hum koi chhupa charge nahi lagate.",
+    q: "Can I stop a social media plan at any time?",
+    a: "Before you stop, please confirm the current billing period and any work already planned, so no post or reel is left half done. We never add hidden charges.",
   },
   {
     icon: "help",
-    q: "Package select karne ke baad kya hoga?",
-    a: "Hum requirements, scope, timeline aur total qeemat confirm karenge. Kaam agreed advance payment aur zaroori content milne ke baad shuru hoga, aur delivery se pehle testing hogi.",
+    q: "What happens after I choose a package?",
+    a: "We confirm what you need, the work included, the time it will take and the total price. Work starts after the agreed advance payment and your content reach us. We test everything before delivery.",
   },
 ];
