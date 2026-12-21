@@ -1,6 +1,7 @@
 import { Component, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import { initAnalytics } from "./lib/analytics";
 import "./styles.css";
 
 const rootElement = document.getElementById("root");
@@ -24,6 +25,9 @@ class ErrorBoundary extends Component {
     return this.props.children;
   }
 }
+
+// No-op unless cookie consent was already accepted on a previous visit.
+initAnalytics();
 
 createRoot(rootElement).render(
   <StrictMode>

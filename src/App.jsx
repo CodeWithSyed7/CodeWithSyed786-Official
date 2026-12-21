@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from "react";
 import About from "./components/About";
 import ClosingCta from "./components/ClosingCta";
 import Contact from "./components/Contact";
+import CookieConsent from "./components/CookieConsent";
 import Faq from "./components/Faq";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
@@ -55,7 +56,7 @@ export default function App() {
           <Suspense fallback={null}>{page === "resume" ? <Resume /> : <Legal page={page} />}</Suspense>
         </main>
         <Footer />
-        <Suspense fallback={null}><ChatWidget /></Suspense>
+        <Suspense fallback={null}><ChatWidget /><CookieConsent /></Suspense>
       </>
     );
   }
@@ -79,7 +80,7 @@ export default function App() {
         <ClosingCta />
       </main>
       <Footer />
-      <Suspense fallback={null}><ChatWidget /></Suspense>
+      <Suspense fallback={null}><ChatWidget /><CookieConsent /></Suspense>
     </>
   );
 }
