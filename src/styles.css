@@ -4319,3 +4319,41 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.35rem); }
   .skills2-card { transition: none; }
   .skills2-card:hover { transform: none; }
 }
+
+/* Picture hover zoom (owner request 2026-12-21)
+   Cursor over a picture: it grows gently inside its own frame,
+   like leaning closer. Layout never moves, nothing spills out.
+   Only on devices with a real hover, and never for people who
+   prefer reduced motion. Touch screens stay exactly as before. */
+.portrait-frame,
+.about-portrait,
+.about-workspace,
+.project-cover,
+.journey-photo,
+.hero-ref-photo,
+.about-ref-portrait {
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portrait-frame img,
+  .about-portrait img,
+  .about-workspace img,
+  .project-cover > img,
+  .journey-photo img,
+  .hero-ref-photo img,
+  .about-ref-portrait img {
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .portrait-frame:hover img,
+  .about-media:hover .about-portrait img,
+  .about-workspace:hover img,
+  .project-card:hover .project-cover > img,
+  .journey-photo:hover img,
+  .hero-ref-photo:hover img,
+  .about-ref-portrait:hover img {
+    transform: scale(1.07);
+  }
+}
