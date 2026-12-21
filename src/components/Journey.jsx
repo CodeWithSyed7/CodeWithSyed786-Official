@@ -19,6 +19,17 @@ const learnBuildImprove = [
 export default function Journey() {
   return (
     <section className="section jrn" id="journey" aria-labelledby="journey-heading">
+      <img
+        className="section-bg-img"
+        src="/images/my-journey-green-mountains-emanflow-digital-1280.webp"
+        srcSet="/images/my-journey-green-mountains-emanflow-digital-768.webp 768w, /images/my-journey-green-mountains-emanflow-digital-1280.webp 1280w, /images/my-journey-green-mountains-emanflow-digital-1600.webp 1600w"
+        sizes="100vw"
+        width="1600"
+        height="1066"
+        alt="Green mountains and valley under soft clouds, background of Syed Eman My Journey at Emanflow Digital"
+        loading="lazy"
+        decoding="async"
+      />
       <div className="container">
         <Reveal variant="left">
           <div className="jrn-head">
