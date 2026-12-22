@@ -265,22 +265,6 @@ export const services = [
 /** Only projects that genuinely work are listed here (owner's rule). */
 export const featuredProjects = [
   {
-    name: "Eman AI",
-    status: "Live Project",
-    type: "Personal Project",
-    contribution: "Designed and built the chat interface and AI-assisted responses.",
-    category: "Islamic Knowledge Assistant",
-    summary: "AI assistant that provides authentic Islamic knowledge with a calm, focused chat interface.",
-    description:
-      "A conversational Islamic knowledge assistant designed to make learning resources easier to explore through a focused, accessible web interface, bringing AI-assisted interaction and a clean user experience together.",
-    highlights: [
-      "Conversational interface centred on asking and reading",
-      "AI-assisted responses presented in a calm, readable layout",
-    ],
-    tech: ["React", "AI", "Web"],
-    image: emanAiCover,
-  },
-  {
     name: "Dr. Kinza Saleem",
     status: "Live Project",
     type: "Client Project",
@@ -298,6 +282,23 @@ export const featuredProjects = [
     link: { label: "View live site", href: "https://dr-kinza-portfolio.web.app" },
   },
   {
+    name: "ARVIONEX",
+    status: "Concept Demo — Live",
+    type: "Concept Project",
+    contribution: "Designed and built a premium architecture studio concept website.",
+    category: "Architecture Studio Website",
+    summary: "Premium architecture studio concept website with services, project directions and an AI studio section. Concept demo, not client work.",
+    description:
+      "A clean, classic concept website for an architecture and interior design studio, with a full-width hero, services, visual project directions with working filters and a contact section. Clearly labelled as a concept demo; images are visual references, not completed client work.",
+    highlights: [
+      "Live concept demo anyone can open and check",
+      "Working category filters and responsive mobile layout",
+    ],
+    tech: ["HTML", "CSS", "JavaScript", "Responsive UI"],
+    image: "",
+    link: { label: "View live demo", href: "https://architeq-architecture-studio.vercel.app/" },
+  },
+  {
     name: "Weather App",
     status: "Live Project",
     type: "Personal Project",
@@ -313,6 +314,22 @@ export const featuredProjects = [
     tech: ["HTML", "CSS", "JavaScript", "Open-Meteo API"],
     image: weatherCover,
     link: { label: "Open live app", href: "/weather/" },
+  },
+  {
+    name: "Eman AI",
+    status: "Live Project",
+    type: "Personal Project",
+    contribution: "Designed and built the chat interface and AI-assisted responses.",
+    category: "Islamic Knowledge Assistant",
+    summary: "AI assistant that provides authentic Islamic knowledge with a calm, focused chat interface.",
+    description:
+      "A conversational Islamic knowledge assistant designed to make learning resources easier to explore through a focused, accessible web interface, bringing AI-assisted interaction and a clean user experience together.",
+    highlights: [
+      "Conversational interface centred on asking and reading",
+      "AI-assisted responses presented in a calm, readable layout",
+    ],
+    tech: ["React", "AI", "Web"],
+    image: emanAiCover,
   },
 ];
 
