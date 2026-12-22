@@ -4357,3 +4357,42 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.35rem); }
     transform: scale(1.07);
   }
 }
+
+/* Natural background pictures (owner request 2026-12-21, preview)
+   Only two sections get a photo: My Journey and Closing CTA. Every other
+   section stays plain so pricing/projects stay perfectly readable.
+   Image SEO + speed: real files in public/images/ with descriptive names,
+   WebP, responsive srcset, lazy-loaded <img> (never hotlinked, never
+   base64 in CSS - that blocked first paint). Veil keeps text readable.
+   Photos: Unsplash free licence (Sebastian Astecker; workspace photo). */
+.jrn { position: relative; isolation: isolate; overflow: hidden; }
+.section-bg-img {
+  position: absolute; inset: -4% 0; z-index: -2;
+  width: 100%; height: 108%; object-fit: cover; object-position: center;
+}
+.jrn::after {
+  content: "";
+  position: absolute; inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(250,250,248,.62), rgba(250,250,248,.45) 45%, rgba(244,248,253,.70));
+}
+.jrn > .container { position: relative; z-index: 1; }
+
+.closing-cta { position: relative; isolation: isolate; overflow: hidden; }
+.closing-cta::after {
+  content: "";
+  display: block;
+  position: absolute; inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(10,15,26,.86), rgba(10,15,26,.78) 50%, rgba(10,15,26,.90));
+}
+.closing-cta-inner { position: relative; z-index: 1; }
+
+@keyframes bg-drift {
+  from { transform: scale(1) translateY(0); }
+  to   { transform: scale(1.07) translateY(-1.2%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jrn .section-bg-img { animation: bg-drift 28s ease-in-out infinite alternate; }
+  .closing-cta .section-bg-img { animation: bg-drift 24s ease-in-out infinite alternate-reverse; }
+}
