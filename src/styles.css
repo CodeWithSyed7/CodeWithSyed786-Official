@@ -4357,3 +4357,6 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.35rem); }
     transform: scale(1.07);
   }
 }
+
+/* Reserved space while a lazy section chunk loads (CLS guard). */
+.section-fallback { width: 100%; }

@@ -73,17 +73,17 @@ export default function App() {
       <Header />
       <main id="main-content">
         <Hero />
-        <Suspense fallback={null}>
-          <About />
-          <Projects />
-          <Skills />
-          <Services />
-          <Pricing />
-          <Journey />
-          <Faq />
-          <Contact />
-          <ClosingCta />
-        </Suspense>
+        {/* Per-section fallbacks reserve height so lazy chunks do not
+            shift the footer/content below them (CLS). */}
+        <Suspense fallback={<div className="section-fallback" style={{ minHeight: 720 }} aria-hidden="true" />}><About /></Suspense>
+        <Suspense fallback={<div className="section-fallback" style={{ minHeight: 900 }} aria-hidden="true" />}><Projects /></Suspense>
+        <Suspense fallback={<div className="section-fallback" style={{ minHeight: 600 }} aria-hidden="true" />}><Skills /></Suspense>
+        <Suspense fallback={<div className="section-fallback" style={{ minHeight: 800 }} aria-hidden="true" />}><Services /></Suspense>
+        <Suspense fallback={<div className="section-fallback" style={{ minHeight: 900 }} aria-hidden="true" />}><Pricing /></Suspense>
+        <Suspense fallback={<div className="section-fallback" style={{ minHeight: 700 }} aria-hidden="true" />}><Journey /></Suspense>
+        <Suspense fallback={<div className="section-fallback" style={{ minHeight: 600 }} aria-hidden="true" />}><Faq /></Suspense>
+        <Suspense fallback={<div className="section-fallback" style={{ minHeight: 700 }} aria-hidden="true" />}><Contact /></Suspense>
+        <Suspense fallback={<div className="section-fallback" style={{ minHeight: 420 }} aria-hidden="true" />}><ClosingCta /></Suspense>
       </main>
       <Footer />
       <Suspense fallback={null}><ChatWidget /><CookieConsent /></Suspense>

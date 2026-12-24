@@ -1,6 +1,6 @@
 import { profile } from "../data/content";
 import Reveal from "./Reveal";
-import { heroPhoto } from "../data/photos";
+import { heroPhoto } from "../data/heroPhoto";
 import { TechIcon, UiIcon } from "./icons";
 
 /**
