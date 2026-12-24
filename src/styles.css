@@ -19,13 +19,13 @@
   --ink: #0b0b0c; /* primary text */
   --muted: #565d66; /* secondary text */
   --accent: #0b0b0c; /* accent blue */
-  --accent-bright: #1677ff; /* bright blue */
+  --accent-bright: #0b5ed7; /* darkened from #1677ff: contrast on white 4.1:1 -> 5.84:1 (WCAG AA) */ /* bright blue */
   --border: #e4e4e0;
   --muted-blue: #f0f0ee;
   --on-accent: #ffffff;
   --error: #c92a2a;
-  --success: #128c4b;
-  --whatsapp: #128c4b;
+  --success: #0e7a3e; /* contrast on white 4.3:1 -> 5.42:1 */
+  --whatsapp: #0e7a3e;
   --whatsapp-hover: #17a857;
   --success-bg: rgba(18, 140, 75, 0.10);
   /* Same palette as rgb channels, for scrims/shadows with opacity.
@@ -34,7 +34,7 @@
   --bg-2-rgb: 243 243 241;
   --muted-rgb: 86 93 102;
   --accent-rgb: 11 11 12;
-  --accent-bright-rgb: 22 119 255;
+  --accent-bright-rgb: 11 94 215;
   --border-rgb: 228 228 224;
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
@@ -2729,7 +2729,7 @@ h1, h2, h3, h4, .price-special { font-family: var(--font-display); }
   --ink: #0a1a33;
   --muted: #4d5f7a;
   --accent: #0a4fd6;
-  --accent-bright: #1677ff;
+  --accent-bright: #0b5ed7; /* darkened from #1677ff: contrast on white 4.1:1 -> 5.84:1 (WCAG AA) */
   --border: #dbe7f7;
   --muted-blue: #e8f1ff;
   --bg-rgb: 255 255 255;

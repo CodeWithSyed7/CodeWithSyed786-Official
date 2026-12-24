@@ -1,17 +1,21 @@
 import { Suspense, lazy, useEffect, useState } from "react";
-import About from "./components/About";
-import ClosingCta from "./components/ClosingCta";
-import Contact from "./components/Contact";
 import CookieConsent from "./components/CookieConsent";
-import Faq from "./components/Faq";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import Journey from "./components/Journey";
-import Pricing from "./components/Pricing";
-import Projects from "./components/Projects";
-import Services from "./components/Services";
-import Skills from "./components/Skills";
+
+// Below-the-fold sections are code-split so the first paint (hero/LCP)
+// does not wait for their JS/CSS/data. They still render on the same
+// page and load right after the hero chunk.
+const About = lazy(() => import("./components/About"));
+const ClosingCta = lazy(() => import("./components/ClosingCta"));
+const Contact = lazy(() => import("./components/Contact"));
+const Faq = lazy(() => import("./components/Faq"));
+const Journey = lazy(() => import("./components/Journey"));
+const Pricing = lazy(() => import("./components/Pricing"));
+const Projects = lazy(() => import("./components/Projects"));
+const Services = lazy(() => import("./components/Services"));
+const Skills = lazy(() => import("./components/Skills"));
 
 // Loaded after the main page so first paint stays light: the chat
 // widget, and the resume / legal views most visitors never open.
@@ -69,15 +73,17 @@ export default function App() {
       <Header />
       <main id="main-content">
         <Hero />
-        <About />
-        <Projects />
-        <Skills />
-        <Services />
-        <Pricing />
-        <Journey />
-        <Faq />
-        <Contact />
-        <ClosingCta />
+        <Suspense fallback={null}>
+          <About />
+          <Projects />
+          <Skills />
+          <Services />
+          <Pricing />
+          <Journey />
+          <Faq />
+          <Contact />
+          <ClosingCta />
+        </Suspense>
       </main>
       <Footer />
       <Suspense fallback={null}><ChatWidget /><CookieConsent /></Suspense>
