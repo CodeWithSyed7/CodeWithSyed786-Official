@@ -89,7 +89,7 @@ export const pricingGroups = [
     ],
     note: "Online store starts from PKR 24,999 after we agree the full scope in writing.",
   },
-  {
+  {     id: "social",     icon: "megaphone",     label: "Social Media Marketing",     heading: "Social media marketing packages",     sub: "Monthly content and ads that keep your business visible and bring in enquiries.",     extra:       "Ad budget is separate at actual cost. Setup is included in the monthly price.",     packages: [       {         name: "Starter",         subtitle: "For a steady presence",         price: "PKR 9,999",         period: "/ month",         cta: "Start with Starter",         waLabel: "Social Media Starter",         includes: [           "8 posts per month",           "Captions in English and Urdu",           "Profile cover and highlights",           "Monthly results summary",         ],       },       {         name: "Growth",         subtitle: "For growing enquiries",         price: "PKR 19,999",         period: "/ month",         badge: "Most popular",         cta: "Start with Growth",         waLabel: "Social Media Growth",         includes: [           "16 posts per month",           "4 short videos per month",           "Ad setup and management",           "Captions in English and Urdu",           "Monthly results summary",         ],       },       {         name: "Premium",         subtitle: "For a full push",         price: "PKR 34,999",         period: "/ month",         cta: "Start with Premium",         waLabel: "Social Media Premium",         includes: [           "24 posts per month",           "8 short videos per month",           "Ad setup and management",           "Priority support",           "Monthly results summary",         ],       },     ],     note: "Prices in PKR. Ad budget is separate at actual cost.",   },  {
     id: "repair",
     icon: "wrench",
     label: "Website Repairing",
@@ -148,22 +148,7 @@ export const pricingGroups = [
           "Big work price told first",
         ],
       },
-      {
-        name: "Bundle: Shop Launch",
-        badge: "Best value",
-        subtitle: "Website plus WhatsApp agent",
-        price: "PKR 11,999",
-        period: "one-time + PKR 999 / month",
-        cta: "Order this bundle on WhatsApp",
-        waLabel: "Shop Launch Bundle",
-        wide: true,
-        includes: [
-          "Starter website worth PKR 7,999",
-          "WhatsApp Starter Reply setup worth PKR 4,999",
-          "Together PKR 11,999 instead of PKR 12,998",
-          "Customers find you on Google",
-          "Customers get replies at night too",
-        ],
+    ],
       },
     ],
     note: "Launch offer for our first few customers. Repairing and support on our own work stay free for the first month, within limits agreed in writing.",
