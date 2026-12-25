@@ -16,7 +16,6 @@ import "./contact.css";
 const initialValues = { name: "", email: "", subject: "", message: "", projectType: "Website Development", budget: "" };
 const projectTypes = [
   "Website Development",
-  "WhatsApp AI Solutions",
   "Social Media Marketing",
   "Website Repairing",
   "Other",

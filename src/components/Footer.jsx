@@ -32,7 +32,7 @@ export default function Footer() {
             </a>
             <p>
               {profile.name}, founder of Emanflow Digital — {profile.study.toLowerCase()} building modern
-              websites, WhatsApp AI agents and social media marketing, one real project
+              websites and social media marketing, one real project
               at a time.
             </p>
             <ul className="social-row" aria-label="Social profiles">
@@ -67,7 +67,6 @@ export default function Footer() {
             <h3>Services</h3>
             <ul>
               <li><a href="#services">Website Development</a></li>
-              <li><a href="#services">WhatsApp AI Solutions</a></li>
               <li><a href="#services">Social Media Creative Services</a></li>
               <li><a href="#pricing">Pricing</a></li>
             </ul>

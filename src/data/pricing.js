@@ -2,7 +2,7 @@
  * Emanflow Digital pricing. Launch prices approved by Syed Eman.
  * Edit prices here only. The Pricing section updates itself.
  * Domain and hosting stay in the client name at actual cost.
- * Meta message fees and ad budget are separate at actual cost.
+ * Ad budget is separate at actual cost.
  */
 export const pricingGroups = [
   {
@@ -22,7 +22,7 @@ export const pricingGroups = [
         cta: "Start with Starter",
         waLabel: "Website Starter",
         includes: [
-          "Up to 5 pages for your business",
+          "Up to 3 pages for your business",
           "Fast mobile design",
           "WhatsApp chat button on every page",
           "Call button on every page",
@@ -46,7 +46,7 @@ export const pricingGroups = [
         waLabel: "Website Business",
         includes: [
           "Everything in Starter plus",
-          "Up to 10 pages",
+          "Up to 5 pages",
           "Better design with animations",
           "Online order and booking form",
           "Orders on your WhatsApp and email",
@@ -63,20 +63,19 @@ export const pricingGroups = [
         ],
       },
       {
-        name: "Premium",
+        name: "Custom",
         subtitle: "Full package",
         price: "PKR 24,999",
         period: "one-time payment",
-        cta: "Start with Premium",
-        waLabel: "Website Premium",
+        cta: "Start with Custom",
+        waLabel: "Website Custom",
         includes: [
           "Everything in Business plus",
-          "Up to 15 pages",
+          "Up to 8 pages",
           "Best design with animations",
-          "Database for orders and products",
-          "Update prices yourself",
+          "Database for orders and products — Coming soon",
+          "Update prices yourself — Coming soon",
           "Order form to WhatsApp and email",
-          "Chatbot on your site",
           "Reviews and photo gallery",
           "Advanced SEO and Search Console",
           "Fast loading speed",
@@ -87,86 +86,16 @@ export const pricingGroups = [
         ],
       },
     ],
-    note: "Online store starts from PKR 24,999 after we agree the full scope in writing.",
-  },
-  {
-    id: "whatsapp",
-    icon: "chat",
-    label: "WhatsApp AI Agent",
-    heading: "WhatsApp AI agent packages",
-    sub: "Your WhatsApp AI agent replies day and night. Order details reach you on time.",
-    extra:
-      "Meta message charges are separate. We tell you the amount before starting. A WhatsApp Business number in your name is required.",
-    packages: [
-      {
-        name: "Starter Reply",
-        subtitle: "Replies day and night",
-        price: "PKR 4,999",
-        period: "setup + PKR 999 / month",
-        cta: "Start with Starter Reply",
-        waLabel: "WhatsApp AI Starter Reply",
-        includes: [
-          "Instant replies 24/7",
-          "Prices, timings and location answers",
-          "Welcome message",
-          "Menu buttons for customers",
-          "Catalogue in chat",
-          "Order details sent to you",
-          "Talk to owner button",
-          "1 small update every month",
-        ],
-      },
-      {
-        name: "Business Order",
-        badge: "Recommended",
-        subtitle: "Agent takes orders",
-        price: "PKR 9,999",
-        period: "setup + PKR 1,499 / month",
-        cta: "Start with Business Order",
-        waLabel: "WhatsApp AI Business Order",
-        includes: [
-          "Everything in Starter Reply plus",
-          "Understands Roman Urdu and English",
-          "Full order taking",
-          "Bookings and appointments",
-          "Payment number shared after your approval",
-          "Customer list saved",
-          "Daily order summary sent to you",
-          "Catalogue in chat",
-          "Talk to owner option",
-          "4 small updates every month",
-        ],
-      },
-      {
-        name: "Growth",
-        subtitle: "Complete WhatsApp setup",
-        price: "PKR 19,999",
-        period: "setup + PKR 2,499 / month",
-        cta: "Start with Growth",
-        waLabel: "WhatsApp AI Growth",
-        includes: [
-          "Everything in Business Order plus",
-          "Follow up old customers",
-          "Offer messages for customers",
-          "Team inbox guidance",
-          "Monthly report",
-          "Quick changes for prices and offers",
-          "Roman Urdu and English",
-          "Orders, bookings and daily summary",
-          "Customer list saved",
-        ],
-      },
-    ],
-    note: "Meta charges a small fee per message. We tell you the real cost before we start.",
+    note: "Online store — Coming soon.",
   },
   {
     id: "social",
     icon: "megaphone",
     label: "Social Media Marketing",
     heading: "Social media marketing packages",
-    sub: "Advertisement reels and designed posts every month. We make them and post them for you.",
+    sub: "Designed posts every month. We make them and post them for you.",
     extra:
-      "Same reel goes on all your platforms. Ad budget is paid by you direct to Meta. Extra reels or posts are quoted before work starts.",
+      "Same post goes on all your platforms. Ad budget is paid by you direct to Meta. Extra posts are quoted before work starts.",
     packages: [
       {
         name: "Starter",
@@ -176,9 +105,7 @@ export const pricingGroups = [
         cta: "Start with Social Starter",
         waLabel: "Social Media Starter",
         includes: [
-          "15 pieces monthly in total",
-          "10 advertisement reels monthly",
-          "5 designed posts monthly",
+          "4 designed posts monthly",
           "2 platforms handled",
           "Captions and hashtags",
           "Profile setup fixed",
@@ -195,9 +122,7 @@ export const pricingGroups = [
         waLabel: "Social Media Business",
         includes: [
           "Everything in Starter plus",
-          "25 pieces monthly in total",
-          "15 advertisement reels monthly",
-          "10 designed posts monthly",
+          "8 designed posts monthly",
           "3 platforms handled",
           "Stories included",
           "Captions and hashtags",
@@ -215,9 +140,7 @@ export const pricingGroups = [
         waLabel: "Social Media Growth",
         includes: [
           "Everything in Business plus",
-          "35 pieces monthly in total",
-          "20 advertisement reels monthly",
-          "15 designed posts monthly",
+          "12 designed posts monthly",
           "4 platforms handled",
           "Stories included",
           "Comment reply help",
@@ -288,23 +211,6 @@ export const pricingGroups = [
           "Big work price told first",
         ],
       },
-      {
-        name: "Bundle: Shop Launch",
-        badge: "Best value",
-        subtitle: "Website plus WhatsApp agent",
-        price: "PKR 11,999",
-        period: "one-time + PKR 999 / month",
-        cta: "Order this bundle on WhatsApp",
-        waLabel: "Shop Launch Bundle",
-        wide: true,
-        includes: [
-          "Starter website worth PKR 7,999",
-          "WhatsApp Starter Reply setup worth PKR 4,999",
-          "Together PKR 11,999 instead of PKR 12,998",
-          "Customers find you on Google",
-          "Customers get replies at night too",
-        ],
-      },
     ],
     note: "Launch offer for our first few customers. Repairing and support on our own work stay free for the first month, within limits agreed in writing.",
   },
@@ -342,7 +248,7 @@ export const pricingFaqs = [
   {
     icon: "refresh",
     q: "Can I stop a social media plan at any time?",
-    a: "Before you stop, please confirm the current billing period and any work already planned, so no post or reel is left half done. We never add hidden charges.",
+    a: "Before you stop, please confirm the current billing period and any work already planned, so no post is left half done. We never add hidden charges.",
   },
   {
     icon: "help",

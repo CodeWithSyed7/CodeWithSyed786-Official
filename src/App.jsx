@@ -16,8 +16,8 @@ const Projects = lazy(() => import("./components/Projects"));
 const Services = lazy(() => import("./components/Services"));
 const Skills = lazy(() => import("./components/Skills"));
 
-// Loaded after the main page so first paint stays light: the chat
-// widget, and the resume / legal views most visitors never open.
+// Loaded after the main page so first paint stays light: the floating
+// WhatsApp button, and the resume / legal views most visitors never open.
 const ChatWidget = lazy(() => import("./components/ChatWidget"));
 const CookieConsent = lazy(() => import("./components/CookieConsent"));
 const Legal = lazy(() => import("./components/Legal"));

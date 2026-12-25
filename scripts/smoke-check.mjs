@@ -50,22 +50,20 @@ if (existsSync(assetsDir)) {
   check("PRD palette shipped", bundle.includes("#2457d6") && bundle.includes("#fafaf8"));
   check("no reference-image email", !bundle.includes("syedemanali550"));
   check("no light-theme toggle", !bundle.includes("Switch to light theme"));
-  for (const label of ["Website development packages", "PKR 7,999", "Bundle: Dukaan Launch", "Start with Business", "10 advertisement reels", "15 advertisement reels", "20 advertisement reels", "How to pay"]) {
+  for (const label of ["Website development packages", "PKR 7,999", "Up to 3 pages", "Up to 8 pages", "Start with Business", "4 designed posts monthly", "8 designed posts monthly", "12 designed posts monthly", "How to pay"]) {
     check(`pricing shipped: ${label}`, bundle.includes(label));
   }
-  check("chatbot widget shipped", bundle.includes("Emanflow Digital assistant"));
-  check("chatbot calls /api/chat", bundle.includes("/api/chat"));
+  check("whatsapp float button shipped", bundle.includes("whatsapp-float"));
+  check("no whatsapp agent service in bundle", !bundle.includes("WhatsApp AI agent packages"));
   check("no API key in browser bundle", !/gsk_[A-Za-z0-9]|nvapi-[A-Za-z0-9]/.test(bundle));
 }
 
-// Chatbot serverless function: exists, reads key from env only, has fallback.
+// Retired chatbot endpoint: exists only to answer old cached pages.
 const chatApi = existsSync(join(root, "api", "chat.js"))
   ? readFileSync(join(root, "api", "chat.js"), "utf8")
   : "";
 check("api/chat.js exists", chatApi.length > 0);
-check("chat api reads GROQ_API_KEY from env", chatApi.includes("process.env.GROQ_API_KEY"));
-check("chat api has built-in fallback answers", chatApi.includes("fallbackAnswer"));
-check("chat api has rate limiting", chatApi.includes("rateLimited"));
+check("chat api is retired (410 moved to WhatsApp)", chatApi.includes("410") && chatApi.includes("WhatsApp"));
 check("no hard-coded key in chat api", !/gsk_[A-Za-z0-9]|nvapi-[A-Za-z0-9]/.test(chatApi));
 const vercelJson = readFileSync(join(root, "vercel.json"), "utf8");
 check("vercel rewrite only serves app shell at /", vercelJson.includes('"source": "/"'));

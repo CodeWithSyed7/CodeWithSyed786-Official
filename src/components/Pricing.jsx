@@ -48,18 +48,6 @@ const TRUST_POINTS = [
 
 export default function Pricing() {
   const [active, setActive] = useState(pricingGroups[0].id);
-  const repairGroup = pricingGroups.find((group) => group.id === "repair");
-  const bundle = repairGroup.packages.find((pkg) => pkg.wide);
-
-  const showBundle = () => {
-    setActive("repair");
-    requestAnimationFrame(() => {
-      document
-        .getElementById("pricing-bundle-card")
-        ?.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-  };
-
   return (
     <section className="section pricing-section" id="pricing" aria-labelledby="pricing-heading">
       <div className="container">
@@ -72,7 +60,7 @@ export default function Pricing() {
               Clear prices. <span className="pricing-accent">No surprises.</span>
             </h2>
             <p>
-              Website development, WhatsApp AI agents and social media marketing in Pakistan.
+              Website development and social media marketing in Pakistan.
               <br />
               Start small. Check our work first. Then grow with us.
             </p>
@@ -93,29 +81,6 @@ export default function Pricing() {
               </li>
             ))}
           </ul>
-        </Reveal>
-
-        <Reveal>
-          <div className="pricing-offer" role="note">
-            <span className="pricing-offer-icon" aria-hidden="true">
-              <UiIcon name="shield" size={22} />
-            </span>
-            <div className="pricing-offer-text">
-              <strong>Special offer. Shop Launch Bundle.</strong>
-              <span>
-                Starter website plus WhatsApp agent for PKR 11,999 and PKR 999 / month.
-                Customers find your shop on Google. They get replies at night too.
-              </span>
-            </div>
-            <span className="pricing-offer-actions">
-              <a href={whatsappLink(bundle)} target="_blank" rel="noopener noreferrer">
-                Order this bundle on WhatsApp
-              </a>
-              <button type="button" onClick={showBundle}>
-                See bundle details <span aria-hidden="true">→</span>
-              </button>
-            </span>
-          </div>
         </Reveal>
 
         <div className="pricing-tabs" role="tablist" aria-label="Package categories">

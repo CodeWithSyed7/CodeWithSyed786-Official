@@ -70,7 +70,7 @@ export default function Faq() {
             </h2>
             <p className="faq-lede">
               Emanflow Digital is a Pakistan-based web studio founded by Syed Eman Ali Shah
-              (CodeWithSyed786), helping small businesses build websites, WhatsApp AI agents and
+              (CodeWithSyed786), helping small businesses build websites and
               social media marketing solutions that create real impact.
             </p>
           </div>
