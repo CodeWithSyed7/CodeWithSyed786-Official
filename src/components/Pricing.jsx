@@ -189,7 +189,7 @@ export default function Pricing() {
                         Extra page <strong>PKR 999</strong>
                       </li>
                       <li>
-                        Database for Business <strong>PKR 4,999</strong>
+                        Database for Business — <strong>Coming soon</strong>
                       </li>
                       <li>
                         Care Plan <strong>PKR 999 / month</strong>
@@ -217,8 +217,7 @@ export default function Pricing() {
               </span>
               {group.id === "website" ? (
                 <p>
-                  Online store starts from <strong>PKR 24,999</strong>
-                  <span>after we agree the full scope in writing.</span>
+                  Online store — <strong>Coming soon</strong>
                 </p>
               ) : (
                 <p>{group.note}</p>

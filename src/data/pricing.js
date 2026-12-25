@@ -12,7 +12,7 @@ export const pricingGroups = [
     heading: "Website development packages",
     sub: "Fast, secure and mobile-first websites that bring customers to your business.",
     extra:
-      "Extra page PKR 999. Database for Business PKR 4,999. Care Plan PKR 999 / month. Domain and hosting cost extra. We tell you the price first. Domain stays in your name.",
+      "Extra page PKR 999. Database for Business — Coming soon. Care Plan PKR 999 / month. Domain and hosting cost extra. We tell you the price first. Domain stays in your name.",
     packages: [
       {
         name: "Starter",
