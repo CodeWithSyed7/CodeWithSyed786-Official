@@ -208,7 +208,7 @@ export const services = [
       "Website maintenance",
     ],
     limits:
-      "Online stores and large custom systems are quoted separately.",
+      "Online store — Coming soon. Large custom systems are quoted separately.",
     workflow: "We agree the pages and price first, you approve the design, then the site is built and launched.",
   },
   {
