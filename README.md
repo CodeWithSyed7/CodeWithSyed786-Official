@@ -1,5 +1,7 @@
 # Emanflow Digital — Portfolio of Syed Eman (CodeWithSyed786)
 
+
+
 **Emanflow Digital** is a Pakistan-based web studio founded by
 **Syed Eman Ali Shah**, known online as **CodeWithSyed786**. It builds
 modern websites, WhatsApp AI agents and social media marketing for small
@@ -152,3 +154,4 @@ a letter fallback if a logo fails to load.
 ---
 
 © Syed Eman Ali Shah. All rights reserved.
+![Portfolio desktop screenshot](portfolio-desktop.png)
