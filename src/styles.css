@@ -26,7 +26,7 @@
   --error: #c92a2a;
   --success: #0e7a3e; /* contrast on white 4.3:1 -> 5.42:1 */
   --whatsapp: #0e7a3e;
-  --whatsapp-hover: #17a857;
+  --whatsapp-hover: #0b6b34; /* white text contrast 3.1:1 -> 6.63:1 (WCAG AA) */
   --success-bg: rgba(18, 140, 75, 0.10);
   /* Same palette as rgb channels, for scrims/shadows with opacity.
      Change a colour above AND its channel line below together. */
@@ -4360,3 +4360,16 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.35rem); }
 
 /* Reserved space while a lazy section chunk loads (CLS guard). */
 .section-fallback { width: 100%; }
+
+/* Link accessibility: links inside text are underlined, not colour-only. */
+p a, li a, .form-note a { text-decoration: underline; text-underline-offset: 3px; }
+.btn, .skip-link { text-decoration: none; }
+
+/* Accessibility contrast (PageSpeed): small blue text on light ground
+   was #1677ff at 4.1:1; #0b5ed7 is 5.84:1 on white. Navy header keeps
+   the brighter blue, which passes there (4.59:1). Button gradient top
+   #2b8bff gave white text 3.37:1; #0f66e0 gives 5.25:1. */
+.hero-open-pill strong, .hero-trust-icon, .hero-btn-secondary svg { color: #0b5ed7; }
+.hero-btn-primary, .header-cta, .mobile-nav .mobile-cta {
+  background: linear-gradient(180deg, #0f66e0, var(--ref-blue-deep));
+}
