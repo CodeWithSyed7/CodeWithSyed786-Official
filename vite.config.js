@@ -5,6 +5,8 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   build: {
+    target: "es2020",
+    modulePreload: { polyfill: false },
     outDir: "dist",
     sourcemap: false,
     // The whole app is one small page; a single bundle keeps requests minimal.
