@@ -74,7 +74,7 @@ export const faqs = [
   {
     question: "What is Emanflow Digital?",
     answer:
-      "Emanflow Digital is a Pakistan-based web studio founded by Syed Eman Ali Shah, known online as CodeWithSyed786. It builds modern websites, WhatsApp AI agents and social media marketing for small businesses, shops and clinics.",
+      "Emanflow Digital is a Pakistan-based web studio founded by Syed Eman Ali Shah, known online as CodeWithSyed786. It builds modern websites and social media marketing for small businesses, shops and clinics.",
   },
   {
     question: "Who is Syed Eman Ali Shah (CodeWithSyed786)?",
@@ -84,7 +84,7 @@ export const faqs = [
   {
     question: "What services does Emanflow Digital offer?",
     answer:
-      "Emanflow Digital offers website development as its main service, plus WhatsApp AI agents that answer customer messages, and social media marketing and advertising for businesses.",
+      "Emanflow Digital offers website development as its main service, plus social media marketing and advertising for businesses.",
   },
   {
     question: "How can I get a website made by Emanflow Digital?",
@@ -109,12 +109,12 @@ export const faqs = [
   {
     question: "How many revisions are included?",
     answer:
-      "Starter includes 1 free revision, Business 2 and Premium 3, for small changes after delivery. Bigger changes are quoted before work starts.",
+      "Starter includes 1 free revision, Business 2 and Custom 3, for small changes after delivery. Bigger changes are quoted before work starts.",
   },
   {
     question: "What extra costs can there be?",
     answer:
-      "Domain and hosting at actual cost, Meta message fees for WhatsApp AI, and ad budget paid directly to Meta. Every extra cost is told before you pay.",
+      "Domain and hosting at actual cost, and ad budget paid directly to Meta. Every extra cost is told before you pay.",
   },
   {
     question: "Can you repair my existing website?",
@@ -129,7 +129,7 @@ export const faqs = [
   {
     question: "Where is Emanflow Digital based?",
     answer:
-      "Emanflow Digital is based in Jhelum, Pakistan and works with businesses online, so clients anywhere in Pakistan can order a website, a WhatsApp AI agent or social media marketing.",
+      "Emanflow Digital is based in Jhelum, Pakistan and works with businesses online, so clients anywhere in Pakistan can order a website or social media marketing.",
   },
 ];
 
@@ -208,23 +208,8 @@ export const services = [
       "Website maintenance",
     ],
     limits:
-      "Online stores and large custom systems are quoted separately.",
+      "Online store — Coming soon. Large custom systems are quoted separately.",
     workflow: "We agree the pages and price first, you approve the design, then the site is built and launched.",
-  },
-  {
-    title: "WhatsApp AI Solutions",
-    status: "AI Offering",
-    description:
-      "A WhatsApp AI agent that answers questions and handles requests, with a person stepping in when needed.",
-    includes: [
-      "Custom answers in Urdu and English",
-      "FAQ for price, timing and location",
-      "Order / inquiry handling in chat",
-      "Human handover when needed",
-    ],
-    limits:
-      "Meta charges a small fee per message at actual cost. I don't control their pricing, and the agent only answers from information you approve.",
-    workflow: "We write your answers, test the chat with real questions and connect it to your number.",
   },
   {
     title: "Social Media Creative Services",
@@ -360,7 +345,7 @@ export const journey = [
     icon: "target",
     tag: "Build · Debug · Improve",
     description:
-      "Strengthening React and JavaScript, learning TypeScript, and building websites, WhatsApp AI agents and social media marketing skills.",
+      "Strengthening React and JavaScript, learning TypeScript, and building websites and social media marketing skills.",
   },
 ];
 

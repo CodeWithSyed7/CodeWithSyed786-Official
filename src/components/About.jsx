@@ -161,7 +161,7 @@ export default function About() {
               </p>
               <p className="about-ref-sub">
                 I&rsquo;m a 3rd-year CIT student and web developer in
-                Pakistan. I build websites, WhatsApp AI agents and practical
+                Pakistan. I build websites and practical
                 digital solutions for small businesses.
               </p>
 

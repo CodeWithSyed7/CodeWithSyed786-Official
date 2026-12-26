@@ -4,7 +4,7 @@
 
 **Emanflow Digital** is a Pakistan-based web studio founded by
 **Syed Eman Ali Shah**, known online as **CodeWithSyed786**. It builds
-modern websites, WhatsApp AI agents and social media marketing for small
+modern websites and social media marketing for small
 businesses, shops and clinics. Syed Eman is a website developer and
 3rd-year Computer Information Technology student in Pakistan.
 

@@ -7,11 +7,11 @@ import "./services.css";
 /**
  * Services, recreated from the owner's reference design: three light,
  * honest service cards (website development is the core offering, plus
- * WhatsApp AI agents and social media creative services), each with
+ * social media creative services), each with
  * features, how it works, honest limits and real pricing/contact links,
  * followed by a compact trust strip. No guaranteed-growth claims.
  */
-const serviceIcons = ["globe", "chat", "megaphone"];
+const serviceIcons = ["globe", "megaphone"];
 const workflowIcons = ["wrench", "code", "sparkles"];
 
 const trustItems = [

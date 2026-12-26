@@ -2523,7 +2523,7 @@ ol {
 .faq-item summary { cursor: pointer; font-weight: 650; color: var(--ink); }
 .faq-item p { margin: .6rem 0 0; color: var(--muted, #565d66); line-height: 1.65; }
 
-/* Website chatbot widget (bottom-right) */
+/* Floating WhatsApp button (bottom-right) */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .chat-widget { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: .7rem; }
 .chat-toggle { min-width: 64px; min-height: 52px; padding: 0 1.1rem; border: 1px solid var(--border); border-radius: 999px; background: linear-gradient(180deg, var(--accent-bright), var(--accent)); color: #fff; font: inherit; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-btn); }
@@ -4373,3 +4373,7 @@ p a, li a, .form-note a { text-decoration: underline; text-underline-offset: 3px
 .hero-btn-primary, .header-cta, .mobile-nav .mobile-cta {
   background: linear-gradient(180deg, #0f66e0, var(--ref-blue-deep));
 }
+
+/* Floating WhatsApp button (replaced chat widget) */
+.whatsapp-float { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; background: var(--whatsapp); border-color: transparent; }
+.whatsapp-float:hover { background: var(--whatsapp-hover); filter: none; }

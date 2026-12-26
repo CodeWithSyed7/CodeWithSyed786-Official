@@ -29,7 +29,7 @@ export default function Resume() {
           <header className="cv-head">
             <h2 id="resume-heading">{profile.name}</h2>
             <p className="cv-role">
-              Website Developer · WhatsApp AI Agents · Social Media Marketing
+              Website Developer · Social Media Marketing
             </p>
             <p className="cv-contact">
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
