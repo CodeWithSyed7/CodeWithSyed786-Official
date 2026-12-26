@@ -88,8 +88,44 @@ const SOCIAL_PATHS = {
 };
 
 export function SocialIcon({ label, size = 20 }) {
+  // TikTok / Threads have no fill path above; draw them as clean stroke
+  // SVGs so the footer never shows a blank circle (bug fix 2026-12-26).
+  if (label === "TikTok" || label === "Threads") {
+    const common = {
+      width: size,
+      height: size,
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: 2,
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      "aria-hidden": true,
+      focusable: false,
+    };
+    if (label === "TikTok") {
+      return (
+        <svg {...common}>
+          <path d="M9 12.5a4 4 0 1 0 4 4V4.2c.5 2.6 2.3 4.4 5 5" />
+        </svg>
+      );
+    }
+    return (
+      <svg {...common}>
+        <path d="M20.4 12a8.4 8.4 0 1 1-2.5-6" />
+        <path d="M15.9 10.1c-.7-1-2-1.5-3.3-1.2-2 .4-3.2 2.1-2.9 4 .3 1.8 1.8 2.8 3.4 2.5 1.6-.3 2.5-1.7 2.3-3.2-.1-1.3-1-2.1-2.2-2-1 .1-1.8 1-1.7 2.1" />
+      </svg>
+    );
+  }
   const path = SOCIAL_PATHS[label];
-  if (!path) return null;
+  if (!path) {
+    // Never render a blank social circle: fall back to the initial.
+    return (
+      <span aria-hidden="true" style={{ fontSize: size * 0.72, fontWeight: 800, lineHeight: 1 }}>
+        {label.slice(0, 1)}
+      </span>
+    );
+  }
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
       <path d={path} />
