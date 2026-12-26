@@ -1,0 +1,142 @@
+/* Portfolio fix (2026-12-26, Mahnoor quality notes):
+   - Gradient "AI look" removed: flat solid colours, one blue accent.
+   - Mobile photo + text fixed: portrait, founder card and signature
+     stay inside the frame; headline/copy/trust rows never squeeze.
+   - Footer social icons always visible (TikTok/Threads drawn in
+     icons.jsx); circles sized for touch.
+   Loaded after styles.css from main.jsx so these rules win. */
+
+.hero-ref {
+  background: #f7f9fc;
+}
+.hero-ref::before,
+.hero-ref::after {
+  background-image: none;
+}
+.hero-ref-blue {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: #0b5ce6;
+  -webkit-text-fill-color: currentColor;
+}
+.hero-btn-primary,
+.header-cta,
+.mobile-nav .mobile-cta,
+.btn-primary,
+.primary-nav a[data-active="true"],
+.mobile-nav a[data-active="true"],
+.status-pill,
+.journey-marker,
+.pricing-tab.is-active,
+.chat-toggle:not(.whatsapp-float) {
+  background: #0b5ce6;
+  box-shadow: 0 10px 24px rgba(11, 92, 230, 0.22);
+}
+.hero-btn-primary:hover,
+.btn-primary:hover {
+  background: #0a4fd0;
+}
+.hero-ref-blob {
+  background: #102a5c;
+}
+.hero-founder-card {
+  background: #101c33;
+  right: 0.75rem;
+  max-width: calc(100% - 1.5rem);
+}
+.hero-tech-strip {
+  background: #101c33;
+}
+.section-alt {
+  background: #f4f8ff;
+}
+.eyebrow-dash {
+  background: #0b5ce6;
+}
+.site-footer {
+  background: #ffffff;
+}
+.footer-brand .social-row a,
+.social-row a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #ffffff;
+  border: 1.5px solid #d7e1ef;
+  color: #101c33;
+}
+.social-row a:hover {
+  border-color: #0b5ce6;
+  color: #0b5ce6;
+}
+.social-row a svg {
+  display: block;
+  flex: 0 0 auto;
+}
+
+/* Portrait block: card + signature inside the frame on every width. */
+.hero-ref-portrait {
+  max-width: 100%;
+}
+.hero-ref-photo img {
+  object-position: center top;
+}
+.hero-signature {
+  right: 0.75rem;
+  bottom: 0.35rem;
+  max-width: calc(100% - 1.5rem);
+  white-space: nowrap;
+}
+
+@media (max-width: 47.99rem) {
+  .hero-ref-grid {
+    gap: 1.6rem;
+  }
+  .hero-ref-headline {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .hero-ref-copy {
+    max-width: 34rem;
+  }
+  .hero-trust {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+  .hero-ref-portrait {
+    width: min(360px, 88vw);
+    margin-inline: auto;
+    padding-bottom: 2.9rem;
+  }
+  .hero-ref-photo {
+    aspect-ratio: 4 / 4.2;
+  }
+  .hero-founder-card {
+    right: 0.6rem;
+    left: auto;
+    bottom: 3.4rem;
+    min-width: 0;
+    padding: 0.85rem 1.05rem;
+  }
+  .hero-founder-card strong {
+    font-size: 1.12rem;
+  }
+  .hero-signature {
+    font-size: 1.55rem;
+    right: 0.6rem;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-brand .social-row {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-row a:hover {
+    transform: none;
+  }
+}

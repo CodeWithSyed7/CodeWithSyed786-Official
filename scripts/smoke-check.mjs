@@ -69,6 +69,30 @@ check(
   "floating whatsapp prefill is exactly WEBSITE",
   chatWidget.includes('encodeURIComponent("WEBSITE")'),
 );
+check(
+  "floating whatsapp uses the real WhatsApp SVG icon",
+  chatWidget.includes('<SocialIcon label="WhatsApp"'),
+);
+const whatsappCss = existsSync(join(root, "src", "components", "whatsapp-float.css"))
+  ? readFileSync(join(root, "src", "components", "whatsapp-float.css"), "utf8")
+  : "";
+check("whatsapp float sits right-middle, not bottom", whatsappCss.includes("top: 50%") && whatsappCss.includes("bottom: auto"));
+check("whatsapp float respects reduced motion", whatsappCss.includes("prefers-reduced-motion"));
+
+
+// Portfolio fix (2026-12-26): footer icons never blank, flat look, mobile.
+const iconsJsx = existsSync(join(root, "src", "components", "icons.jsx"))
+  ? readFileSync(join(root, "src", "components", "icons.jsx"), "utf8")
+  : "";
+check("TikTok footer icon drawn (not blank)", iconsJsx.includes('label === "TikTok"'));
+check("Threads footer icon drawn (not blank)", iconsJsx.includes('label === "Threads"'));
+check("social icon never returns blank null", !iconsJsx.includes("if (!path) return null"));
+const fixCss = existsSync(join(root, "src", "portfolio-fix.css"))
+  ? readFileSync(join(root, "src", "portfolio-fix.css"), "utf8")
+  : "";
+check("portfolio flat look shipped (no gradient headline)", fixCss.includes(".hero-ref-blue") && fixCss.includes("background: none"));
+check("mobile portrait/text fix shipped", fixCss.includes("@media (max-width: 47.99rem)") && fixCss.includes(".hero-founder-card"));
+check("whatsapp float solid colour (no gradient)", whatsappCss.includes("background: #128c4b"));
 
 // Retired chatbot endpoint: exists only to answer old cached pages.
 const chatApi = existsSync(join(root, "api", "chat.js"))
