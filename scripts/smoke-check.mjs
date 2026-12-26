@@ -69,6 +69,15 @@ check(
   "floating whatsapp prefill is exactly WEBSITE",
   chatWidget.includes('encodeURIComponent("WEBSITE")'),
 );
+check(
+  "floating whatsapp uses the real WhatsApp SVG icon",
+  chatWidget.includes('<SocialIcon label="WhatsApp"'),
+);
+const whatsappCss = existsSync(join(root, "src", "components", "whatsapp-float.css"))
+  ? readFileSync(join(root, "src", "components", "whatsapp-float.css"), "utf8")
+  : "";
+check("whatsapp float sits right-middle, not bottom", whatsappCss.includes("top: 50%") && whatsappCss.includes("bottom: auto"));
+check("whatsapp float respects reduced motion", whatsappCss.includes("prefers-reduced-motion"));
 
 // Retired chatbot endpoint: exists only to answer old cached pages.
 const chatApi = existsSync(join(root, "api", "chat.js"))
