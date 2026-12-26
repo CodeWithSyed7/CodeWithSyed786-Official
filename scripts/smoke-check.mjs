@@ -54,9 +54,21 @@ if (existsSync(assetsDir)) {
     check(`pricing shipped: ${label}`, bundle.includes(label));
   }
   check("whatsapp float button shipped", bundle.includes("whatsapp-float"));
+  check("coming soon services shipped", bundle.includes("Coming soon"));
+  check("no database price in bundle", !bundle.includes("Database for Business PKR"));
+  check("no online store price in bundle", !bundle.includes("Online store starts from"));
   check("no whatsapp agent service in bundle", !bundle.includes("WhatsApp AI agent packages"));
   check("no API key in browser bundle", !/gsk_[A-Za-z0-9]|nvapi-[A-Za-z0-9]/.test(bundle));
 }
+
+// Floating WhatsApp button: prefilled text must stay exactly "WEBSITE".
+const chatWidget = existsSync(join(root, "src", "components", "ChatWidget.jsx"))
+  ? readFileSync(join(root, "src", "components", "ChatWidget.jsx"), "utf8")
+  : "";
+check(
+  "floating whatsapp prefill is exactly WEBSITE",
+  chatWidget.includes('encodeURIComponent("WEBSITE")'),
+);
 
 // Retired chatbot endpoint: exists only to answer old cached pages.
 const chatApi = existsSync(join(root, "api", "chat.js"))
