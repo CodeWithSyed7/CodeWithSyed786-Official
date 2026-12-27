@@ -15,9 +15,16 @@ button{padding:12px 18px;border:0;border-radius:14px;background:var(--ink);color
 button:hover{background:#1c1c1e}
 button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
 #langBtn{background:#fff;color:var(--ink);border:1px solid var(--line);padding:10px 14px}
-.saved{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.saved{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;min-height:36px}
 .saved button{background:#fff;color:var(--ink);border:1px solid var(--line);padding:7px 12px;font-size:14px}
-#msg{margin:16px 0;color:var(--muted)}
+#msg{margin:16px 0;color:var(--muted);min-height:24px}
+/* CLS fix: result card ki jagah data aane se pehle reserve rakho,
+   taake compare/footer neeche na dhakelay jayein. Heights card ke
+   asal layout (hero + faisla + hourly + days + actions) ke mutabiq hain. */
+#result{min-height:760px}
+#result:empty{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-top:20px}
+#compareResult{min-height:0}
+#updated{display:inline-block;min-height:1.2em}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:20px}
 .hero{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
 .temp{font-size:64px;font-weight:800;line-height:1}
@@ -39,5 +46,8 @@ button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 footer{margin-top:28px;color:var(--muted);font-size:14px}
 footer a{color:var(--accent)}
+@media (max-width:900px){#result{min-height:920px}}
+@media (max-width:640px){#result{min-height:1160px}}
 @media (max-width:560px){h1{font-size:28px}.temp{font-size:52px}.hourly{grid-template-columns:repeat(6,1fr)}.compare-grid{grid-template-columns:1fr}.card{padding:16px}}
+@media (max-width:415px){#result{min-height:1620px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
