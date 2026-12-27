@@ -1,21 +1,47 @@
 <!doctype html>
-<html lang="en">
+<html lang="ur">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weather App — CodeWithSyed786</title>
+<title>Mausam Faisla — Weather App by Emanflow Digital</title>
+<meta name="description" content="Pakistan ke liye mausam ka seedha faisla: bike/safar, kapray, AC load aur bahir ke kaam ka behtareen time. Data: Open-Meteo.">
 <link rel="stylesheet" href="weather.css">
 </head>
 <body>
 <main>
-  <h1>Weather App</h1>
-  <p class="sub">Live weather for any city — by CodeWithSyed786. Data: Open-Meteo (free).</p>
-  <form id="form">
-    <input id="city" placeholder="Type a city, e.g. Lahore" required maxlength="80">
-    <button type="submit">Search</button>
+  <header class="top">
+    <div>
+      <p class="brand">Emanflow Digital</p>
+      <h1 id="title">Mausam Faisla</h1>
+      <p class="sub" id="subtitle">Sirf temperature nahi — aaj ka faisla bhi. Andaza hai, guarantee nahi.</p>
+    </div>
+    <button id="langBtn" type="button" aria-label="Language toggle">English</button>
+  </header>
+
+  <form id="form" class="search">
+    <label class="sr" for="city">Shehar</label>
+    <input id="city" placeholder="Shehar likhein, maslan Jhelum" required maxlength="80" autocomplete="off">
+    <button type="submit" id="searchBtn">Dekhein</button>
   </form>
-  <p id="msg">Loading Lahore weather…</p>
+  <div id="saved" class="saved" role="group" aria-label="Saved cities"></div>
+
+  <p id="msg" role="status">Jhelum ka mausam load ho raha hai…</p>
   <div id="result"></div>
+
+  <section class="card compare-card">
+    <h2 id="compareTitle">Do shehar compare</h2>
+    <form id="compareForm" class="search">
+      <label class="sr" for="city2">Doosra shehar</label>
+      <input id="city2" placeholder="Doosra shehar, maslan Lahore" maxlength="80" autocomplete="off">
+      <button type="submit" id="compareBtn">Compare</button>
+    </form>
+    <div id="compareResult"></div>
+  </section>
+
+  <footer>
+    <p>Weather data: <a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a> · <span id="updated"></span></p>
+    <p><a href="/">Emanflow Digital portfolio</a></p>
+  </footer>
 </main>
 <script src="weather.js"></script>
 </body>
