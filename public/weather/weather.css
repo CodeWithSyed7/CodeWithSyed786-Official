@@ -1,16 +1,43 @@
-
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: 'Plus Jakarta Sans', system-ui, Arial, sans-serif; background:#fbfbfa; color:#0b0b0c; }
-  main { max-width: 640px; margin: 0 auto; padding: 32px 16px 48px; }
-  h1 { font-size: 28px; margin: 0 0 4px; }
-  .sub { color:#565d66; margin:0 0 24px; }
-  form { display:flex; gap:8px; }
-  input { flex:1; padding:12px 14px; border-radius:14px; border:1px solid #e4e4e0; background:#ffffff; color:#0b0b0c; font-size:16px; }
-  button { padding:12px 20px; border:0; border-radius:14px; background:#0b0b0c; color:#fff; font-size:16px; cursor:pointer; }
-  button:hover { background:#1c1c1e; }
-  .card { background:#ffffff; border:1px solid #e4e4e0; border-radius:22px; padding:20px; margin-top:20px; }
-  .temp { font-size:56px; font-weight:700; }
-  .muted { color:#565d66; }
-  .days { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:10px; margin-top:14px; }
-  .day { background:#ffffff; border:1px solid #e4e4e0; border-radius:14px; padding:12px; text-align:center; }
-  #msg { margin-top:16px; color:#565d66; }
+*{box-sizing:border-box}
+:root{--ink:#0b0b0c;--muted:#565d66;--line:#e4e4e0;--bg:#fbfbfa;--card:#fff;--accent:#0b5ed7;--warn:#b45309;--bad:#b91c1c;--good:#0e7a3e}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:28px 16px 48px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.brand{margin:0;color:var(--accent);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:12px}
+h1{font-size:34px;margin:4px 0}
+h2{font-size:20px;margin:0 0 14px}
+.sub,.muted{color:var(--muted)}
+.sub{margin:0 0 20px}
+.sr{position:absolute;left:-9999px}
+.search{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1 1 220px;min-width:0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:16px}
+button{padding:12px 18px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:16px;cursor:pointer}
+button:hover{background:#1c1c1e}
+button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+#langBtn{background:#fff;color:var(--ink);border:1px solid var(--line);padding:10px 14px}
+.saved{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.saved button{background:#fff;color:var(--ink);border:1px solid var(--line);padding:7px 12px;font-size:14px}
+#msg{margin:16px 0;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:20px}
+.hero{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.temp{font-size:64px;font-weight:800;line-height:1}
+.place{font-size:20px;font-weight:700}
+.faisla{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.decision{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff}
+.decision h3{margin:0 0 6px;font-size:15px}
+.label{font-weight:800}
+.label.good{color:var(--good)}.label.warn{color:var(--warn)}.label.bad{color:var(--bad)}
+.decision p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.hourly{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:14px}
+.hour{border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:12px;background:#fff}
+.hour.rain{background:#dbeafe;border-color:#93c5fd}
+.hour strong{display:block;font-size:13px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:14px}
+.day{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.actions a{display:inline-block;padding:12px 18px;border-radius:14px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+footer{margin-top:28px;color:var(--muted);font-size:14px}
+footer a{color:var(--accent)}
+@media (max-width:560px){h1{font-size:28px}.temp{font-size:52px}.hourly{grid-template-columns:repeat(6,1fr)}.compare-grid{grid-template-columns:1fr}.card{padding:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
