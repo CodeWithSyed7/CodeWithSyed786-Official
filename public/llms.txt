@@ -1,21 +1,30 @@
-# Emanflow Digital
+# Emanflow Digital Jhelum
 
-> Emanflow Digital is a Pakistan-based web studio founded by Syed Eman Ali Shah, known online as CodeWithSyed786. It builds modern websites and social media marketing for small businesses, shops and clinics.
+> Emanflow Digital Jhelum is a web studio in Jhelum, Pakistan, founded by Syed Eman Ali Shah. It builds websites for small businesses, shops and clinics, with clear PKR packages and a WhatsApp contact button.
 
 ## About
 
+- One name everywhere: Emanflow Digital Jhelum.
 - Founder: Syed Eman Ali Shah (Syed Eman), website developer and 3rd-year Computer Information Technology student in Jhelum, Pakistan.
 - Personal brand / handle: CodeWithSyed786 on Instagram, YouTube, Facebook, TikTok, Threads and LinkedIn; CodeWithSyed7 on GitHub.
-- Main service: Website Development in Pakistan from PKR 7,999. Also: Social Media Marketing from PKR 1,999 a month with designed posts, and Website Repairing check-up for PKR 999.
 - Pricing: https://codewithsyed786-official.vercel.app/#pricing
 - Portfolio: https://codewithsyed786-official.vercel.app/
-- Contact: WhatsApp via the portfolio contact section, or email sg541914@gmail.com.
+- Contact: WhatsApp, write WEBSITE. Or email sg541914@gmail.com.
 
 ## Key facts
 
-- Emanflow Digital helps business owners who want a website made, faster WhatsApp replies to customers, and social media marketing that brings enquiries.
+- Website Starter: PKR 7,999, up to 3 pages. Business: PKR 14,999, up to 5 pages. Custom: PKR 24,999, up to 8 pages.
+- Social media posts: PKR 1,999 / 3,999 / 5,999 per month for 4 / 8 / 12 posts.
+- Domain and hosting cost extra; domain stays in the customer name.
+- Database, update-prices and online store are Coming soon, with no price or order button.
+- No guarantee of sales, followers or search rankings.
 - Working projects shown on the portfolio include Eman AI, a client portfolio for Dr. Kinza Saleem, and a live Weather App.
-- Honest positioning: a developing developer; only working projects are listed, with truthful status labels.
+
+## Jhelum pages
+
+- Web developer in Jhelum: https://codewithsyed786-official.vercel.app/jhelum-web-developer/
+- Website price in Jhelum: https://codewithsyed786-official.vercel.app/website-price-jhelum/
+- Small business website in Jhelum: https://codewithsyed786-official.vercel.app/small-business-website-jhelum/
 
 ## Links
 
