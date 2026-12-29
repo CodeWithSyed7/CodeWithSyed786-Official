@@ -32,36 +32,36 @@ export const profile = {
 };
 
 export const socials = [
-  { label: "GitHub", href: "https://github.com/CodeWithSyed7", handle: "CodeWithSyed7" },
+  { label: "GitHub", href: "https://github.com/emanflowdigital", handle: "emanflowdigital" },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/CodeWithSyed786",
-    handle: "CodeWithSyed786",
+    href: "https://www.linkedin.com/in/emanflowdigital",
+    handle: "emanflowdigital",
   },
   {
     label: "Facebook",
-    href: "https://www.facebook.com/CodeWithSyed786",
-    handle: "CodeWithSyed786",
+    href: "https://www.facebook.com/emanflow.digital",
+    handle: "emanflow.digital",
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/CodeWithSyed786",
-    handle: "CodeWithSyed786",
+    href: "https://www.instagram.com/emanflow.digital",
+    handle: "emanflow.digital",
   },
   {
     label: "YouTube",
-    href: "https://www.youtube.com/@CodeWithSyed786",
-    handle: "@CodeWithSyed786",
+    href: "https://www.youtube.com/@emanflow.digital",
+    handle: "@emanflow.digital",
   },
   {
     label: "TikTok",
-    href: "https://www.tiktok.com/@CodeWithSyed786",
-    handle: "@CodeWithSyed786",
+    href: "https://www.tiktok.com/@emanflow.digital",
+    handle: "@emanflow.digital",
   },
   {
     label: "Threads",
-    href: "https://www.threads.net/@CodeWithSyed786",
-    handle: "@CodeWithSyed786",
+    href: "https://www.threads.net/@emanflow.digital",
+    handle: "@emanflow.digital",
   },
 ];
 
@@ -79,7 +79,7 @@ export const faqs = [
   {
     question: "Who is Syed Eman Ali Shah (CodeWithSyed786)?",
     answer:
-      "Syed Eman Ali Shah is a website developer and 3rd-year Computer Information Technology student in Pakistan. He is the founder of Emanflow Digital and posts as CodeWithSyed786 on Instagram, YouTube, Facebook, TikTok, Threads, LinkedIn and GitHub.",
+      "Syed Eman Ali Shah is a website developer and 3rd-year Computer Information Technology student in Pakistan. He is the founder of Emanflow Digital and posts as emanflow.digital on Instagram, YouTube, Facebook, TikTok and Threads, and as emanflowdigital on LinkedIn and GitHub.",
   },
   {
     question: "What services does Emanflow Digital offer?",
