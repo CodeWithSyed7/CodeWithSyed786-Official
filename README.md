@@ -38,10 +38,13 @@ npm run preview    # preview the production build locally
 npm run smoke      # sanity-check dist/ output (title, meta, assets)
 ```
 
-No environment variables are required. There is no backend: the contact
-form composes a message and opens WhatsApp or the visitor's email app
-with it prefilled (the visitor presses send there), and project cover
-uploads are saved in the visitor's own browser — see below.
+The contact form posts to `api/contact.js`, a Vercel function that
+sends email server-side through Resend (see
+`docs/CONTACT-FORM-SETUP.md` for the required environment variables;
+without them the form fails honestly and WhatsApp still works).
+WhatsApp opens with the message prefilled (the visitor presses send
+there), and project cover uploads are saved in the visitor's own
+browser — see below.
 
 ## Structure
 
@@ -99,8 +102,8 @@ component changes.
   no animation libraries.
 - Honest positioning only: no invented experience, statistics,
   testimonials, project features or links. Concepts are labelled concepts.
-- No floating assistant/voice UI. No fake contact form (it opens
-  WhatsApp/email with the message prefilled and says so).
+- No floating assistant/voice UI. No fake contact form (email success
+  is shown only after the provider accepts; WhatsApp opens prefilled).
 - Accessible anchor navigation, visible focus, reduced-motion support.
 
 ## Content-verification TODOs
@@ -111,8 +114,8 @@ See `docs/REBUILD-NOTES.md` for the full list. In short, before production:
    the older `code-with-syed.vercel.app` referenced by the old bundle).
 2. Verify status and add real links for ARVIONEX, Hospital Connect, JARVIS,
    Eman AI and AstraFlow AI when they exist.
-3. The contact form opens WhatsApp/email with a prefilled message (no
-   backend). Decide later whether a real form service is wanted.
+3. The contact form sends email through Resend via `api/contact.js`
+   once the owner env vars in `docs/CONTACT-FORM-SETUP.md` are set.
 4. Decide the fate of the old root `resume.html` (see rebuild notes — the
    new Resume section stands alone and prints to PDF).
 

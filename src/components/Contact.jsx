@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { profile, socials } from "../data/content";
 import Reveal from "./Reveal";
 import { SocialIcon, UiIcon } from "./icons";
@@ -7,8 +7,9 @@ import "./contact.css";
 /**
  * Contact section (reference redesign 2026-12-20): details and
  * socials on the left, a real form on the right. "Send Message"
- * posts to FormSubmit (free, no secret key in code) and success is
- * shown only on a real successful response. "Send via WhatsApp"
+ * posts to our own /api/contact endpoint (Resend server-side, no
+ * secret key in code) and success is shown only after the email
+ * provider accepts the message. "Send via WhatsApp"
  * opens WhatsApp with the entered details prefilled — the visitor
  * still presses send there.
  */
@@ -70,6 +71,8 @@ function validate(values) {
   if (values.email.trim().length > 120) errors.email = "Please keep your email under 120 characters.";
   if (values.subject.trim().length > 120) errors.subject = "Please keep the subject under 120 characters.";
   if (values.message.trim().length > 2000) errors.message = "Please keep your message under 2,000 characters.";
+  if (values.budget.trim().length > 60) errors.budget = "Please keep the budget under 60 characters.";
+  if (!projectTypes.includes(values.projectType)) errors.projectType = "Please choose a project type.";
   if (values.message.trim().length < 10) {
     errors.message = "Please write a little more (at least 10 characters).";
   }
@@ -83,6 +86,43 @@ export default function Contact() {
   const [sending, setSending] = useState(false);
   const [honey, setHoney] = useState("");
   const [cooldownUntil, setCooldownUntil] = useState(0);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
+  const turnstileRef = useRef(null);
+  const turnstileWidgetRef = useRef(null);
+  const attemptRef = useRef({ fingerprint: "", key: "" });
+
+  useEffect(() => {
+    if (!turnstileSiteKey || !turnstileRef.current) return undefined;
+    let cancelled = false;
+    const renderWidget = () => {
+      if (cancelled || !window.turnstile || turnstileWidgetRef.current !== null) return;
+      turnstileWidgetRef.current = window.turnstile.render(turnstileRef.current, {
+        sitekey: turnstileSiteKey,
+        callback: (token) => setTurnstileToken(token),
+        "expired-callback": () => setTurnstileToken(""),
+        "error-callback": () => setTurnstileToken(""),
+      });
+    };
+    if (window.turnstile) {
+      renderWidget();
+    } else {
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.defer = true;
+      script.onload = renderWidget;
+      document.head.appendChild(script);
+    }
+    return () => { cancelled = true; };
+  }, [turnstileSiteKey]);
+
+  const resetTurnstile = () => {
+    setTurnstileToken("");
+    if (window.turnstile && turnstileWidgetRef.current !== null) {
+      window.turnstile.reset(turnstileWidgetRef.current);
+    }
+  };
 
   const setField = (field) => (event) => {
     setValues((previous) => ({ ...previous, [field]: event.target.value }));
@@ -121,32 +161,51 @@ export default function Contact() {
       setStatus({ kind: "info", text: "WhatsApp should now be open with your message ready — just press send there." });
       return;
     }
-    // Direct email via FormSubmit (free, no secret key in code).
+    // Direct email via our own /api/contact endpoint (Resend server-side).
     if (Date.now() < cooldownUntil) {
       setStatus({ kind: "error", text: "Please wait a few seconds before sending another message." });
       return;
     }
-    setCooldownUntil(Date.now() + 30000);
+    if (turnstileSiteKey && !turnstileToken) {
+      setStatus({ kind: "error", text: "Please complete the verification check, then send again. Your text is still here." });
+      return;
+    }
+    const fingerprint = JSON.stringify(values);
+    if (attemptRef.current.fingerprint !== fingerprint || !attemptRef.current.key) {
+      attemptRef.current = {
+        fingerprint,
+        key: window.crypto?.randomUUID ? window.crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      };
+    }
     setSending(true);
     setStatus({ kind: "info", text: "Sending your message…" });
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          "Idempotency-Key": attemptRef.current.key,
+        },
         body: JSON.stringify({
           name: values.name.trim(),
           email: values.email.trim(),
-          _subject: subject,
-          message: body,
-          _honey: honey,
-          _captcha: "false",
-          _template: "table",
+          subject: values.subject.trim(),
+          projectType: values.projectType,
+          budget: values.budget.trim(),
+          message: values.message.trim(),
+          honeypot: honey,
+          turnstileToken,
+          idempotencyKey: attemptRef.current.key,
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && (data.success === "true" || data.success === true)) {
+      if (res.ok && data.ok === true) {
         setStatus({ kind: "ok", text: "Your message has been sent successfully. Thank you for reaching out!" });
         setValues(initialValues);
+        setHoney("");
+        attemptRef.current = { fingerprint: "", key: "" };
+        setCooldownUntil(Date.now() + 30000);
       } else {
         setStatus({ kind: "error", text: "Sending failed — your text is still here. Please try again, or use the WhatsApp button instead." });
       }
@@ -154,6 +213,7 @@ export default function Contact() {
       setStatus({ kind: "error", text: "Sending failed — your text is still here. Please try again, or use the WhatsApp button instead." });
     } finally {
       setSending(false);
+      if (turnstileSiteKey) resetTurnstile();
     }
   };
 
@@ -309,6 +369,7 @@ export default function Contact() {
                   Budget <span className="ct-optional">(optional)</span>
                 </label>
                 <input type="text" placeholder="For example PKR 15,000" {...fieldProps("budget")} />
+                {fieldError("budget")}
               </div>
 
               <div className="ct-field">
@@ -316,6 +377,8 @@ export default function Contact() {
                 <textarea rows={5} placeholder="Tell me about your project or idea…" {...fieldProps("message")} />
                 {fieldError("message")}
               </div>
+
+              {turnstileSiteKey ? <div ref={turnstileRef} className="ct-turnstile" /> : null}
 
               <input type="text" name="_honey" value={honey} onChange={(e) => setHoney(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
 
@@ -339,7 +402,7 @@ export default function Contact() {
                 WhatsApp button.
               </p>
               {status ? (
-                <p className={`ct-status ct-status-${status.kind}`} role="status">
+                <p className={`ct-status ct-status-${status.kind}`} role="status" aria-live="polite">
                   {status.text}
                 </p>
               ) : null}
