@@ -206,3 +206,5 @@
   .ct-btn-primary:hover, .ct-btn-whatsapp:hover { transform: none; }
   .ct-spinner { animation-duration: 1.6s; }
 }
+
+.ct-turnstile { min-height: 65px; }

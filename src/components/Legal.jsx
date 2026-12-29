@@ -31,7 +31,7 @@ export default function Legal({ page }) {
             <p>
               Your message is used only to reply to you and discuss your
               project. Contact form messages are delivered to our email
-              through FormSubmit, a form delivery service.
+              through Resend, an email delivery service, via our own secure contact endpoint.
             </p>
             <h2>Your choices</h2>
             <p>
