@@ -2,6 +2,8 @@ import { Suspense, lazy, useEffect, useState } from "react";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import UiverseLoader from "./components/UiverseLoader";
+import "./components/uiverse-buttons.css";
 
 // Below-the-fold sections are code-split so the first paint (hero/LCP)
 // does not wait for their JS/CSS/data. They still render on the same
@@ -71,6 +73,7 @@ export default function App() {
         Skip to main content
       </a>
       <Header />
+      <UiverseLoader />
       <main id="main-content">
         <Hero />
         {/* Per-section fallbacks reserve height so lazy chunks do not
