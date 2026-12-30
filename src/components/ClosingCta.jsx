@@ -12,7 +12,7 @@ export default function ClosingCta() {
             before any work starts.
           </p>
           <div className="hero-actions closing-actions">
-            <a className="btn btn-primary" href="#contact">
+            <a className="btn btn-primary ef-btn-crush" href="#contact">
               Discuss a Project
               <span className="arrow" aria-hidden="true">→</span>
             </a>

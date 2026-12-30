@@ -89,7 +89,7 @@ export default function Hero() {
               solutions that help brands grow, engage and succeed online.
             </p>
             <div className="hero-ref-actions">
-              <a className="btn hero-btn-primary" href="#projects">
+              <a className="btn hero-btn-primary ef-btn-glow" href="#projects">
                 <svg
                   width="18"
                   height="18"

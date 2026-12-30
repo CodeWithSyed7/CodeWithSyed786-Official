@@ -103,7 +103,7 @@ export default function Services() {
                       →
                     </span>
                   </a>
-                  <a className="svc2-discuss" href="#contact">
+                  <a className="svc2-discuss ef-btn-star" href="#contact"><svg className="ef-star ef-star-1" viewBox="0 0 24 24" aria-hidden="true"><path className="ef-fil0" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><svg className="ef-star ef-star-2" viewBox="0 0 24 24" aria-hidden="true"><path className="ef-fil0" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><svg className="ef-star ef-star-3" viewBox="0 0 24 24" aria-hidden="true"><path className="ef-fil0" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><svg className="ef-star ef-star-4" viewBox="0 0 24 24" aria-hidden="true"><path className="ef-fil0" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><svg className="ef-star ef-star-5" viewBox="0 0 24 24" aria-hidden="true"><path className="ef-fil0" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><svg className="ef-star ef-star-6" viewBox="0 0 24 24" aria-hidden="true"><path className="ef-fil0" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
                     Discuss a project
                     <span className="svc2-arrow" aria-hidden="true">
                       →
