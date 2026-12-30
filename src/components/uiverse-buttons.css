@@ -9,7 +9,7 @@
 .ef-btn-glow * {
   box-sizing: border-box;
 }
-.ef-btn-glow {
+a.ef-btn-glow.hero-btn-primary {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -60,7 +60,7 @@
   pointer-events: none;
 }
 .ef-btn-glow > * { position: relative; z-index: 3; }
-.ef-btn-glow:hover {
+a.ef-btn-glow.hero-btn-primary:hover {
   transform: translateY(-2px) scale(1.02);
   box-shadow:
     0 0 0 10px rgba(125, 71, 255, 0.16),
@@ -75,7 +75,7 @@
 /* From Uiverse.io by MuhammadHasann - https://uiverse.io/MuhammadHasann/silent-lizard-44
    MIT License, Copyright (c) MuhammadHasann
    Used for: services discuss CTA (star hover). */
-.ef-btn-star {
+a.ef-btn-star.svc2-discuss {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -98,7 +98,7 @@
 .ef-btn-star .ef-star-4 { top: 20%; left: 40%; width: 8px; transition: all 0.8s cubic-bezier(0, 0.4, 0, 1.01); }
 .ef-btn-star .ef-star-5 { top: 25%; left: 45%; width: 15px; transition: all 0.6s cubic-bezier(0, 0.4, 0, 1.01); }
 .ef-btn-star .ef-star-6 { top: 5%; left: 50%; width: 5px; transition: all 0.8s ease; }
-.ef-btn-star:hover { background: transparent; color: #fec195 !important; box-shadow: 0 0 25px #fec1958c; }
+a.ef-btn-star.svc2-discuss:hover { background: transparent; color: #fec195 !important; box-shadow: 0 0 25px #fec1958c; }
 .ef-btn-star:hover .ef-star { filter: drop-shadow(0 0 10px #fffdef); z-index: 2; }
 .ef-btn-star:hover .ef-star-1 { top: -80%; left: -30%; }
 .ef-btn-star:hover .ef-star-2 { top: -25%; left: 10%; }
@@ -111,7 +111,7 @@
 /* From Uiverse.io by satyamchaudharydev - https://uiverse.io/satyamchaudharydev/hot-fox-63
    MIT License, Copyright (c) satyamchaudharydev
    Used for: closing CTA (black wave hover). */
-.ef-btn-crush {
+a.ef-btn-crush.btn-primary {
   border: none;
   min-width: 180px;
   height: 50px;
@@ -139,7 +139,7 @@
   clip-path: polygon(0% 74%, 4% 75%, 8% 76%, 11% 77%, 15% 78%, 20% 78%, 25% 77%, 32% 77%, 37% 75%, 40% 74%, 43% 74%, 46% 73%, 52% 72%, 57% 72%, 65% 74%, 66% 75%, 71% 78%, 75% 82%, 81% 86%, 83% 88%, 88% 91%, 90% 94%, 94% 96%, 98% 98%, 100% 100%, 82% 100%, 0 100%);
   background: #8792eb;
 }
-.ef-btn-crush:hover::after, .ef-btn-crush:hover::before {
+a.ef-btn-crush.btn-primary:hover::after, a.ef-btn-crush.btn-primary:hover::before {
   clip-path: polygon(0 30%, 9% 34%, 7% 39%, 11% 43%, 13% 33%, 17% 30%, 24% 34%, 25% 35%, 30% 31%, 30% 38%, 39% 33%, 35% 43%, 43% 45%, 55% 46%, 65% 74%, 67% 66%, 81% 57%, 75% 82%, 81% 86%, 83% 88%, 88% 91%, 90% 94%, 94% 96%, 98% 98%, 100% 100%, 82% 100%, 0 100%);
   height: 80%;
 }
