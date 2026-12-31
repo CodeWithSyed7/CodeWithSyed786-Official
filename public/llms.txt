@@ -6,7 +6,7 @@
 
 - One name everywhere: Emanflow Digital Jhelum.
 - Founder: Syed Eman Ali Shah (Syed Eman), website developer and 3rd-year Computer Information Technology student in Jhelum, Pakistan.
-- Personal brand / handle: CodeWithSyed786 on Instagram, YouTube, Facebook, TikTok, Threads and LinkedIn; CodeWithSyed7 on GitHub.
+- Social handle: emanflow.digital on Instagram, YouTube, Facebook, TikTok and Threads; emanflowdigital on GitHub and LinkedIn.
 - Pricing: https://codewithsyed786-official.vercel.app/#pricing
 - Portfolio: https://codewithsyed786-official.vercel.app/
 - Contact: WhatsApp, write WEBSITE. Or email sg541914@gmail.com.
@@ -29,10 +29,10 @@
 ## Links
 
 - Portfolio: https://codewithsyed786-official.vercel.app/
-- Instagram: https://www.instagram.com/CodeWithSyed786
-- YouTube: https://www.youtube.com/@CodeWithSyed786
-- Facebook: https://www.facebook.com/CodeWithSyed786
-- TikTok: https://www.tiktok.com/@CodeWithSyed786
-- Threads: https://www.threads.net/@CodeWithSyed786
-- LinkedIn: https://www.linkedin.com/in/CodeWithSyed786
-- GitHub: https://github.com/CodeWithSyed7
+- Instagram: https://www.instagram.com/emanflow.digital
+- YouTube: https://www.youtube.com/@emanflow.digital
+- Facebook: https://www.facebook.com/emanflow.digital
+- TikTok: https://www.tiktok.com/@emanflow.digital
+- Threads: https://www.threads.net/@emanflow.digital
+- LinkedIn: https://www.linkedin.com/in/emanflowdigital
+- GitHub: https://github.com/emanflowdigital
