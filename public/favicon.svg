@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Emanflow Digital">
-  <rect width="64" height="64" rx="14" fill="#070b14"/>
-  <circle cx="32" cy="25" r="13" fill="none" stroke="#1677ff" stroke-width="6.5"/>
-  <path d="M14 47c6-5 12-5 18 0s12 5 18 0" fill="none" stroke="#1677ff" stroke-width="4" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Emanflow Digital">
+  <circle cx="256" cy="256" r="256" fill="#070b14"/>
+  <text x="256" y="270" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="800" letter-spacing="-3"><tspan fill="#ffffff">eman</tspan><tspan fill="#1677ff">flow</tspan></text>
+  <path d="M292 292c18-12 36-12 54 0s36 12 54 0" fill="none" stroke="#1677ff" stroke-width="7" stroke-linecap="round"/>
+  <text x="256" y="345" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" letter-spacing="18" fill="#aeb8c8">DIGITAL</text>
 </svg>
